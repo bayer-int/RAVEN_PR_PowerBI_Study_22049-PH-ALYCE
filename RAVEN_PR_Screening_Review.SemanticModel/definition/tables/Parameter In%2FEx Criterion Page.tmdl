@@ -1,0 +1,49 @@
+table 'Parameter In/Ex Criterion Page'
+	lineageTag: c1adf00e-4f2e-47ae-9cc6-35def58a41ad
+
+	column Parameter
+		lineageTag: a6581269-99b4-45b0-99ba-a40e35c39500
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: c077e670-582f-4b1c-9a1d-c087d1dbe58c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1c58f10e-d4f5-4943-905a-d120c074f675
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Parameter In/Ex Criterion Page' = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('SCR'[Study]), 0),
+				    ("Country", NAMEOF('SCR'[Country]), 1),
+				    ("Site", NAMEOF('SCR'[SiteCountry]), 2)
+				}
+
+	annotation PBI_Id = 49e9fb5d5a63481cab7a0c3f76249bfa
+

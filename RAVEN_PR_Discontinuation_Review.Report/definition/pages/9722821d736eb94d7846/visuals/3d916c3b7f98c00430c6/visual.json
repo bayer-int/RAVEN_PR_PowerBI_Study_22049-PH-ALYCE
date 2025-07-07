@@ -1,0 +1,1498 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "3d916c3b7f98c00430c6",
+  "position": {
+    "x": 0,
+    "y": 422.61859582542695,
+    "z": 3000,
+    "height": 296.31878557874762,
+    "width": 1010.3984819734346,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "DSDECOD"
+                }
+              },
+              "queryRef": "Dora - Join.DSDECOD",
+              "nativeQueryRef": "DSDECOD",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "SITEID"
+                }
+              },
+              "queryRef": "Dora - Join.SITEID",
+              "nativeQueryRef": "Site",
+              "active": true,
+              "displayName": "Site"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dora - Join"
+                        }
+                      },
+                      "Property": "USUBJID"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(Dora - Join.USUBJID)",
+              "nativeQueryRef": "#",
+              "displayName": "#"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "% of Subjects"
+                }
+              },
+              "queryRef": "Dora - Join.% of Subjects",
+              "nativeQueryRef": "%",
+              "displayName": "%"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "titleAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotalsLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total of Subjects Dropped Out'"
+                }
+              }
+            },
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "levelSubtotalEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.COUNTRY"
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowTotal": [
+        {
+          "properties": {
+            "applyToHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnTotal": [
+        {
+          "properties": {
+            "applyToHeaders": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "styleSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.97819628821611D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'ADVERSE EVENT'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "89.11247808010177D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'ADVERSE EVENT'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.5210703684082D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DEATH'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.99728520452075D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DEATH'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.00030695652464D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'LOST TO FOLLOW-UP'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88.93444093675589D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'LOST TO FOLLOW-UP'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.13964101967247D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'OTHER'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.61147379083448D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'OTHER'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.52145886448363D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PHYSICIAN DECISION'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.65006728227826D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PHYSICIAN DECISION'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.35777028050934D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PROGRESSIVE DISEASE'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "89.2791529153123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PROGRESSIVE DISEASE'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.4659079072443D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PROTOCOL DEVIATION'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.92710590582641D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PROTOCOL DEVIATION'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.88042985496554D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PROTOCOL SPECIFIED CRITERIA REACHED'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.31822742228553D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PROTOCOL SPECIFIED CRITERIA REACHED'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100.96141682479444D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'REQUIRED STUDY DRUG INTERRUPTION LONGER THAN ALLOWED PER PROTOCOL'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108.7160806976018D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'REQUIRED STUDY DRUG INTERRUPTION LONGER THAN ALLOWED PER PROTOCOL'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.8513275431064D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'SUBJECT DID NOT SHOW UP FOR A VISIT AND CAN''T BE CONTACTED VIA PHONE'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79.8560481761954D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'SUBJECT DID NOT SHOW UP FOR A VISIT AND CAN''T BE CONTACTED VIA PHONE'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.COUNTRY"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.33936351437205D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'SWITCH TO LONG TERM FOLLOW UP STUDY'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.93110779342373D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'SWITCH TO LONG TERM FOLLOW UP STUDY'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77.33850544183231D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'WITHDRAWAL BY SUBJECT'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.22449411596996D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dora - Join"
+                          }
+                        },
+                        "Property": "DSDECOD"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'WITHDRAWAL BY SUBJECT'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.68418182848649D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "total": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dora - Join"
+                        }
+                      },
+                      "Property": "DSDECOD"
+                    }
+                  }
+                ]
+              }
+            ],
+            "metadata": "Min(Dora - Join.USUBJID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.74637907029778D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "total": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dora - Join"
+                        }
+                      },
+                      "Property": "DSDECOD"
+                    }
+                  }
+                ]
+              }
+            ],
+            "metadata": "Dora - Join.% of Subjects"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropout Reason - Across Sites'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Calibri'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter1cba330087d65cab404f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dora - Join"
+              }
+            },
+            "Property": "COUNTRY"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtercddd958053f81552dc17",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dora - Join"
+              }
+            },
+            "Property": "DSDECOD"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterd0ddfc86f1661c0ed666",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dora - Join"
+                  }
+                },
+                "Property": "USUBJID"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterfe4d7360a587ade64278",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dora - Join"
+              }
+            },
+            "Property": "Disp count"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterd516221cd9e58a9b9a71",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dora - Join"
+              }
+            },
+            "Property": "% of Subjects"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filteref266e064ec257d86456",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dora - Join"
+              }
+            },
+            "Property": "SITEID"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      }
+    ]
+  },
+  "isHidden": true
+}

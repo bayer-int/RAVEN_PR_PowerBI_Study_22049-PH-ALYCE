@@ -1,0 +1,113 @@
+table 'COD Summary'
+	lineageTag: c002f8f1-3a18-4573-8f56-0f90d79aac20
+
+	column subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 65be8577-75d1-474f-ba22-9c659ad98143
+		summarizeBy: none
+		sourceColumn: subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9b789fd8-3556-4031-b34a-3b6ad962b4e1
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodingStatusAE
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		sourceProviderType: double
+		lineageTag: ced590e0-1a3e-4e4c-833a-c10ca46023ea
+		summarizeBy: none
+		sourceColumn: CodingStatusAE
+
+		annotation SummarizationSetBy = User
+
+	column CodingStatusMH
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		sourceProviderType: double
+		lineageTag: 8bc140c4-c1ed-483c-8928-70996b478c14
+		summarizeBy: none
+		sourceColumn: CodingStatusMH
+
+		annotation SummarizationSetBy = User
+
+	column CodingStatusPR
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		sourceProviderType: double
+		lineageTag: cf0c4725-0f60-4bbb-8f82-e083d465a62b
+		summarizeBy: none
+		sourceColumn: CodingStatusPR
+
+		annotation SummarizationSetBy = User
+
+	column CodingStatusCM
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		sourceProviderType: double
+		lineageTag: eaef3094-ca41-4b0d-a2b1-fbe578109cbd
+		summarizeBy: none
+		sourceColumn: CodingStatusCM
+
+		annotation SummarizationSetBy = User
+
+	column CodingStatusCE
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		sourceProviderType: double
+		lineageTag: d10729ef-0d97-40a1-921e-612233c4ea9b
+		summarizeBy: none
+		sourceColumn: CodingStatusCE
+
+		annotation SummarizationSetBy = User
+
+	column OverallCodingStatusComplete
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2ad85e15-ae61-4daa-923a-f5e75d122e93
+		summarizeBy: none
+		sourceColumn: OverallCodingStatusComplete
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d5fef532-1fe8-489d-82b7-02fbb4933cc5
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0bd2a653-54ae-400d-b30c-636ce0aa2039
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'COD Summary' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT *, CASE WHEN (CodingStatusAE=1 or CodingStatusAE is null) and (CodingStatusMH=1 or CodingStatusMH is null) #(lf)and (CodingStatusPR=1 or CodingStatusPR is null) and (CodingStatusCM=1 or CodingStatusCM is null) and (CodingStatusCE=1 or CodingStatusCE is null)  THEN 'Yes' #(lf)ELSE 'No'#(lf)END AS OverallCodingStatusComplete#(lf)FROM(#(lf)SELECT subject, Study, cat_decode `Category`,scat_decode `Sub Category`,#(lf)count(AECodedTerms) OVER(PARTITION BY Subject)/count(AEOrigTerm) OVER(PARTITION BY Subject)  CodingStatusAE, count(CMCodedTerms) OVER(PARTITION BY Subject)/count(CMOrigTerm) OVER(PARTITION BY Subject) CodingStatusCM,
+				count(MHCodedTerms) OVER(PARTITION BY Subject)/count(MHOrigTerm) OVER(PARTITION BY Subject) CodingStatusMH,
+				count(PRCodedTerms) OVER(PARTITION BY Subject)/count(PROrigTerm) OVER( PARTITION BY Subject) CodingStatusPR,
+				count(CECodedTerms) OVER( PARTITION BY Subject)/count(CEOrigTerm) OVER( PARTITION BY Subject) CodingStatusCE FROM#(lf)(#(lf)SELECT  #(lf)        studyid as study,#(lf)#(tab)#(tab)#(tab)#(tab)domain,#(lf)#(tab)#(tab)#(tab)#(tab)subjectname as subject,#(lf)#(tab)#(tab)#(tab)#(tab)Country,#(lf)#(tab)#(tab)#(tab)#(tab)sitename, cat_decode,scat_decode,#(lf)        concat(initcap(Sitename),'-',initcap(Country)) as SiteCountry,#(lf)#(tab)#(tab)TERM_TRT as AEOrigTerm,        #(lf)        null MHOrigTerm,#(lf)        null PROrigTerm,#(lf)        null CMOrigTerm,#(lf)#(tab)#(tab)null CEOrigTerm,#(lf)#(tab)#(tab)case #(lf)        when UPPER(DECOD) != 'NOT CODED' AND DECOD != '' then #(lf)             TERM_TRT#(lf)        end as AECodedTerms,#(lf)        null MHCodedTerms,#(lf)        null PRCodedTerms,#(lf)        null CMCodedTerms,#(lf)        null CECodedTerms                #(lf)FROM "&pSchemaName&"."& "coding_aging_cdf#(lf)                WHERE  upper(domain) ='AE'#(lf)                and TERM_TRT is not null#(tab)#(lf)                and (UPPER(SDTM_BASIC_VIOLATION) = 'N' OR SDTM_BASIC_VIOLATION is null)#(lf)UNION ALL#(lf)SELECT  #(lf)        studyid as study,#(lf)#(tab)#(tab)#(tab)#(tab)domain,#(lf)#(tab)#(tab)#(tab)#(tab)subjectname as subject,#(lf)#(tab)#(tab)#(tab)#(tab)Country,#(lf)#(tab)#(tab)#(tab)#(tab)sitename, cat_decode,scat_decode,#(lf)        concat(initcap(Sitename),'-',initcap(Country)) as SiteCountry,#(lf)#(tab)#(tab)null AEOrigTerm,        #(lf)        TERM_TRT MHOrigTerm,#(lf)        null PROrigTerm,#(lf)        null CMOrigTerm,#(lf)#(tab)#(tab)null CEOrigTerm,#(lf)#(tab)#(tab)null AECodedTerms,#(lf)#(tab)#(tab)case #(lf)        when UPPER(DECOD) != 'NOT CODED' AND DECOD != '' then #(lf)             TERM_TRT#(lf)        end as MHCodedTerms,        #(lf)        null PRCodedTerms,#(lf)        null CMCodedTerms,#(lf)        null CECodedTerms                #(lf)FROM "&pSchemaName&"."& "coding_aging_cdf#(lf)                WHERE  upper(domain) ='MH'#(lf)                and TERM_TRT is not null#(tab)#(lf)                and (UPPER(SDTM_BASIC_VIOLATION) = 'N' OR SDTM_BASIC_VIOLATION is null)#(tab)#(tab)#(lf)UNION ALL#(lf)SELECT  #(lf)        studyid as study,#(lf)#(tab)#(tab)#(tab)#(tab)domain,#(lf)#(tab)#(tab)#(tab)#(tab)subjectname as subject,#(lf)#(tab)#(tab)#(tab)#(tab)Country,#(lf)#(tab)#(tab)#(tab)#(tab)sitename, cat_decode,scat_decode,#(lf)        concat(initcap(Sitename),'-',initcap(Country)) as SiteCountry,#(lf)#(tab)#(tab)null AEOrigTerm,        #(lf)        null MHOrigTerm,#(lf)        TERM_TRT PROrigTerm,#(lf)        null CMOrigTerm,#(lf)#(tab)#(tab)null CEOrigTerm,#(lf)#(tab)#(tab)null AECodedTerms,#(lf)#(tab)#(tab)null MHCodedTerms,#(lf)#(tab)#(tab)case #(lf)        when UPPER(DECOD) != 'NOT CODED' AND DECOD != '' then #(lf)             TERM_TRT#(lf)        end as PRCodedTerms,                #(lf)        null CMCodedTerms,#(lf)        null CECodedTerms                #(lf)FROM "&pSchemaName&"."& "coding_aging_cdf#(lf)                WHERE upper(domain) ='PR' #(lf)                and TERM_TRT is not null#(tab)#(lf)                and (UPPER(SDTM_BASIC_VIOLATION) = 'N' OR SDTM_BASIC_VIOLATION is null)#(tab)#(lf)UNION ALL#(lf)SELECT  #(lf)        studyid as study,#(lf)#(tab)#(tab)#(tab)#(tab)domain,#(lf)#(tab)#(tab)#(tab)#(tab)subjectname as subject,#(lf)#(tab)#(tab)#(tab)#(tab)Country,#(lf)#(tab)#(tab)#(tab)#(tab)sitename, cat_decode,scat_decode,#(lf)        concat(initcap(Sitename),'-',initcap(Country)) as SiteCountry,#(lf)#(tab)#(tab)null AEOrigTerm,        #(lf)        null MHOrigTerm,#(lf)        null PROrigTerm,#(lf)        TERM_TRT CMOrigTerm,#(lf)#(tab)#(tab)null CEOrigTerm,#(lf)#(tab)#(tab)null AECodedTerms,#(lf)#(tab)#(tab)null MHCodedTerms,#(lf)#(tab)#(tab)null PRCodedTerms,#(lf)#(tab)#(tab)case #(lf)        when UPPER(DECOD) != 'NOT CODED' AND DECOD != '' then #(lf)             TERM_TRT#(lf)        end as CMCodedTerms,                        #(lf)        null CECodedTerms                #(lf)FROM "&pSchemaName&"."& "coding_aging_cdf#(lf)                WHERE upper(domain) ='CM'  #(lf)                and TERM_TRT is not null#(tab)#(lf)                and (UPPER(SDTM_BASIC_VIOLATION) = 'N' OR SDTM_BASIC_VIOLATION is null)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)UNION ALL#(lf)SELECT  #(lf)        studyid as study,#(lf)#(tab)#(tab)#(tab)#(tab)domain,#(lf)#(tab)#(tab)#(tab)#(tab)subjectname as subject,#(lf)#(tab)#(tab)#(tab)#(tab)Country,#(lf)#(tab)#(tab)#(tab)#(tab)sitename, cat_decode,scat_decode,#(lf)        concat(initcap(Sitename),'-',initcap(Country)) as SiteCountry,#(lf)#(tab)#(tab)null AEOrigTerm,        #(lf)        null MHOrigTerm,#(lf)        null PROrigTerm,#(lf)        null CMOrigTerm,#(lf)#(tab)#(tab)TERM_TRT CEOrigTerm,#(lf)#(tab)#(tab)null AECodedTerms,#(lf)#(tab)#(tab)null MHCodedTerms,#(lf)#(tab)#(tab)null PRCodedTerms,#(lf)#(tab)#(tab)null CMCodedTerms,  #(lf)#(tab)#(tab)case #(lf)        when UPPER(DECOD) != 'NOT CODED' AND DECOD != '' then #(lf)             TERM_TRT#(lf)        end as CECodedTerms                                            #(lf)FROM "&pSchemaName&"."& "coding_aging_cdf#(lf)                WHERE upper(domain) ='CE'#(lf)                and TERM_TRT is not null#(tab)#(lf)                and (UPPER(SDTM_BASIC_VIOLATION) = 'N' OR SDTM_BASIC_VIOLATION is null)#(tab)#(lf))order by Subject)", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

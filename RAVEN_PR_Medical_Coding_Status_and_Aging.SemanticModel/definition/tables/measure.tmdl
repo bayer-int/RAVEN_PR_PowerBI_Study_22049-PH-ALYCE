@@ -1,0 +1,159 @@
+table measure
+	lineageTag: adf83881-a5c3-42e8-836e-cff682f07574
+
+	measure 'Title #OverallCS' = ```
+			
+			var a = "Medical Coding Status - Overall [#]"
+			var b = "Medical Coding Status - Across Countries [#]"
+			var c = "Medical Coding Status - Across Sites [#]"
+			var d = "Medical Coding Status - Across Domains [#]"
+			var e = SELECTEDVALUE('CODNavigationParameter'[Parameter Fields])
+			var f = IF(e="'COD'[Study]", a,
+			            IF(e="'COD'[Country]", b, 
+			            IF(e="'COD'[SiteCountry]", c,
+			            IF(e="'COD'[Domain]", d
+			            )
+			              )
+			            )
+			           )
+			return f
+			```
+		lineageTag: 192754ed-e726-47a8-8e15-9671fd287caf
+
+	measure 'Title %OverallCS' = ```
+			
+			var a = "Medical Coding Status - Overall [%]"
+			var b = "Medical Coding Status - Across Countries [%]"
+			var c = "Medical Coding Status - Across Sites [%]"
+			var d = "Medical Coding Status - Across Domains [%]"
+			var e = SELECTEDVALUE('CODNavigationParameter'[Parameter Fields])
+			var f = IF(e="'COD'[Study]", a,
+			            IF(e="'COD'[Country]", b, 
+			            IF(e="'COD'[SiteCountry]", c,
+			            IF(e="'COD'[Domain]", d
+			            )
+			              )
+			            )
+			           )
+			return f
+			```
+		lineageTag: f7ed411f-38ca-4f14-aee6-200f417fb249
+
+	measure 'SRS Version' = 4.0
+		formatString: 0.0
+		lineageTag: abcaff1e-da01-4ef7-93ed-6436bb079800
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('INFO'[Subject]),INFO[ENRDDT]<>BLANK(),ALL(Info))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 071c3183-2f79-40fd-b0d1-e1d0d7a92382
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(INFO[Subject]),INFO[SCRFAILDT]<>BLANK(),ALL(Info))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 27082487-758c-499a-a9be-0acdc53c2190
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('INFO'[Subject]),INFO[ENDTRTDT]<>BLANK(),ALL(Info))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 1f410252-7c84-48c6-b40c-6a670d3ed81f
+
+	measure Measure
+		lineageTag: 9d80c097-72b9-4c4f-a2ce-f434f0fb46b9
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure '% NotCoded' =
+			
+			var a = count(COD[NotCodedTerms])
+			var b = count(COD[OriginalTerm])
+			var c = IF(ISBLANK(a),0,a)
+			var d = DIVIDE(c,b)
+			return d
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b0c5bf84-208f-4f66-9ee1-743d16d9a868
+
+	measure '% Coded' =
+			
+			var a = count(COD[CodedTerms])
+			var b = count(COD[OriginalTerm])
+			var c = IF(ISBLANK(a),0,a)
+			var d = DIVIDE(c,b)
+			return d
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 10fc0653-1319-4a3f-a72d-07ed0f5e1ccc
+
+	measure 'Title #' =
+			
+			var a = "Medical Coding Status - Across Domains [#]"
+			return a
+		lineageTag: 0e051c99-7ead-4e86-bfa7-076cd3fd7cb1
+
+	measure 'Title %' =
+			
+			var a = "Medical Coding Status - Across Domains [%]"
+			return a
+		lineageTag: 11278e7d-b5b5-435c-83d7-4b02b1064229
+
+	measure '% Yes' =
+			
+			var a = CALCULATE(count('COD Summary'[subject]),'COD Summary'[OverallCodingStatusComplete]="Yes")
+			var b = count('COD Summary'[subject])
+			var c = IF(ISBLANK(a),0,a)
+			var d = DIVIDE(c,b)
+			return d
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 07d551cc-599d-4225-86fb-33793e7fa75b
+
+	measure '% No' =
+			
+			var a = CALCULATE(count('COD Summary'[subject]),'COD Summary'[OverallCodingStatusComplete]="No")
+			var b = count('COD Summary'[subject])
+			var c = IF(ISBLANK(a),0,a)
+			var d = DIVIDE(c,b)
+			return d
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c75bde53-8080-4499-a132-44cee3a5ac69
+
+	measure 'Title #Overall Aging' = ```
+			
+			var a = "Medical Coding Aging - Overall"
+			var b = "Medical Coding Aging - Across Countries"
+			var c = "Medical Coding Aging - Across Sites"
+			var d = "Medical Coding Aging - Across Domains"
+			var e = SELECTEDVALUE('CODNavigationParameter'[Parameter Fields])
+			var f = IF(e="'COD'[Study]", a,
+			            IF(e="'COD'[Country]", b, 
+			            IF(e="'COD'[SiteCountry]", c,
+			            IF(e="'COD'[Domain]", d
+			            )
+			              )
+			            )
+			           )
+			return f
+			```
+		lineageTag: cf7244da-69b8-49b7-b59d-97da883346db
+
+	column Column
+		formatString: 0
+		lineageTag: ed75d0b8-55d6-4dfd-bc57-e41b2533cf91
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4433da3dab8b40369f54033159eb281a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

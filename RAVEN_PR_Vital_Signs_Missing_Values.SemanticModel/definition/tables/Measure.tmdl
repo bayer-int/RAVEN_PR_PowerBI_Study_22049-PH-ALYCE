@@ -1,0 +1,125 @@
+table Measure
+	lineageTag: 1e43f332-fbb7-409c-aa6a-178c98eb4441
+
+	measure '# Visual Header' =
+			
+			var res = IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {0}),"Completion Assessment - Overall [#]" ,
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {1}),"Completion Assessment - Across Countries [#]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {2}),"Completion Assessment - Across Sites [#]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {4}),"Completion Assessment - Across Visits [#]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {3}),"Completion Assessment - Across Tests [#]"
+			)))))
+			return Res
+		lineageTag: 43f3572f-4870-4f4e-ab3e-fc40074d6a2c
+
+	measure '% Visual Header' =
+			
+			var res = IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {0}),"Completion Assessment - Overall [%]" ,
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {1}),"Completion Assessment - Across Countries [%]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {2}),"Completion Assessment - Across Sites [%]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {4}),"Completion Assessment - Across Visits [%]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {3}),"Completion Assessment - Across Tests [%]"
+			)))))
+			return Res
+		lineageTag: 6542b8f3-84e2-4d9b-ab5a-7cf1bf52b40b
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(VSMV[DMSubject]),VSMV[ENRDDT]<>BLANK(),ALL(VSMV))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 2d4afd74-299e-4baf-8c44-54ba900340a9
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(VSMV[DMSubject]),VSMV[ENDTRTDT]<>BLANK(),ALL(VSMV))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 26758cd2-848e-4760-9cfe-5e105f7330f8
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(VSMV[DMSubject]),vsmv[SCRFAILDT]<>BLANK(),ALL(VSMV))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 0efdc769-49bd-4134-8bb6-cd4556314dea
+
+	measure Empty% = ```
+			
+			 Var Numa=CALCULATE(COUNT(VSMV[Status]),KEEPFILTERS(VSMV[Status] IN{"Empty"}))
+			var dena=COUNT(VSMV[Status])
+			return IF(dena<>0,(numa*100)/dena)
+			
+			```
+		formatString: 0.0
+		lineageTag: 7a356a9f-eae8-4550-bc15-f7368625816c
+
+	measure EmptyCount = CALCULATE(COUNT(VSMV[Status]),FILTER(VSMV,VSMV[Status] IN{"Empty"}),ALLSELECTED())
+		formatString: 0
+		lineageTag: 0e3cd11b-84f7-4a3b-91a0-744dad6fcc95
+
+	measure 'Missing %' = [NotDone%]+[Empty%]
+		formatString: 0.0
+		lineageTag: 3522aa95-64f2-4a9f-88cf-388dce6fb8b0
+
+	measure 'Missing Count' = [EmptyCount]+[NotDoneCount]
+		formatString: 0
+		lineageTag: 8ba2f820-6634-4460-b683-2c487f09165c
+
+	measure NotDone% =
+			
+			Var Numa=CALCULATE(COUNT(VSMV[Status]),KEEPFILTERS(VSMV[Status] IN{"Not Done"}))
+			var dena=COUNT(VSMV[Status])
+			return IF(dena<>0,(numa*100)/dena)
+		formatString: 0.0
+		lineageTag: 4a3d6db5-7c4a-4b34-acc8-63ba2f74ca82
+
+	measure NotDoneCount = CALCULATE(COUNT(VSMV[Status]),FILTER(VSMV,VSMV[Status] IN{"Not Done"}))
+		formatString: 0
+		lineageTag: acd4bf17-bf1d-4237-b814-7ae5c0cf09c6
+
+	measure TotalStatusCount = COUNT(VSMV[Status])
+		formatString: 0
+		lineageTag: 167a1285-9487-4200-9e1f-66975e1115e4
+
+	measure TotalStatusCountfixed = CALCULATE(COUNT(VSMV[Status]),ALL())
+		formatString: 0
+		lineageTag: e4c3a6f1-37e3-48df-b9e1-8e5f9a497f47
+
+	measure ValueAvailable% = ```
+			
+			 Var Numa=CALCULATE(COUNT(VSMV[Status]),KEEPFILTERS(VSMV[Status] IN{"Value Available"}))
+			var dena=COUNT(VSMV[Status])
+			return IF(dena<>0,(numa*100)/dena)
+			
+			```
+		formatString: 0.0
+		lineageTag: 1254dc39-fb64-432c-94ae-206bc416c829
+
+	measure ValueAvailableCount = CALCULATE(COUNT(VSMV[Status]),FILTER(VSMV,VSMV[Status] IN{"Value Available"}))
+		formatString: 0
+		lineageTag: 0c1777b4-e12c-4fab-b8a5-b797c4a887c1
+
+	measure Env =
+			
+			var a = SELECTEDVALUE(Env[Environment])
+			var b = IF(FIND("dev",a,1,0)>1,"Dev",
+			            IF(FIND("test",a,1,0)>1, "Test",
+			            IF(FIND("qa",a,1,0)>1, "QA",
+			            IF(FIND("prod",a,1,0)>1, "Prod")))
+			            )
+			return b
+		lineageTag: 25d38642-ea54-4d36-a99d-80fd413f4f38
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Measures = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Measures", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Measures"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

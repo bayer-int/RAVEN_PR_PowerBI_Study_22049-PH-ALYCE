@@ -1,0 +1,503 @@
+table MH
+	lineageTag: 8afdcbf5-300f-4036-9600-646982197d7c
+
+	measure 'MH Volume' = ROUND(DIVIDE(DISTINCTCOUNTNOBLANK(MH[AllMHSubject]),(DISTINCTCOUNT(MH[Subject]))),1)
+		formatString: 0.0
+		lineageTag: 32c16617-0a88-4c53-9a0d-af1c09a271a8
+
+	measure '# Header country site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Medical History Count - Across Countries" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Medical History Count - Across Sites"
+			))
+			return Res
+		lineageTag: 89d5a738-0a1b-4a25-b7fa-264ec5b67ae0
+
+	measure '# Header DW' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across SOCs [#]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across PTs [#]"
+			))
+			return Res
+		lineageTag: 001d9d4e-7bc5-4cd0-a265-fcf7db02ccd4
+
+	measure '# Header DW Country Site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across Countries [#]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across Sites [#]"
+			))
+			return Res
+		lineageTag: 45cbb5e4-f3cc-4e5a-965f-8e27fda1325c
+
+	measure '# Header SOC PT' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Medical History Distribution - Across SOCs [#]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Medical History Distribution - Across PTs [#]"
+			))
+			return Res
+		lineageTag: 8f48dbd7-67a0-420e-a223-cde200214bab
+
+	measure '# Header Volume Country/Site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Medical History Volume - Across Countries" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Medical History Volume - Across Sites"
+			))
+			return Res
+		lineageTag: 5be5b49c-53c8-48d4-a952-0e55739a1052
+
+	measure '# Header Volume SOC PT' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Medical History Volume - Across SOCs" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Medical History Volume - Across PTs"
+			))
+			return Res
+		lineageTag: bfc1e75d-44f6-4735-830f-04613846a574
+
+	measure '% Header country site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Medical History Distribution - Across Countries [%]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Medical History Distribution - Across Sites [%]"
+			))
+			return Res
+		lineageTag: 3ed29a4a-1988-49df-87d8-1d16362c9108
+
+	measure '% Header DW' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across SOCs [%]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across PTs [%]"
+			))
+			return Res
+		lineageTag: 806bb109-63c3-4d9a-939c-e283cab32783
+
+	measure '% Header DW Country Site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across Countries [%]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across Sites [%]"
+			))
+			return Res
+		lineageTag: 21da5b66-8988-465b-954a-d32031786c34
+
+	measure '% Header SOC PT' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Medical History Distribution - Across SOCs [%]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Medical History Distribution - Across PTs [%]"
+			))
+			return Res
+		lineageTag: b956ef13-8812-4edb-8b71-cf9e09bccad1
+
+	measure '# Subjects with MH' =
+			VAR A =CALCULATE(DISTINCTCOUNT('MH'[MHSUBJECTNAME]),KEEPFILTERS(MH[MHSUBJECTNAME]<> BLANK())
+			)
+			RETURN IF(ISBLANK(A),0,A)
+		formatString: 0
+		lineageTag: 9504ede6-c686-4f27-99c1-60bcb8a07f14
+
+	measure '# Subjects without MH' = ```
+			VAR A = CALCULATE(DISTINCTCOUNT(MH[SUBJECT]),ISBLANK(MH[MHTERM]))
+			RETURN IF(ISBLANK(A),0,A)
+			
+			```
+		formatString: 0
+		lineageTag: a3d2ce10-00ba-401f-b52a-8eac42ab3ba2
+
+	measure 'All MH' = ```
+			VAR A = CALCULATE(DISTINCTCOUNT('MH'[AllMHSubject]),KEEPFILTERS(MH[AllMHSubject]<>BLANK()))
+			RETURN IF(ISBLANK(A),0,A)
+			
+			```
+		formatString: 0
+		lineageTag: 6b50e772-d059-4730-8ac7-5399f69b41aa
+
+	measure '# Screen Failed' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(MH[SUBJECT]),NOT(ISBLANK(MH[SCRFAILDT])),ALL(MH))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 2342589c-2f87-4d99-b366-686bb09910df
+
+	measure '# Enrolled' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(MH[SUBJECT]),NOT(ISBLANK(MH[ENRDDT])),ALL(MH))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 2fa48847-d4d9-40e4-9bf0-112864cf6666
+
+	measure '# End of Treatment' =
+			VAR A = CALCULATE(DISTINCTCOUNT(MH[SUBJECT]),NOT(ISBLANK(MH[ENDTRTDT])), ALL(MH))
+			RETURN IF(ISBLANK(A),0,A)
+		formatString: 0
+		lineageTag: 198adbc4-b7e8-46a7-8377-43b3a7bb98fe
+
+	measure 'Dynamic Title SOC/PT' =
+			
+			VAR B = IF((SELECTEDVALUE('MH Count/Ratio'[MH Count/Ratio Order]) IN {0}),"Medical History Count - ",IF((SELECTEDVALUE('MH Count/Ratio'[MH Count/Ratio Order]) IN {1}),"Medical History Ratio - "))
+			VAR C = IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {0}),"Across SOCs",IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {1}),"Across PTs"))
+			RETURN B & C
+		lineageTag: 2f5aa156-1889-4f0a-a886-5bc383b18f0b
+
+	measure 'Dynamic Title Table SOC/PT' =
+			
+			VAR C = IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {0}),"Medical History Count and Ratio - Across SOCs",IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {1}),"Medical History Count and Ratio - Across PTs"))
+			RETURN C
+		lineageTag: 338f7947-6e74-477e-be4c-02857829d9c0
+
+	measure 'Ratio Header country site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Medical History Ratio - Across Countries" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Medical History Ratio - Across Sites"
+			))
+			return Res
+		lineageTag: df1db0c5-939d-4034-b2d8-eae9488baf30
+
+	measure '# table Header country site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Medical History Count and Ratio - Across Countries" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Medical History Count and Ratio - Across Sites"
+			))
+			return Res
+		lineageTag: 00fb6f89-e39c-4e0a-9a1d-239a20d0122c
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cdfeff5e-acd2-4300-a985-04b9df315771
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c8db3d1b-781d-4d20-bb9f-3ad623b57801
+		summarizeBy: none
+		sourceColumn: SUBJECT
+
+		annotation SummarizationSetBy = Automatic
+
+	column BodySystemorOrganClass
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 566b7da6-b0a0-48eb-b380-f21f1553026e
+		summarizeBy: none
+		sourceColumn: BodySystemorOrganClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 33e512d7-668c-42bf-8997-7f2f14d39b3b
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 9e85aad6-5edc-4b94-af34-b3dd8dec9e68
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Medical_History_Event_Pre_Specified
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2ff70299-9158-40ee-8a76-6fead53b8ec0
+		summarizeBy: none
+		sourceColumn: Medical_History_Event_Pre_Specified
+
+		annotation SummarizationSetBy = Automatic
+
+	column MHOCCUR
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1ce2cee6-2ab2-43fd-b487-5ce562353910
+		summarizeBy: none
+		sourceColumn: MHOCCUR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dictionary_Derived_Term
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e7a02c48-e93b-4283-89e0-2a064238041e
+		summarizeBy: none
+		sourceColumn: Dictionary_Derived_Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modified_Reported_Term
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b4d8982b-885d-4c37-9776-e6b0b06ccdd5
+		summarizeBy: none
+		sourceColumn: Modified_Reported_Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Page Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 13c3d4eb-0efd-45b5-86f0-8e070e5fe163
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Data Page Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDTM_BASIC_VIOLATION
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 770402c5-4bbb-4cc2-a8ba-b24304b63db3
+		summarizeBy: none
+		sourceColumn: SDTM_BASIC_VIOLATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column SystemOrganClass
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bdf33005-3acc-4cde-bade-24257a5b8955
+		summarizeBy: none
+		sourceColumn: SystemOrganClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreferredTerm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 553280c9-760f-40fe-8a83-e5cf214efabd
+		summarizeBy: none
+		sourceColumn: PreferredTerm
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 936a9b65-8068-44f5-8131-dd0511cb6e88
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Country Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ee80d01f-69da-4b6d-95af-eee498be74f6
+		summarizeBy: none
+		sourceColumn: Site Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 23050816-5b67-4c02-b3fb-2a78eb80a40c
+		summarizeBy: none
+		sourceColumn: SUBJECT_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubjectswithMH
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8f5620e0-08d3-485d-8106-72c0d98d4595
+		summarizeBy: none
+		sourceColumn: SubjectswithMH
+
+		annotation SummarizationSetBy = Automatic
+
+	column MHSUBJECTNAME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8e403b90-afcc-4ffa-a4b1-8ea9c7108f8e
+		summarizeBy: none
+		sourceColumn: MHSUBJECTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MHNumber
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fc5506a1-fc00-4347-84fb-7d08cc25ccc1
+		summarizeBy: none
+		sourceColumn: MHNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MHTERM
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 204abdeb-cb60-4686-95f7-5d1cb6d0c3fb
+		summarizeBy: none
+		sourceColumn: MHTERM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryofMH
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3c2962f3-022a-4215-9dba-bc3f159417ed
+		summarizeBy: none
+		sourceColumn: CategoryofMH
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllMHSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 88282e21-90e3-4964-a752-87b362b9ba9f
+		summarizeBy: none
+		sourceColumn: AllMHSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTARM
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fd4c254b-4ce5-4a39-a5fa-5ee36a910443
+		summarizeBy: none
+		sourceColumn: ACTARM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARM
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 60f9a197-e12b-4fda-b764-01a69124c79f
+		summarizeBy: none
+		sourceColumn: ARM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAIN_SOURCE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7756fdce-ee18-46a6-b3c1-e6fcaf5d9025
+		summarizeBy: none
+		sourceColumn: DOMAIN_SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT_LOCKED
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 6b5371ff-a33f-4e6b-a8d4-0e3f18d45828
+		summarizeBy: none
+		sourceColumn: SUBJECT_LOCKED
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORM_LASTMODIFIEDDATE
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: datetime2
+		lineageTag: 5f155805-977c-4293-a13c-fb02ec12c4e6
+		summarizeBy: none
+		sourceColumn: FORM_LASTMODIFIEDDATE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 3c4d0f36-530d-4bbb-b770-f41006c98605
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: e5baf9af-b671-42ea-a8bc-3b4cbda729a8
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 533901f4-d2e7-4763-a861-f0c0408758d0
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sitename
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2e31671f-28fe-409e-a477-8ecee978610a
+		summarizeBy: none
+		sourceColumn: sitename
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3aea12ef-966b-4360-b307-6f805affea77
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORM_FIRSTENTEREDDATE
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		lineageTag: cac846dc-c484-4b05-a4ff-6d1f0cf6bf03
+		summarizeBy: none
+		sourceColumn: FORM_FIRSTENTEREDDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 08b8bd8f-9549-452a-b0cf-6b456bf2f868
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MH = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf) * Report Name: MH#(lf) * Purpose: The purpose of this code is to fetch Medical history data  across System Organ Classes / Preferred Terms / Countries / Sites  .#(lf) * Programmer: Aarthi(EFSKB)#(lf) * Version: 0.1#(lf)   Date: 17March2025#(lf) * --------------------------------------------------------------*/#(lf)WITH MH AS (#(lf)  SELECT distinct#(lf)    Subjectname AS SUBJECT,#(lf)    STUDYID AS Study,#(lf)    country,#(lf)    sitename as Site,#(lf)    concat(SiteName, "" - "") AS SiteName,#(lf)    SUBJECT_STATUS,#(lf)    ACTARM,ARMNRS as `Reason Arm is Null`,#(lf)    ARM,#(lf)    SUBJECT_LOCKED,#(lf)    SDTM_BASIC_VIOLATION,#(lf)    EDC_FORMLINK AS DATAPAGELINK,#(lf)    DOMAIN_SOURCE,#(lf)    MHSPID AS MHNumber,#(lf)    MHTERM,#(lf)    MHPRESP as Medical_History_Event_Pre_Specified,#(lf)    MHOCCUR,#(lf)    MHDECOD as Dictionary_Derived_Term,#(lf)    MHMODIFY as Modified_Reported_Term,#(lf)    MHDECOD AS DictionaryDerivedTerm,#(lf)    MHSTDTC,#(lf)    MHENDTC,#(lf)    MHCAT AS CategoryofMH,#(lf)    MHBODSYS AS BodySystemorOrganClass,#(lf)    MHST_IMPUTE,#(lf)    MHEN_IMPUTE,#(lf)    SCRFAILDT,#(lf)    ENRDDT,#(lf)    ENDTRTDT,#(lf)    TO_DATE(SUBSTR(FORM_LASTMODIFIEDDATE, 1, 10),'yyyy-MM-dd') AS FORM_LASTMODIFIEDDATE,TO_DATE(SUBSTR(FIRSTSUBMITDT, 1, 10),'yyyy-MM-dd') AS FORM_FIRSTENTEREDDATE #(lf)  FROM#(lf)    "&pSchemaName&"."& "v_csmm_mh mh#(lf))#(lf)Select DISTINCT#(lf)  Study,#(lf)  SUBJECT,#(lf)  CASE WHEN MHTERM IS NOT NULL THEN SUBJECT END AS MHSUBJECTNAME,--for MHTERM not null subjects#(lf)  CASE WHEN MHTERM IS NOT NULL THEN 'Yes'#(lf)    WHEN MHTERM IS NULL THEN 'No'#(lf)  end as SubjectswithMH,#(lf)  Country,#(lf)  CONCAT(SiteName, COUNTRY) AS Country_Site_Name,#(lf)  Site,#(lf)  sitename,#(lf)  SUBJECT_STATUS,#(lf)  ACTARM,`Reason Arm is Null`,#(lf)  ARM,#(lf)  SUBJECT_LOCKED,#(lf)  SDTM_BASIC_VIOLATION,#(lf)  DataPageLink,#(lf)  DOMAIN_SOURCE,#(lf)  MHNumber,#(lf)  BodySystemorOrganClass,#(lf)  TRIM(REPLACE(REPLACE(REPLACE(MHTERM, CHAR(9), ''), CHAR(10), ''), CHAR(13), '')) as MHTERM,#(lf)  CategoryofMH,#(lf)  MHST_IMPUTE AS StartDate,#(lf)  MHEN_IMPUTE AS EndDate,#(lf)  Medical_History_Event_Pre_Specified,#(lf)  MHOCCUR,#(lf)  Dictionary_Derived_Term,#(lf)  Modified_Reported_Term,#(lf)  CASE#(lf)    WHEN#(lf)      MHTERM IS NOT NULL#(lf)      AND BodySystemorOrganClass IS NULL#(lf)    THEN#(lf)      'MH reported but coding is missing'#(lf)    WHEN#(lf)      MHTERM IS NOT NULL#(lf)      AND BodySystemorOrganClass IS NOT NULL#(lf)    THEN#(lf)      BodySystemorOrganClass#(lf)    WHEN#(lf)      MHTERM IS NULL#(lf)      AND BodySystemorOrganClass IS NULL#(lf)    THEN#(lf)      'No MH reported'#(lf)    WHEN#(lf)      MHTERM IS NULL#(lf)      AND BodySystemorOrganClass IS NOT NULL#(lf)    THEN#(lf)      'No MH reported'#(lf)  END AS SystemOrganClass,#(lf)  CASE#(lf)    WHEN#(lf)      MHTERM IS NOT NULL#(lf)      AND DictionaryDerivedTerm IS NULL#(lf)    THEN#(lf)      'MH reported but coding is missing'#(lf)    WHEN#(lf)      MHTERM IS NOT NULL#(lf)      AND DictionaryDerivedTerm IS NOT NULL#(lf)    THEN#(lf)      DictionaryDerivedTerm#(lf)    WHEN#(lf)      MHTERM IS NULL#(lf)      AND DictionaryDerivedTerm IS NULL#(lf)    THEN#(lf)      'No MH reported'#(lf)    WHEN#(lf)      MHTERM IS NULL#(lf)      AND DictionaryDerivedTerm IS NOT NULL#(lf)    THEN#(lf)      'No MH reported'#(lf)  END AS PreferredTerm,#(lf)  CASE#(lf)    WHEN MHTerm IS NOT NULL THEN CONCAT(SUBJECT, ""-"", MHNumber) --To calculate all AE#(lf)  END AS AllMHSubject,#(lf)  SCRFAILDT,#(lf)  ENRDDT,#(lf)  ENDTRTDT,#(lf)  FORM_LASTMODIFIEDDATE,FORM_FIRSTENTEREDDATE from#(lf)  MH", null, [EnableFolding=true]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Country_Site_Name", "Site Country Name"}, {"DataPageLink", "Data Page Link"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

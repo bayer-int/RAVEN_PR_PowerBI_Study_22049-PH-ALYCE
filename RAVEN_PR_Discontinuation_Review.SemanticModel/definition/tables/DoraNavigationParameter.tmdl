@@ -1,0 +1,48 @@
+table DoraNavigationParameter
+	lineageTag: ce6658b8-c109-4cc3-9484-4bdd19455b6f
+
+	column DoreNavigationParameter
+		lineageTag: 1f3287b3-c994-4705-af8f-d4647815becd
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'DoreNavigationParameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'DoreNavigationParameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DoreNavigationParameter Fields'
+		isHidden
+		lineageTag: 6987a380-e4ab-4e30-80e3-f431d8b939ad
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'DoreNavigationParameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DoreNavigationParameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 72b3cfb3-de73-47c5-b0c3-f870b42c82fd
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DoraNavigationParameter = calculated
+		mode: import
+		source =
+				{
+				    ("Country", NAMEOF('Dora'[COUNTRY]), 0),
+				    ("Site", NAMEOF('Dora'[SiteCountry]), 1)
+				}
+
+	annotation PBI_Id = b811359e8ca44ce7a5a733316d46811c
+

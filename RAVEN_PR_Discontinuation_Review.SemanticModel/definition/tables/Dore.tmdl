@@ -1,0 +1,211 @@
+table Dore
+	lineageTag: e070576e-568c-4b0a-88e5-1529878547c0
+
+	column STUDY
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1df985f0-f7c0-4941-93bb-0deb0313ae2d
+		summarizeBy: none
+		sourceColumn: STUDY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDTM_BASIC_VIOLATION
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9d0dc9b4-1c15-4b1d-b182-ef5d7e1828d1
+		summarizeBy: none
+		sourceColumn: SDTM_BASIC_VIOLATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 50eebbce-aa31-42e8-ba87-7e2ea25e771e
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 42520d11-b6c0-4f38-a769-88ef53aa4635
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6fac7af6-7e70-44b0-9025-699ac1b83249
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 38299013-6464-4ff4-b450-0a496e1b21dd
+		summarizeBy: none
+		sourceColumn: DM Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain_source
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a42f6dca-f717-46eb-8479-4417ab7da81a
+		summarizeBy: none
+		sourceColumn: domain_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column edc_datapagelink
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d1b61d2f-4da9-402e-9376-3bff48c7d53c
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: edc_datapagelink
+
+		annotation SummarizationSetBy = Automatic
+
+	column arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b21dc3fb-7a72-48d8-a1b4-1bf3794ab805
+		summarizeBy: none
+		sourceColumn: arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column actarm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b200d817-fd42-4c13-9d25-40344846d942
+		summarizeBy: none
+		sourceColumn: actarm
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5ba1bbaa-2ebd-49ef-8433-1d6d6ddd31a1
+		summarizeBy: none
+		sourceColumn: SUBJECT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSDECOD
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b487918e-740b-45c8-9807-322b7e72df26
+		summarizeBy: none
+		sourceColumn: DSDECOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSDECOD_INITCAP
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 114e37fa-1391-42f9-a926-0c64543ad41e
+		summarizeBy: none
+		sourceColumn: DSDECOD_INITCAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column EPOCH
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f4224862-795c-4755-9ae2-e9d24b34d212
+		summarizeBy: none
+		sourceColumn: EPOCH
+		sortByColumn: EPOCHN_STD
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSSTDTC
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: f55120c3-4a8a-42c4-952a-2e8ac44104d8
+		summarizeBy: none
+		sourceColumn: DSSTDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSDAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 231e60bb-a4d0-4155-9a10-22f738a562bc
+		summarizeBy: none
+		sourceColumn: DSDAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSCAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 62f8e082-7e9c-416e-b865-ae88b7ef7f88
+		summarizeBy: none
+		sourceColumn: DSCAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b78a1c00-84a0-45f4-871b-7779302caa0b
+		summarizeBy: none
+		sourceColumn: SUBJECT_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column EPOCHN_STD
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d4f57113-0749-41f9-87c4-77df06dc5473
+		summarizeBy: none
+		sourceColumn: EPOCHN_STD
+
+		annotation SummarizationSetBy = User
+
+	column SUBJECT_LOCKED
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: b9d9338d-3b47-4af8-a940-14ca124dd655
+		summarizeBy: none
+		sourceColumn: SUBJECT_LOCKED
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d0bb5bed-862d-4c03-a05f-29843238d91e
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dore = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pHTTPPath, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "--DORE #(lf)#(lf)/*--------------------------------------------------------------#(lf)Report Name: DoRa DoRe #(lf)Purpose: The purpose of this code is to fetch data from gold_csmm_20275.v_csmm_ds, gold_csmm_20275.v_csmm_subject_status to present in DoRa Dore dashboard.#(lf)Programmer: Sonika Garg (EFKQB)#(lf)Version: 0.1#(lf)Date: 11Jun2024#(lf)--------------------------------------------------------------*/#(lf)--Below code uses gold_csmm_20275.v_csmm_subject_status to fetch Subject Population information, DS table for dropout details, Country and Site information#(lf)--this is DORE query where we are not considering SCREENING epoch and also SCREEN FAILURES are not considered#(lf)#(lf)#(lf)WITH SITE_INFOS AS (#(lf)  SELECT#(lf)    DISTINCT a.STUDYID AS Study,#(lf)    a.Country,#(lf)    a.SiteName as Site,#(lf)    concat(a.SiteName, "" - "") AS SiteName,#(lf)    a.SUBJECTNAME,#(lf)    a.domain_source,#(lf)#(tab)a.edc_formlink AS edc_datapagelink,#(lf)#(tab)a.SDTM_BASIC_VIOLATION,#(lf)#(tab)a.arm,#(lf)#(tab)a.actarm,a.armnrs ,#(lf)#(tab)subject_status SUBJECT_STATUS,#(lf)#(tab)SUBJECT_LOCKED SUBJECT_LOCKED#(lf)  FROM#(lf)    "&pSchemaName&"."& "v_csmm_ds a  ),#(lf)DS AS (#(lf)#(tab)SELECT DISTINCT DS.STUDYID AS STUDYID, #(lf)#(tab)DS.SUBJECTNAME SUBJECTNAME, #(lf)#(tab)DS.SDTM_BASIC_VIOLATION, #(lf)#(tab)DS.COUNTRY COUNTRY, #(lf)#(tab)DS.SITENAME SITENAME,#(lf)#(tab)CONCAT(INITCAP(DS.SITENAME),'-',INITCAP(DS.COUNTRY)) as SiteCountry,#(lf)#(tab)DS.DSDECOD DSDECOD, #(lf)#(tab)INITCAP(DS.DSDECOD) DSDECOD_INITCAP,#(lf)#(tab)UPPER(DS.EPOCH) EPOCH, #(lf)#(tab)DS.DSST_IMPUTE DSSTDTC,#(lf)#(tab)DATE_FORMAT(TO_DATE(substr(DS.DSST_IMPUTE,1,10)),'dd-MMM-yyyy') DSDAT,#(lf)#(tab)DS.DSCAT DSCAT, #(lf)    DS.EPOCHN_STD#(tab)#(lf)FROM "&pSchemaName&"."& "v_csmm_ds DS #(lf)  WHERE DS.DOMAIN_SOURCE='DS'#(lf)  AND UPPER(DS.EPOCH) != 'SCREENING'  #(lf)  AND UPPER(DS.EPOCH) !=''#(lf)  AND UPPER(DS.DSCAT) = 'DISPOSITION EVENT'    #(lf)  AND UPPER(DSDECOD) != 'SCREEN FAILURE'#(lf)  AND UPPER(DSDECOD) != 'COMPLETED')#(lf)SELECT DISTINCT SITE_INFOS.STUDY,#(lf)#(tab)SITE_INFOS.SDTM_BASIC_VIOLATION, #(lf)#(tab)SITE_INFOS.COUNTRY AS Country,#(lf)    SITE_INFOS.Site,#(lf)    concat(SITE_INFOS.SiteName, SITE_INFOS.COUNTRY) as SiteCountry,#(lf)    SITE_INFOS.SUBJECTNAME as `DM Subject`,#(lf)    SITE_INFOS.domain_source,#(lf)#(tab)SITE_INFOS.edc_datapagelink,#(tab)#(lf)#(tab)SITE_INFOS.arm,#(lf)#(tab)SITE_INFOS.actarm,SITE_INFOS.armnrs `Reason Arm is Null`,#(lf)DS.SUBJECTNAME SUBJECT, #(lf)DS.DSDECOD, #(lf)DS.DSDECOD_INITCAP,#(lf)DS.EPOCH, #(lf)DS.DSSTDTC,#(lf)DS.DSDAT,#(lf)DS.DSCAT, #(lf)SITE_INFOS.SUBJECT_STATUS,#(lf)SITE_INFOS.SUBJECT_LOCKED,#(lf)DS.EPOCHN_STD#(lf)FROM#(lf)SITE_INFOS LEFT JOIN DS#(lf)ON DS.SUBJECTNAME = SITE_INFOS.SUBJECTNAME", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

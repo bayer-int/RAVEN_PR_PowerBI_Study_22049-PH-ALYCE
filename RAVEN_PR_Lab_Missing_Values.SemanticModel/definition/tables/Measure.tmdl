@@ -1,0 +1,207 @@
+table Measure
+	lineageTag: 0a9524c3-5b0d-4c32-9d9d-fa259cf9645a
+
+	measure 'Result, Unit and Range in Standard Unit available' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Result, Unit and Range in Standard Unit available"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: bf9ddb20-6e7f-46fe-af26-fb69a36c8089
+
+	measure 'Original Unit Empty' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Original Unit empty"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: 5351d6f2-fbaf-484f-b88d-5d2631fb6e64
+
+	measure 'Result and Standard Unit available, but Low or High Range in Standard Unit not available' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Standard Unit available but Low or High Range Missing"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: 06bb1f6a-4399-4e5d-8626-528d96a0e422
+
+	measure 'Total Missing' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] <>"Result, Unit and Range in Standard Unit available"))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: 07ce72f2-cfcc-4b21-bd65-26c7505ecce3
+
+	measure 'Not Done' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Not Done"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: 16c04e91-0031-4e66-b515-a006572c446b
+
+	measure 'Original Result Empty' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Original Result empty"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: 94b5cdc3-dfb5-478b-a6d7-7c5c83dfeeef
+
+	measure 'Lab Name Empty' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Lab Name empty"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: b868da79-6966-4fda-9de5-bbbd1a358564
+
+	measure 'Conversion to Standard Unit Empty' =
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Conversion to Standard Unit empty"}))
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: 81767c27-1924-45da-b5f3-559872b5586d
+
+	measure 'Completion Assessment' =
+			
+			var a= COUNT(LBMV[Completion_Status])
+			var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: cbb4d4c7-ccea-4842-b9dd-6ae8e3e96b51
+
+	measure '% Not Done' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Not Done"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: 9eacb759-da58-4cf4-ae53-011115bbae90
+
+	measure '% Conversion to Standard Unit empty' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Conversion to Standard Unit empty"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		lineageTag: 55b0eba1-7e36-42be-ab3b-d52263e6dcfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Lab Name Empty' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Lab Name empty"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: ff0eb000-0914-4dea-83e9-ac3beba1bfe2
+
+	measure '% Original Result Empty' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Original Result empty"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: aac8a573-4757-49b0-9c19-d91b8bdf6f92
+
+	measure '% Original Unit Empty' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Original Unit empty"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: be4b72fe-6191-403a-b7d8-cc840e82520a
+
+	measure '% Result Unit and Range in Standard Unit available' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Result, Unit and Range in Standard Unit available"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: 936c41c3-c9c8-4546-88b6-59896e4c79b6
+
+	measure '% Result and Standard Unit available, but Low or High Range in Standard Unit not available' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] IN{"Standard Unit available but Low or High Range Missing"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: 9b9f3d39-98f8-424d-9028-1305bd3750c2
+
+	measure '% Total Missing' = ```
+			
+			var a = CALCULATE(COUNT(LBMV[Completion_Status]),KEEPFILTERS(LBMV[Completion_Status] <>"Result, Unit and Range in Standard Unit available"))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBMV[Completion_Status])
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: c98da7e5-82fc-427e-b10e-02b99fc3e0a2
+
+	measure '% Completion Assessment' = ```
+			
+			var a = COUNT(LBMV[Completion_Status])
+			var num = IF(ISBLANK(a),0,a)
+			var den=CALCULATE(COUNT(LBMV[Completion_Status]))
+			var Res = IF(ISBLANK(den),0,((num)/den*100))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: 79956007-a8c5-4a80-94e5-3c6132a6b7d6
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('LBMV'[DM Subject]),NOT(ISBLANK(LBMV[SCRFAILDT])),ALL(LBMV))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: b70d5bca-cf46-4245-9a50-ff2d4b66601e
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('LBMV'[DM Subject]),NOT(ISBLANK(LBMV[ENRDDT])),ALL(LBMV))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 6a2c511e-63bd-4a7b-a853-c6038e21269b
+
+	measure '# Subjects Treatment Completed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('LBMV'[DM Subject]),NOT(ISBLANK(LBMV[ENDTRTDT])),ALL(LBMV))
+			return IF(ISBLANK(a),0,a)
+		lineageTag: 44a5c0c9-2438-4787-b67f-f42d97ea6fda
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

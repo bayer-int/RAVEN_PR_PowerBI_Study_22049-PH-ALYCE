@@ -1,0 +1,51 @@
+table 'Color By'
+	lineageTag: effe281c-c681-48de-8ffa-3f4aac2c994c
+
+	column 'Color By'
+		lineageTag: c4027153-3496-40ae-afd4-ec69c42150f8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Color By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Color By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color By Fields'
+		isHidden
+		lineageTag: f587b2fe-9eef-4657-aa18-cb1689243ff6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Color By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color By Order'
+		isHidden
+		formatString: 0
+		lineageTag: f1664f39-29c7-4d06-934b-e83aa195ffc5
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Color By' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Data Collection Status", NAMEOF('PC'[Data Collection Status]), 1),
+				    ("Absolute Time Difference (Minutes)", NAMEOF('PC'[Absolute Time Difference (Minutes)]), 2),
+				    ("Relative Time Difference (%)", NAMEOF('PC'[Relative Time Difference (%)]), 3),
+				    ("Phase I Time Window Deviation Flag", NAMEOF('PC'[Phase I Time Window Deviation Flag]), 4)    
+				}
+				```
+
+	annotation PBI_Id = 6194d567570a4175b51eea3f313fed92
+

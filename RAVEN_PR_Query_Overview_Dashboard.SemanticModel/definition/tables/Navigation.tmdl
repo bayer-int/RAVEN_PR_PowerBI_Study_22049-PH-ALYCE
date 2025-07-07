@@ -1,0 +1,57 @@
+table Navigation
+	lineageTag: de1ece73-473d-4123-b197-258dae8c424f
+
+	column Navigation
+		lineageTag: 11a98377-3c82-4079-ab31-6832d5c56e17
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Navigation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Navigation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Fields'
+		isHidden
+		lineageTag: a6ff1f78-1706-427f-9278-2c0cf35da609
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Navigation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Order'
+		isHidden
+		formatString: 0
+		lineageTag: e7e552a0-675c-4f24-8a7e-a101408da280
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Navigation = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('QoR'[Study]), 0),
+				    ("Country", NAMEOF('QoR'[Country]), 1),
+				    ("Site", NAMEOF('QoR'[SiteCountry]), 2),
+				    ("Category", NAMEOF('QoR'[Query Category]), 3),
+				    ("Status", NAMEOF('QoR'[Query Status]), 4),
+				    ("Team", NAMEOF('QoR'[Query Team]), 5),
+				    ("Event", NAMEOF('QoR'[Event Name]), 6),
+				    ("Form", NAMEOF('QoR'[Form Name]), 7),
+				    ("Item", NAMEOF('QoR'[Item Name]), 8),
+				    ("Rule", NAMEOF('QoR'[Rule Definition]), 9),
+				    ("Trigger", NAMEOF('QoR'[Trigger ID]), 10)
+				}
+
+	annotation PBI_Id = e9e69ce823474eeb8768d1f257022f5f
+

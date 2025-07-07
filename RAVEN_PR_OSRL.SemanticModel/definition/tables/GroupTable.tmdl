@@ -1,0 +1,33 @@
+table GroupTable
+	lineageTag: 7ea35f06-8642-45b4-82f6-b7d1bf246d4e
+
+	column group_id
+		lineageTag: 6a16a46d-b151-40bf-8b3c-857043e3e754
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [group_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		lineageTag: f417c3f4-a63c-479d-99cd-4ea139aa8f37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [country]
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		lineageTag: 39eb5a09-e5b0-4c18-aa0f-0cfd85906106
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [level]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GroupTable = calculated
+		mode: import
+		source = DISTINCT(SELECTCOLUMNS(OSRL_source, "group_id", OSRL_source[group_id], "country" , OSRL_source[country], "level", OSRL_source[level]))
+
+	annotation PBI_Id = 23039ca99f054ceba5abf8adc48775fd
+

@@ -1,0 +1,61 @@
+table 'Domain Refresh Date'
+	lineageTag: c288ca7d-397c-4505-bc72-7bbdcc664487
+
+	column STUDYID
+		dataType: string
+		lineageTag: 4667226d-2df6-47ae-b180-5bfb5354a76a
+		summarizeBy: none
+		sourceColumn: STUDYID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAIN
+		dataType: string
+		lineageTag: b6f1dbe2-bdb4-4459-9619-a2c288676ae3
+		summarizeBy: none
+		sourceColumn: DOMAIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADF_runupdate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: db3d6223-4c7d-4535-b718-0fb43b6d40a1
+		summarizeBy: none
+		sourceColumn: ADF_runupdate
+
+		variation Variation
+			isDefault
+			relationship: 4d86412e-94e1-4ed0-b945-dc8e928f649e
+			defaultHierarchy: LocalDateTable_3653f4aa-fbc7-4c9f-b8e0-93c0acf429f2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORM_LASTMODIFIEDDATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 72dc0324-ad7a-42aa-aed0-20a5eb5ac6b6
+		summarizeBy: none
+		sourceColumn: FORM_LASTMODIFIEDDATE
+
+		variation Variation
+			isDefault
+			relationship: 9f60e115-bda0-4c32-ada4-54888f3c6bcd
+			defaultHierarchy: LocalDateTable_2c9dce5d-003d-4bb9-ac99-b52ca586c118.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Domain Refresh Date' = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "select * from "&pSchemaName&"."& "v_datarefresh_ts where domain = 'DM'", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,54 @@
+table 'Types of AEs'
+	lineageTag: 041957f9-5ac8-47cb-8748-0c8c540143be
+
+	column 'Types of AEs'
+		lineageTag: 3dd3f7e3-9c6a-4bb1-aad5-38d2a70facee
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Types of AEs Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Types of AEs Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Types of AEs Fields'
+		isHidden
+		lineageTag: 1c5d4ce2-3eb1-4771-b320-2d498c525f12
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Types of AEs Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Types of AEs Order'
+		isHidden
+		formatString: 0
+		lineageTag: 16f69003-fc65-45a5-acc6-3b8b4844b731
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Types of AEs' = calculated
+		mode: import
+		source = ```
+				{
+				    ("All AEs", NAMEOF('AED'[All AE]), 0),
+				    ("SAE Count", NAMEOF('AED'[SAE Count]), 1),
+				    ("Fatal AE Count", NAMEOF('AED'[Fatal AE Count]), 2),
+				    ("AE Leading to Drug Withdrawal", NAMEOF('AED'[AE Leading to Drug Withdrawal]), 3),
+				    ("Reasonable causal relationship to Study Drug", NAMEOF('AED'[Reasonable causal relationship to Study Drug]), 4),
+				        ("SAE to AE Ratio", NAMEOF('AED'[% SAE]), 5),
+				    ("AE Volume Ratio", NAMEOF('AED'[AE Volume]), 6) 
+				}
+				```
+
+	annotation PBI_Id = bf2533fa019a4b7c97c8d9d53b539fd2
+

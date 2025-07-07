@@ -1,0 +1,51 @@
+table Navigation
+	lineageTag: 56742196-fede-4361-bf05-dc1d2217fe6a
+
+	column Navigation
+		lineageTag: d899bfb8-ac21-4fc4-8f1a-4acf16ec1297
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Navigation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Navigation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Fields'
+		isHidden
+		lineageTag: e2dcc632-1d32-4048-9507-ba27e274b548
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Navigation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Order'
+		isHidden
+		formatString: 0
+		lineageTag: c7637360-5614-44f4-9334-a642a6ffb111
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Navigation = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('LBDOUR'[Study]), 0),
+				    ("Country", NAMEOF('LBDOUR'[Country]), 1),
+				    ("Site", NAMEOF('LBDOUR'[Country_Site_Name]), 2),
+				    ("Test", NAMEOF('LBDOUR'[test_edcs]), 3),
+				    ("Visit", NAMEOF('LBDOUR'[visit]), 4)
+				}
+
+	annotation PBI_Id = ebb814a2299543b8a1b96c929e5d78b9
+

@@ -1,0 +1,977 @@
+table Thor
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	column SUBJECTNAME
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 8133d6b4-fdb1-4fc6-a530-02bda3cbeb8f
+		summarizeBy: none
+		sourceColumn: SUBJECTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERROR
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cd20f474-9741-4260-a144-b4aa8d5d8c4f
+		summarizeBy: none
+		sourceColumn: ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERROR_DETAILS
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c24d70cd-72d2-45ed-96e9-df70a2e2f37a
+		summarizeBy: none
+		sourceColumn: ERROR_DETAILS
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 654c8dff-be47-41da-8ee9-c7ca92f2c882
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column VISIT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4baaf2f4-e3c3-4a9a-8fa2-2f4071fb272a
+		summarizeBy: none
+		sourceColumn: VISIT
+		sortByColumn: TRASMTNO
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREV_VISIT_OVER_TUSPID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9b4c5fa2-d537-47bd-8c1b-b8e993d30a48
+		summarizeBy: none
+		sourceColumn: PREV_VISIT_OVER_TUSPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRSCAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 64b6c94a-6702-4bff-b956-3a5309c04598
+		summarizeBy: none
+		sourceColumn: TRSCAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRSPID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6b324feb-923b-4654-bae2-0a490cd6aaa6
+		summarizeBy: none
+		sourceColumn: TRSPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRGRID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: abacadd3-bc4b-4572-bd06-5bac24aa07ca
+		summarizeBy: none
+		sourceColumn: TRGRID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRMETHOD
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cd33df4f-b175-4986-ba14-de2dd9500efe
+		summarizeBy: none
+		sourceColumn: TRMETHOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRASMTNO
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 112e4aa5-b37d-4462-8021-14cc9296ecb2
+		summarizeBy: none
+		sourceColumn: TRASMTNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRDTC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a1e27719-9bbb-4088-9574-2159c635ec34
+		summarizeBy: none
+		sourceColumn: TRDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRDY
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a97d2fe5-700d-4c02-8372-ac2d07e4a43c
+		summarizeBy: sum
+		sourceColumn: TRDY
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRSTRF
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2e15680d-6202-4238-a9c7-bd1a597dcd9d
+		summarizeBy: none
+		sourceColumn: TRSTRF
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSTEST
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0937ec3b-9ef8-4842-8235-a620bba3b801
+		summarizeBy: none
+		sourceColumn: RSTEST
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSDTC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 88ef3675-1a38-43d9-a971-0acbd44e1b40
+		summarizeBy: none
+		sourceColumn: RSDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSDY
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f04ed231-aaec-458c-8d09-860f27200d51
+		summarizeBy: sum
+		sourceColumn: RSDY
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSSTRF
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0eaa49e8-3322-46f0-8d2f-8d24b5a89863
+		summarizeBy: none
+		sourceColumn: RSSTRF
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREV_TRDTC_OVER_TUSPID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 67b882ef-a0a7-42bd-b7df-af69d7bdf016
+		summarizeBy: none
+		sourceColumn: PREV_TRDTC_OVER_TUSPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column prev_Assessment
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1c0fba12-0f27-418e-ae88-516efddca10f
+		summarizeBy: none
+		sourceColumn: prev_Assessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRCAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6a6f1ad2-3897-4441-b4e1-4242d2d65bc7
+		summarizeBy: none
+		sourceColumn: TRCAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column rsno
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 79473540-ff76-492a-b6c4-a71a73a570c3
+		summarizeBy: none
+		sourceColumn: rsno
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_date_Same_lesion
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: be5b8736-1dfe-40fb-8117-34f25d3f2458
+		summarizeBy: sum
+		sourceColumn: same_date_Same_lesion
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_date_across_lesion
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 254cdcb6-b269-4da4-a101-9303763ef40d
+		summarizeBy: sum
+		sourceColumn: same_date_across_lesion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_outlier
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: fd17717f-94a2-4e20-917c-11f43ce36e06
+		summarizeBy: sum
+		sourceColumn: Date_outlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column New_Asses_Count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1189761c-643c-46f9-b54f-e4f5281b06f0
+		summarizeBy: sum
+		sourceColumn: New_Asses_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column NEXT_VISIT_OVER_TUSPID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d6ab879c-d95f-41b7-b1d6-0440db82582d
+		summarizeBy: none
+		sourceColumn: NEXT_VISIT_OVER_TUSPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_outlier_Key
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0218cd2e-d3c1-4aca-8ea1-5e0719add651
+		summarizeBy: none
+		sourceColumn: date_outlier_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min_TRDTC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 68189527-f9e3-44b3-acdd-3aa1f240547b
+		summarizeBy: none
+		sourceColumn: Min_TRDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max_TRDTC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a4d99c9b-3c86-4477-b093-d4e18e34002d
+		summarizeBy: none
+		sourceColumn: Max_TRDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_TRSPID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 766bbafe-ae68-4851-8118-fcb265162629
+		summarizeBy: none
+		sourceColumn: min_TRSPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinTRDTC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: edd120fa-ae25-449f-9fa0-eb6bf1396984
+		summarizeBy: none
+		sourceColumn: MinTRDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_TRSPID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: df41fdef-cfc2-4c3e-b7ed-6b1f3dc3b97f
+		summarizeBy: none
+		sourceColumn: max_TRSPID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAXTRDTC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 854ff19d-9d41-4dda-90f4-30b09e02690a
+		summarizeBy: none
+		sourceColumn: MAXTRDTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column diff
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: e3fa34f4-d102-472e-bcd2-fd48071bc440
+		summarizeBy: sum
+		sourceColumn: diff
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0f2b1c64-64be-4255-9617-8e5fd8366ce6
+		summarizeBy: sum
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column diff_spid
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7e8e2504-438d-4290-9fad-196004906d22
+		summarizeBy: sum
+		sourceColumn: diff_spid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Key_outlier
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 893518b9-0b3e-48cb-a03a-13474b029210
+		summarizeBy: none
+		sourceColumn: Key_outlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min_TRDTC_byAssessment
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f978529c-38e3-4f7e-97fd-4db0c6aea246
+		summarizeBy: none
+		sourceColumn: Min_TRDTC_byAssessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max_TRDTC_byAssessment
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d2f91c1b-1f30-4e4b-b0f9-b458a2c6d3f6
+		summarizeBy: none
+		sourceColumn: Max_TRDTC_byAssessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column diff_byassessmnet
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 539ec699-e880-441a-b22e-ee866f730e70
+		summarizeBy: sum
+		sourceColumn: diff_byassessmnet
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRASMTTX
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fc38f198-c649-45a9-a6de-a3524a62adaa
+		summarizeBy: none
+		sourceColumn: TRASMTTX
+
+		annotation SummarizationSetBy = Automatic
+
+	column RSASMTTX
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6b1d0d90-b98d-43e2-9592-9880240d499a
+		summarizeBy: none
+		sourceColumn: RSASMTTX
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERROR_FLAG
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 840d7d76-4c1f-4e27-b3e3-90348e02dd31
+		summarizeBy: none
+		sourceColumn: ERROR_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column DMpkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 25ef9bff-a743-4f96-b8e8-72ebd0e31d97
+		summarizeBy: none
+		sourceColumn: DMpkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column pkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fea5ce3a-27c7-43a7-afd0-d6ad62487c0d
+		summarizeBy: none
+		sourceColumn: pkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstAssessment
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4fad21a8-8e29-4101-ae6c-b74ad5bb1b4c
+		summarizeBy: sum
+		sourceColumn: FirstAssessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastAssessment
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 18755e72-9d7f-497e-be61-d82ad6507dd8
+		summarizeBy: sum
+		sourceColumn: LastAssessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedLastAssessment
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5c386095-1ffd-478e-84c5-3ad6a77bf934
+		summarizeBy: sum
+		sourceColumn: ExpectedLastAssessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2d9bb78b-48b1-468e-b81c-395f6a21815c
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 087f0c0a-fb6b-47c3-ac7e-4b75caf40a84
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 94fb1542-334c-4acd-8230-ffb8714b6183
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 750a8150-e791-40c0-90fc-4a0843d929c1
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lesion Number'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3a5f5f3e-e2b1-4137-9af1-78786fc4f764
+		summarizeBy: none
+		sourceColumn: Lesion Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Study Day of Procedure'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 36506c66-47a2-48a9-b7a2-13325d590883
+		summarizeBy: sum
+		sourceColumn: Study Day of Procedure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assessment
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e0f8c34c-4395-4869-bfba-a67cd113e753
+		summarizeBy: none
+		sourceColumn: Assessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Method
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 43039c41-83be-43b5-9fdd-4aaf8bd99176
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Procedure'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a530bf70-182b-477a-aba2-b78d85745617
+		summarizeBy: none
+		sourceColumn: Date of Procedure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f11a3dda-6503-4894-af44-823849139f1e
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5897232a-32be-41b7-a285-4bd59bd640d8
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d750e032-660a-4334-96c2-0727e8d34b01
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: aa4e1114-3a47-417b-b7ce-22e923154ae6
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 20b27f4a-36a6-4e62-ad54-e9dd7f785405
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 2ba54ea8-11fd-4fc9-8877-5bb2a86c7b6e
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domain Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a77085a8-23f7-4a50-904c-ce3cdf037e5a
+		summarizeBy: none
+		sourceColumn: Domain Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 2b054a38-690b-47e5-a43f-062a0037fe6c
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 2c8c0c64-6923-4b83-b201-877c8d43d0f8
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: c1b68734-6c7b-46bd-97a1-01050725716f
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Country Site'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f854d699-49ab-4d1d-8344-570e5c6dccff
+		summarizeBy: none
+		sourceColumn: Country Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c6903f93-358e-4b22-89ca-8a8bd1a54345
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Thor = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
+				With SITE_INFOS as (select distinct
+				     STUDYID AS `Study`,
+				COUNTRY AS `Country`,
+				SITENAME AS `Site`,
+				SITENAME||'-'||COUNTRY as `Country Site`,
+				TRSCAT as `Sub Category`,
+				TRSPID AS `Lesion Number`,
+				TRDY AS `Study Day of Procedure`,
+				TRASMTTX AS `Assessment`,
+				TRMETHOD as `Method`,
+				TRDTC AS `Date of Procedure`,
+				     SUBJECTNAME as `Subject`,
+				    SUBJECT_STATUS as `Subject Status`,
+				    ARM as `Arm`,
+				    ACTARM as `Actual Arm` ,
+					ARMNRS AS `Reason Arm is Null`,
+				    EDC_FORMLINK as `EDC Form Link`,
+				    pkey as DMpkey,
+				    SUBJECT_LOCKED as `Subject Locked`,
+				    DOMAIN_SOURCE as `Domain Source`,
+				    SCRFAILDT, ENRDDT, ENDTRTDT
+				    from  "&pSchemaName&"."&"v_csmm_tr
+				     where 
+						  SDTM_BASIC_VIOLATION IS NULL
+				     ),
+				TR AS (SELECT 
+				SUBJECTNAME,
+				initcap(TRSCAT) as TRSCAT,
+				TRCAT,
+				 TRSPID, 
+				 CONCAT(initcap(TRSCAT), ' ', TRSPID) AS TRGRID,
+				TRMETHOD,
+				VISIT,
+				initcap(TRASMTTX) as TRASMTTX ,
+				case when upper(TRASMTTX)='BASELINE ASSESSMENT' THEN 0
+				ELSE substr(TRASMTTX,INSTR(TRASMTTX,' ')+1,len(TRASMTTX)  )
+				END AS TRASMTNO,
+				TRDTC,
+				TRDY,
+				initcap(TRSTRF) as TRSTRF,
+				pKey||TRASMTTX as key,
+				pkey,
+				Min(TRDTC)over(partition by SUBJECTNAME,TRSCAT,TRASMTTX) as Min_TRDTC,
+				Max(TRDTC)over(partition by SUBJECTNAME,TRSCAT,TRASMTTX) as Max_TRDTC,
+				Min(TRDTC)over(partition by SUBJECTNAME,TRASMTTX) as Min_TRDTC_byAssessment,
+				Max(TRDTC)over(partition by SUBJECTNAME,TRASMTTX) as Max_TRDTC_byAssessment
+				  FROM 
+					"&pSchemaName&"."&" v_csmm_tr
+				     where 
+				DOMAIN_SOURCE = 'TR'
+				and UPPER(TRSCAT) <> 'RESPONSE ASSESSMENT' 
+				--and ACTARM <> 'Screen Failure' 
+				--and TRDTC is  not null 
+				and TRSPID is not null
+				And SDTM_BASIC_VIOLATION IS NULL
+				
+				),
+				TR_OUTLIER as 
+				(Select * from
+				(Select A.*,row_number() over(partition by A.SUBJECTNAME,A.TRSCAT,A.TRASMTTX order by min_TRSPID asc) as rank
+				 from(
+				Select distinct A.SUBJECTNAME,A.TRSCAT,A.TRCAT,A.TRASMTTX,min_TRSPID,Min_TRDTC,max_TRSPID,Max_TRDTC,
+				date_diff(day,A.Min_TRDTC,b.Max_TRDTC ) as diff,
+				
+				max_TRSPID-min_TRSPID as diff_spid,
+				A.SUBJECTNAME||A.TRSCAT||A.TRASMTTX as Key_outlier
+				from 
+				
+				(Select distinct  SUBJECTNAME,TRSCAT,TRCAT,TRSPID as min_TRSPID,
+				TRASMTTX,Min_TRDTC,TRDTC
+				--case when TRDTC=max_trdtc then TRSPID  end as max_TRSPID
+				from TR where TRDTC=min_trdtc )A,
+				
+				(Select distinct  SUBJECTNAME,TRSCAT,TRCAT,TRSPID as max_TRSPID,
+				TRASMTTX,Max_TRDTC,TRDTC
+				--case when TRDTC=max_trdtc then TRSPID  end as max_TRSPID
+				from TR where TRDTC=max_trdtc )b
+				
+				where A.SUBJECTNAME=b.SUBJECTNAME
+				and A.TRSCAT=b.TRSCAT
+				and A.TRASMTTX=b.TRASMTTX
+				)A
+				where diff >0 )
+				where rank=1)
+				,
+				
+				TU_PREP AS 
+				(
+				Select A.*, 
+				RSTEST,
+						RSASMTTX,
+						RSDTC,
+						RSDY,
+						RSSTRF,rsno,
+						A.SUBJECTNAME||TRSCAT||A.TRASMTTX as date_outlier_Key,
+						date_diff(day,A.Min_TRDTC_byAssessment ,A.Max_TRDTC_byAssessment ) as diff_byassessmnet
+						  from
+				(SELECT * from TR)A
+				LEFT JOIN
+				(Select distinct SUBJECTNAME, RSTEST,		RSDTC,RSASMTTX,		RSDY,		RSSTRF,RSEVALID,RSTESTCD,RSSTRESC,ACTARM,SDTM_BASIC_VIOLATION,VISIT,	
+				case when upper(RSASMTTX)='BASELINE ASSESSMENT' THEN 0
+				ELSE substr(RSASMTTX,INSTR(RSASMTTX,' ')+1,len(RSASMTTX)  )
+				END AS rsno
+				 from 
+				"&pSchemaName&"."&" v_csmm_rs
+				     where 
+				DOMAIN_SOURCE = 'RS'
+					and  RSCAT= 'RECIST 1.1'
+				and  RSEVALID is null                                                                                                                                                                                
+				and RSTESTCD='OVRLRESP'             
+				and RSSTRESC is not null
+				--and ACTARM <> 'Screen Failure'
+				and  RSASMTTX is not null
+				And SDTM_BASIC_VIOLATION IS NULL
+				 
+				 )b
+				on
+				A.SUBJECTNAME=b.SUBJECTNAME
+				and A.TRASMTNO=b.rsno
+				)
+				
+				
+				
+				,TU_PREP_LAG AS 
+				(
+				SELECT distinct
+				TU_PREP.*,
+				case when TRDTC is not null then approx_count_distinct(TU_PREP.TRASMTTX ) over (PARTITION BY TU_PREP.SUBJECTNAME,TRDTC,TRGRID) end as same_date_Same_lesion,
+				case when TRDTC is not null then approx_count_distinct(TU_PREP.TRASMTTX) over (PARTITION BY TU_PREP.SUBJECTNAME,TRDTC) end as same_date_across_lesion,
+				case when TRDTC is not null then approx_count_distinct(TRDTC) over (PARTITION BY TU_PREP.SUBJECTNAME,TU_PREP.TRASMTTX) end as Date_outlier,
+				count(TU_PREP.TRASMTTX) OVER (PARTITION BY TU_PREP.subjectname,TU_PREP.TRASMTTX) as New_Asses_Count,
+				lag(TU_PREP.TRASMTTX) over (PARTITION BY TU_PREP.SUBJECTNAME,TRGRID order BY CAST(TRASMTNO AS INT) ) as prev_Assessment,
+				lag(TRASMTNO) over (PARTITION BY TU_PREP.SUBJECTNAME,TRGRID order BY CAST(TRASMTNO AS INT)  ) as PREV_VISIT_OVER_TUSPID,
+				lead(TRASMTNO) over (PARTITION BY TU_PREP.SUBJECTNAME,TRGRID order BY CAST(TRASMTNO AS INT)  ) as NEXT_VISIT_OVER_TUSPID,  -- CHECK 2
+				lag(TRDTC) over (PARTITION BY TU_PREP.SUBJECTNAME,TRGRID order by CAST(TRASMTNO AS INT) ) as PREV_TRDTC_OVER_TUSPID, -- CHECK 3
+				MIN(Case when UPPER(TU_PREP.TRSCAT) <> 'NEW LESIONS'and UPPER(TU_PREP.TRASMTTX) <> 'BASELINE ASSESSMENT' THEN CAST(TRASMTNO AS INT) END) over (PARTITION BY TU_PREP.SUBJECTNAME,TRGRID) as FirstAssessment,
+				max(Case when UPPER(TU_PREP.TRSCAT) <> 'NEW LESIONS'and UPPER(TU_PREP.TRASMTTX) <> 'BASELINE ASSESSMENT' THEN CAST(TRASMTNO AS INT) END) over (PARTITION BY TU_PREP.SUBJECTNAME,TRGRID) as LastAssessment,
+				max(Case when UPPER(TU_PREP.TRSCAT) <> 'NEW LESIONS'and UPPER(TU_PREP.TRASMTTX) <> 'BASELINE ASSESSMENT' THEN CAST(TRASMTNO AS INT) END) over (PARTITION BY TU_PREP.SUBJECTNAME,TU_PREP.TRSCAT) as ExpectedLastAssessment,
+				TR_OUTLIER.min_TRSPID,TR_OUTLIER.Min_TRDTC as MinTRDTC,TR_OUTLIER.max_TRSPID,TR_OUTLIER.Max_TRDTC as MAXTRDTC,
+				 diff,
+				rank,
+				diff_spid,
+				Key_outlier
+				FROM TU_PREP left join TR_OUTLIER 
+				on TU_PREP.date_outlier_Key=TR_OUTLIER.Key_outlier
+				),
+				TR_CHECK AS --Only for Check 2 and 2.1
+				(SELECT TR.*, lag(TRASMTNO) over (PARTITION BY SUBJECTNAME,TRTESTCD,TRSCAT,TRSPID order BY TRASMTNO ) as PREV_VISIT_OVER_TUSPID,
+				lead(TRASMTNO) over (PARTITION BY SUBJECTNAME,TRTESTCD,TRSCAT,TRSPID order BY TRASMTNO ) as NEXT_VISIT_OVER_TUSPID,
+				min(Case when UPPER(TRSCAT) <> 'NEW LESIONS'and UPPER(TRASMTTX) <> 'BASELINE ASSESSMENT' THEN TRASMTNO END) over (PARTITION BY SUBJECTNAME,TRTESTCD,TRSCAT,TRSPID) as FirstAssessment,
+				max(Case when UPPER(TRSCAT) <> 'NEW LESIONS'and UPPER(TRASMTTX) <> 'BASELINE ASSESSMENT' THEN TRASMTNO END) over (PARTITION BY SUBJECTNAME,TRTESTCD,TRSCAT,TRSPID) as LastAssessment,
+				max(Case when UPPER(TRSCAT) <> 'NEW LESIONS'and UPPER(TRASMTTX) <> 'BASELINE ASSESSMENT' THEN TRASMTNO END) over (PARTITION BY SUBJECTNAME,TRTESTCD,TRSCAT) as ExpectedLastAssessment
+				FROM 
+				(SELECT DISTINCT SUBJECTNAME,pKey||TRASMTTX as key,TRTESTCD, TRASMTTX,
+				case when upper(TRASMTTX)='BASELINE ASSESSMENT' THEN 0
+				ELSE CAST(substr(TRASMTTX,instr(TRASMTTX,' ')+1,length(TRASMTTX)) AS INT)
+				END AS TRASMTNO, TRSCAT,TRSPID, TRREASND, TRDTC, SDTM_BASIC_VIOLATION
+				FROM
+				"&pSchemaName&"."&"v_csmm_tr
+				 where 
+				UPPER(TRSCAT) <> 'RESPONSE ASSESSMENT'
+				AND DOMAIN_SOURCE = 'TR'
+				and TRSPID is not null
+				)TR
+				),
+				MISSING_CHECK AS --Only for Check 2 and 2.1
+				(
+				SELECT -- CHECK 2
+				'Missing Assessment for Target or Non Target Lesion' AS ERROR,
+				'Missing ' ||(TRASMTNO - PREV_VISIT_OVER_TUSPID - 1)|| ' Assessment(s) before Assessment '||TRASMTNO||'.' AS ERROR_DETAILS, 
+				SUBJECTNAME,KEY FROM TR_CHECK
+				WHERE PREV_VISIT_OVER_TUSPID IS NOT NULL AND (TRASMTNO - PREV_VISIT_OVER_TUSPID) > 1 /* Should be greater then 1 Check Sub-140020004*/
+				UNION ALL
+				SELECT -- CHECK 2.1
+				'Missing Assessment for Target or Non Target Lesion' AS ERROR,
+				'Missing '||(NEXT_VISIT_OVER_TUSPID -TRASMTNO -1)||' Assessment(s) after Assessment '||TRASMTNO||'.'  AS ERROR_DETAILS, 
+				 SUBJECTNAME,KEY FROM TR_CHECK
+				WHERE NEXT_VISIT_OVER_TUSPID IS NOT NULL AND (NEXT_VISIT_OVER_TUSPID -TRASMTNO ) > 2 /* Should be greater then 1 Check Sub-140020004*/
+				),
+				MISSING_CHECK2 AS 
+				(
+				SELECT 'Missing Assessment for Target or Non Target Lesion' AS ERROR,    
+				'Missing '||(FirstAssessment-1)||' Assessment(s) before Assessment '||FirstAssessment||'.' as error_details,
+				SUBJECTNAME,KEY FROM TR_CHECK
+				WHERE FirstAssessment > 1 /*To Check if first set of assessments are missing*/
+				),
+				MISSING_CHECK3 AS 
+				(
+				SELECT 'Missing Assessment for Target or Non Target Lesion' AS ERROR,
+				'Missing '||(ExpectedLastAssessment - LastAssessment)||' Assessment(s) after Assessment '||LastAssessment||'.' as error_details,
+				SUBJECTNAME,KEY FROM TR_CHECK
+				WHERE LastAssessment < ExpectedLastAssessment /*To Check if last set of assessments are missing*/
+				),
+				ERROR_RECORDS AS (
+				SELECT -- CHECK 1
+				'Date of Baseline assessment after start of treatment' AS ERROR,
+				'Baseline assessment happened '||TRDY||' days after start of treatment' as ERROR_DETAILS,
+				 SUBJECTNAME,KEY FROM TU_PREP_LAG
+				WHERE upper(TRASMTTX) = 'BASELINE ASSESSMENT' and TRDY > 0
+				UNION ALL
+				SELECT -- CHECK 2
+				DISTINCT ERROR,ERROR_DETAILS,TU.SUBJECTNAME,TU.KEY FROM TU_PREP_LAG TU
+				INNER join MISSING_CHECK MC ON TU.SUBJECTNAME = MC.SUBJECTNAME AND TU.KEY = MC.KEY /* Should be greater then 1 Check Sub-140020004*/
+				UNION ALL
+				SELECT --CHECK 2.2
+				ERROR, ERROR_DETAILS,TU.SUBJECTNAME,TU.KEY FROM TU_PREP_LAG TU
+				INNER JOIN 
+				MISSING_CHECK2 MC ON TU.SUBJECTNAME = MC.SUBJECTNAME AND TU.KEY = MC.KEY
+				WHERE TU.TRASMTNO = TU.FirstAssessment 
+				UNION ALL
+				SELECT --CHECK 2.3
+				ERROR, ERROR_DETAILS,TU.SUBJECTNAME,TU.KEY FROM TU_PREP_LAG TU
+				INNER JOIN 
+				MISSING_CHECK3 MC ON TU.SUBJECTNAME = MC.SUBJECTNAME AND TU.KEY = MC.KEY 
+				WHERE TU.TRASMTNO = TU.LastAssessment
+				UNION ALL
+				SELECT -- CHECK 3
+				'Assessments not in chronological order' AS ERROR,
+				'Date of '||TRASMTTX||' is prior to  Date of '||prev_Assessment AS ERROR_DETAILS,
+				 SUBJECTNAME,KEY FROM TU_PREP_LAG
+				WHERE prev_Assessment is not null and PREV_TRDTC_OVER_TUSPID IS NOT NULL AND TRDTC < PREV_TRDTC_OVER_TUSPID
+				--and VISIT<>PREV_VISIT_OVER_TUSPID
+				UNION ALL
+				SELECT -- CHECK 3.1
+				'Assessments not in chronological order' AS ERROR,
+				'Date of '||TRASMTTX||' is same as Date of '||prev_Assessment AS ERROR_DETAILS,
+				 SUBJECTNAME,KEY FROM TU_PREP_LAG
+				WHERE prev_Assessment is not null and PREV_TRDTC_OVER_TUSPID IS NOT NULL AND TRDTC = PREV_TRDTC_OVER_TUSPID
+				--and VISIT<>PREV_VISIT_OVER_TUSPID
+				UNION ALL
+				SELECT -- CHECK 4
+				  'Missing Baseline Assessment for Target or Non Target Lesion' AS ERROR,
+				  'Missing Baseline Assessment' AS ERROR_DETAILS,
+				   SUBJECTNAME,KEY FROM TU_PREP_LAG
+				  WHERE PREV_VISIT_OVER_TUSPID IS NULL AND upper(TRASMTTX) <> 'BASELINE ASSESSMENT' AND upper(TRSCAT) <> 'NEW LESIONS'
+				  UNION ALL
+				SELECT -- CHECK 5
+				  'New Lesions should not have Baseline Assessment' AS ERROR,
+				  'New Lesions should not have Baseline Assessment' AS ERROR_DETAILS,
+				   SUBJECTNAME,KEY FROM TU_PREP_LAG
+				  WHERE PREV_VISIT_OVER_TUSPID IS NULL AND upper(TRASMTTX) = 'BASELINE ASSESSMENT' AND upper(TRSCAT) = 'NEW LESIONS'
+				   UNION ALL
+				SELECT -- CHECK 6
+				  'Missing Response Assessment for Target or Non Target Lesion' AS ERROR,
+				  'Missing Response Assessment for '||TRASMTTX AS ERROR_DETAILS,
+				   SUBJECTNAME,KEY FROM TU_PREP_LAG
+				  WHERE --RSDTC is null
+				  upper(TRASMTTX) <> 'BASELINE ASSESSMENT' and
+				  RSNO is null
+				 
+				   UNION ALL
+				SELECT -- CHECK 7
+				  'Same Assessment Date for Multiple Assessments' AS ERROR,
+				  'Multiple Assessment numbers with the same date of procedure for '||TRGRID AS ERROR_DETAILS,
+				   SUBJECTNAME,KEY FROM TU_PREP_LAG
+				  WHERE same_date_Same_lesion >1
+				UNION ALL
+				SELECT -- CHECK 7.1
+				  'Same Assessment Date for Multiple Assessments' AS ERROR,
+				  'Multiple Assessment numbers with the same date of procedure across lesions' AS ERROR_DETAILS,
+				   SUBJECTNAME,KEY FROM TU_PREP_LAG
+				  WHERE same_date_across_lesion >1
+				  UNION ALL
+				SELECT -- CHECK 8
+				 'Missing Assessment Date' AS ERROR,
+				 'Missing Assessment Date for '||(TRASMTTX)||'.' AS ERROR_DETAILS,
+				  SUBJECTNAME,KEY FROM TU_PREP_LAG
+				 WHERE TRASMTTX is not null and TRDTC is null
+				 UNION ALL
+				SELECT -- CHECK 9
+				 'Date outlier by Assessment Number' AS ERROR,
+				 'Assessment number #'||TRASMTNO ||' ('||Date_outlier||' different dates).' AS ERROR_DETAILS,
+				  SUBJECTNAME,KEY FROM TU_PREP_LAG
+				 WHERE Date_outlier >1
+				  UNION ALL
+				SELECT -- CHECK 10
+				 'New lesion on New Assessment' AS ERROR,
+				 'New lesion on New Assessment' AS ERROR_DETAILS,
+				  SUBJECTNAME,KEY FROM TU_PREP_LAG
+				 WHERE upper(TRSCAT) ='NEW LESIONS' AND New_Asses_Count =1
+				UNION ALL
+				SELECT -- CHECK 11
+				 'Response assessment provided at baseline' AS ERROR,
+				 'Response assessment provided at baseline' AS ERROR_DETAILS,
+				  SUBJECTNAME,KEY FROM TU_PREP_LAG
+				 WHERE RSNO=0
+				)
+				
+				Select B.*,A.*
+						  from SITE_INFOS B
+				      left join 
+				(
+				SELECT CASE WHEN ERROR IS NOT NULL THEN 'ERROR' END AS ERROR_FLAG,
+				ERROR, ERROR_DETAILS,TU.* FROM TU_PREP_LAG TU
+				LEFT JOIN ERROR_RECORDS ER
+				ON TU.SUBJECTNAME = ER.SUBJECTNAME AND TU.KEY = ER.KEY
+				)A
+				on B.`Subject` = A.SUBJECTNAME and B.DMpkey = A.pkey
+				
+				
+				", null, [EnableFolding=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"SUBJECTNAME", type text}})
+				in
+				    #"Changed Type"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

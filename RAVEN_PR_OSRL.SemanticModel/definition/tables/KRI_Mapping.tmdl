@@ -1,0 +1,40 @@
+table KRI_Mapping
+	lineageTag: 3c2ef734-86c3-41fe-af26-11501973ff6d
+
+	column kri
+		lineageTag: 61b961d8-db10-4497-b1ba-4e3280e08880
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [kri]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full KRI'
+		lineageTag: f6027dd2-bb45-47c0-b72d-7701c3238a51
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Full KRI]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KRI_Mapping = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "kri", STRING,
+				    "Full KRI", STRING,
+				    {
+				        {"AEI", "Adverse Event Incidence"},
+				        {"DET", "Data Entry Timeliness"},
+				        {"FU", "Site Issues"},
+				        {"PD", "Protocol Deviation Volume"},
+				        {"PI", "Principal Investigator Oversight"},
+				        {"QAO", "Query Aging of Open Queries"},
+				        {"QTAT", "Query Turn-Around Time"},
+				        {"QVOL", "Query Volume"}
+				    }
+				)
+
+	annotation PBI_Id = 1d4c0e761269472884ce1ce89fc5264b
+

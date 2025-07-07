@@ -1,0 +1,661 @@
+table ECG
+	lineageTag: bbd949e0-7501-40c0-9973-b4251536e2eb
+
+	measure '# Screen Failed' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(ECG[SubjectName]),NOT(ISBLANK(ECG[SCRFAILDT])),ALL(ECG))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 465a8f20-95b9-4b4b-9332-76d56dfd50d1
+
+	measure '# Enrolled' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(ECG[SubjectName]),NOT(ISBLANK(ECG[ENRDDT])),ALL(ECG))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 1ab21daf-dade-44cd-b7b7-6b630c5c42a4
+
+	measure '# End of Treatment' =
+			VAR A = CALCULATE(DISTINCTCOUNT(ECG[SubjectName]),NOT(ISBLANK(ECG[ENDTRTDT])), ALL(ECG))
+			RETURN IF(ISBLANK(A),0,A)
+		formatString: 0
+		lineageTag: 1f3d6dd6-c089-4864-b4bf-2b0a5ae1f0ea
+
+	column STUDYID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2fbafde6-7167-4291-922f-3f5c851fbce0
+		summarizeBy: none
+		sourceColumn: STUDYID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: abe89013-19d9-47c7-b990-59a1d2678d8a
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubjectName
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 35fb873d-9d72-4c20-a69b-17923adfcc7a
+		summarizeBy: none
+		sourceColumn: SubjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExaminationShortName
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ee0afcfb-f158-4933-99d2-6532c0d75622
+		summarizeBy: none
+		sourceColumn: ExaminationShortName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExaminationName
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5832abc6-9935-4157-807d-bb3b4cedc1fb
+		summarizeBy: none
+		sourceColumn: ExaminationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryforECG
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3ee01e96-fce4-4eaa-adb3-b97672308746
+		summarizeBy: none
+		sourceColumn: CategoryforECG
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryforECG
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 479016e6-1646-40e1-bde5-90dfa6cc48a8
+		summarizeBy: none
+		sourceColumn: SubcategoryforECG
+
+		annotation SummarizationSetBy = Automatic
+
+	column ECGPositionofSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fa8f4ae2-a360-4aea-b10b-23710d915500
+		summarizeBy: none
+		sourceColumn: ECGPositionofSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResultorFindinginOriginalUnits
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7092b4fc-28ee-46c3-b5b3-90ed3e36118b
+		summarizeBy: none
+		sourceColumn: ResultorFindinginOriginalUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodelistforthisTest
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f7031bfd-a24d-4395-bc5f-b0d64a682ca6
+		summarizeBy: none
+		sourceColumn: CodelistforthisTest
+
+		annotation SummarizationSetBy = Automatic
+
+	column CharacterResult_FindinginStdFormat
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 99ab34bf-12de-40c9-b4ec-93ad3ac6705f
+		summarizeBy: none
+		sourceColumn: CharacterResult_FindinginStdFormat
+
+		annotation SummarizationSetBy = Automatic
+
+	column MethodofECGTest
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 24471240-bc4e-456f-9d88-d86c4384b7ce
+		summarizeBy: none
+		sourceColumn: MethodofECGTest
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 339d5a42-b9f4-4bf8-bbbb-154887c188cc
+		summarizeBy: none
+		sourceColumn: Visit
+		sortByColumn: VsitNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column VsitNumber
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 37136928-fc48-4e9f-acc4-a7b718290fec
+		summarizeBy: none
+		sourceColumn: VsitNumber
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date_TimeofECG
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9d60048b-45d2-4d4b-96a1-ef83f8f5786a
+		summarizeBy: none
+		sourceColumn: Date_TimeofECG
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartRelativetoReferencePeriod
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7a6c806e-db9c-4e32-be57-39c3ff777810
+		summarizeBy: none
+		sourceColumn: StartRelativetoReferencePeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sitename
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6be3222c-deed-46b5-99ea-aaf271e7f061
+		summarizeBy: none
+		sourceColumn: Sitename
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE_CNTRY
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b521efc6-7b9f-4988-9c5f-d17c4b2cd16e
+		summarizeBy: none
+		sourceColumn: SITE_CNTRY
+
+		annotation SummarizationSetBy = Automatic
+
+	column subjecteg
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ea708391-e3d5-4a8a-aa9b-3ca8bf2fff87
+		summarizeBy: none
+		sourceColumn: subjecteg
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitcg
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0b66a532-9963-4324-a873-813ef58a483b
+		summarizeBy: none
+		sourceColumn: visitcg
+
+		annotation SummarizationSetBy = Automatic
+
+	column egtestcg
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3a43b718-5209-4563-b2b4-5626c16e4154
+		summarizeBy: none
+		sourceColumn: egtestcg
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_score
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 220f04f4-96fa-4d2a-b2c1-809b298c203e
+		summarizeBy: none
+		sourceColumn: status_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column valueav
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d8e90856-60d7-4f4e-8f10-08406e2fd699
+		summarizeBy: sum
+		sourceColumn: valueav
+
+		annotation SummarizationSetBy = Automatic
+
+	column empty
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f728ffda-94a5-4831-9e41-b558b9e877dd
+		summarizeBy: sum
+		sourceColumn: empty
+
+		annotation SummarizationSetBy = Automatic
+
+	column nd
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 97e23c4e-58ff-46a6-bc80-54128429de92
+		summarizeBy: sum
+		sourceColumn: nd
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubjectName1
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5d0187d5-4779-48ca-85ba-6da441cf9275
+		summarizeBy: none
+		sourceColumn: SubjectName1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit1
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5960b30d-de3d-4afd-b774-d1140e5211cd
+		summarizeBy: none
+		sourceColumn: Visit1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Egtest1
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2785217b-0227-477d-b922-3ab9f0052461
+		summarizeBy: none
+		sourceColumn: Egtest1
+
+		annotation SummarizationSetBy = Automatic
+
+	column SVT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d2629802-095c-4b7b-bf4b-6cce33f34569
+		summarizeBy: none
+		sourceColumn: SVT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clinically_Significant_Status
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 53d1b9e4-9c0b-437b-9c81-027b1af8b829
+		summarizeBy: none
+		sourceColumn: Clinically_Significant_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Study'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eadd25d2-ddfb-4725-8996-863536149d20
+		summarizeBy: none
+		sourceColumn: DM Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 60555adf-2437-4b2b-aa59-e4898801392e
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_Site_Name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5ee28074-7a1b-4d26-a685-b28623345e01
+		summarizeBy: none
+		sourceColumn: Country_Site_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject with EG?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 86e7ca4a-4d87-4d30-834d-194d71c6dc49
+		summarizeBy: none
+		sourceColumn: Subject with EG?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3573d8d8-e6e4-4876-be2a-afb1ebfe9ecc
+		summarizeBy: none
+		sourceColumn: DM Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 59d7ea8e-7e49-484d-bbf1-436f87b437d9
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0f1ed9d9-ddb6-467e-b931-a3aac72a5fde
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ff43f3a6-a268-4b50-a5cf-3e6579eb26e8
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 95d80fc6-f911-426a-8677-65cf8614689b
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 0a376aea-8a58-432d-9c6d-ad61eb3a2776
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: d4ca1018-aa1c-4dd9-8476-c8868e1ff004
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: a6f1617b-e01c-4b8c-b72b-aa42e7f66180
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column egdtc_raw
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 442ecb38-f62f-4cd9-a966-6d5fe3f89fdf
+		summarizeBy: none
+		sourceColumn: egdtc_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 78589e93-8ffc-429b-8409-4d499ddbd5f2
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bd209e13-5214-4ad4-ba55-492ff933b53e
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domain Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 945e3214-eb3d-4cd9-9ba3-d7889bc6ef52
+		summarizeBy: none
+		sourceColumn: Domain Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinically Significant'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6fbb3ac2-070e-4dec-a240-f5c9f7dd1afe
+		summarizeBy: none
+		sourceColumn: Clinically Significant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completion Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: da136775-43bd-4743-b8e0-6be0b0670f89
+		summarizeBy: none
+		sourceColumn: Completion Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason not done'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 58fe8c5e-1a8d-4697-adf9-887b2bac69f4
+		summarizeBy: none
+		sourceColumn: Reason not done
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sdtm Basic Violation'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 47ee1e62-7fb8-4db5-bcf7-c1a49c1bba38
+		summarizeBy: none
+		sourceColumn: Sdtm Basic Violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Character Result/Finding in Std Format'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dc58cd1f-4a18-4cf2-bb47-67cb960d6204
+		summarizeBy: none
+		sourceColumn: Character Result/Finding in Std Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 85e438aa-350c-4b8f-bb80-12a7971538b1
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ECG = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog= pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: ECG#(lf)Purpose: The purpose of this code is to fetch data from silver_20275_creedo_mockup.raven_v_dbc_sdtmp_base_eg  to present in ECG dashboard.#(lf)Programmer: Ramesh Sanka (EAIMU)#(lf)Version: 0.1#(lf)Date: 18th July 2024#(lf)--------------------------------------------------------------*/#(lf)#(lf)-- Below code uses to get the Test missing  information #(lf)#(lf) WITH ECG AS (
+				    SELECT DISTINCT 
+				        STUDYID, 
+				        UPPER(country) AS Country, 
+				        sitename AS Sitename, 
+				        concat(initcap(sitename), '-', initcap(country)) AS SITE_CNTRY, 
+				        SUBJECTNAME AS SubjectName, 
+				        CASE WHEN SUBJECTNAME IS NULL THEN """" ELSE SUBJECTNAME END AS SubjectName1, 
+				        CASE WHEN VISIT IS NULL THEN """" ELSE VISIT END AS Visit1, 
+				        CASE WHEN EGTEST IS NULL THEN """" ELSE EGTEST END AS Egtest1, 
+				        --UPPER(DOMAIN) AS Domain, 
+				        UPPER(EGTESTCD) AS ExaminationShortName, 
+				        UPPER(EGTEST) AS ExaminationName, 
+				        UPPER(EGCAT) AS CategoryforECG, 
+				        UPPER(EGCLSIG) AS `Clinically Significant`, 
+				        CASE 
+				            WHEN UPPER(EGCLSIG) = 'YES' THEN 'Abnormal-Clinically Significant' 
+				            WHEN UPPER(EGCLSIG) = 'NO' THEN 'Abnormal-Non Clinically Significant' 
+				            ELSE NULL 
+				        END AS Clinically_Significant_Status, 
+				        UPPER(EGSCAT) AS SubcategoryforECG,
+				        UPPER(EGPOS) AS ECGPositionofSubject, 
+				        EGORRES AS ResultorFindinginOriginalUnits, 
+				        UPPER(EGCODLST) AS CodelistforthisTest,
+				        UPPER(EGSTRESC) AS CharacterResult_FindinginStdFormat, 
+				        UPPER(EGMETHOD) AS MethodofECGTest,
+				        UPPER(VISIT) AS Visit, 
+				        VISITNUM AS VsitNumber,
+				        CONCAT(COALESCE(subjectname, ''), ' ', COALESCE(UPPER(visit), ''), ' ', COALESCE(UPPER(egtest), '')) AS SVT, 
+				        egdtc AS Date_TimeofECG,
+				        egdtc_raw, 
+				        UPPER(EGSTAT) AS `Completion Status`, 
+				        UPPER(EGSTRF) AS StartRelativetoReferencePeriod, 
+				        UPPER(EGREASND) AS `Reason not done`,  
+				        CASE 
+				            WHEN egdtc_raw IS NOT NULL THEN 'Value Available' 
+				            WHEN egdtc_raw IS NULL AND EGSTAT IS NULL THEN 'Empty' 
+				            WHEN egdtc_raw IS NULL AND EGSTAT IS NOT NULL THEN 'Not Done' 
+				            ELSE NULL 
+				        END AS Status,
+				        SDTM_BASIC_VIOLATION as `Sdtm Basic Violation`, 
+				        initcap(EGSTRESC) AS `Character Result/Finding in Std Format`, 
+				        EDC_FormLink  AS `EDC Form Link`
+				    FROM "&pSchemaName&"."& "v_csmm_eg  
+				), 
+				egcount AS (
+				    SELECT 
+				        subjectname1 AS subject,
+				        visit1 AS visit,
+				        egtest1 AS egtest,
+				        status_score,
+				        CASE WHEN status_score = 'Value Available' THEN COUNT(status_score) END AS valueav,
+				        CASE WHEN status_score = 'Not Done' THEN COUNT(status_score) END AS nd, 
+				        CASE WHEN status_score = 'Empty' THEN COUNT(status_score) END AS empty 
+				    FROM (
+				        SELECT 
+				            subjectname1,
+				            visit1,
+				            egtest1,
+				            CASE 
+				                WHEN dt IS NOT NULL THEN 'Value Available' 
+				                WHEN dt IS NULL AND st = 1 THEN 'Not Done' 
+				                WHEN dt IS NULL AND st = 0 THEN 'Empty' 
+				                ELSE NULL 
+				            END AS Status_Score 
+				        FROM (
+				            SELECT 
+				                subjectname1,
+				                visit1,
+				                egtest1,
+				                MIN(eg_impute) AS dt,
+				                MAX(egstat1) AS st 
+				            FROM (
+				                SELECT *, 
+				                    CASE WHEN egstat IS NOT NULL THEN 1 ELSE 0 END AS egstat1, 
+				                    CASE WHEN subjectname IS NULL THEN """" ELSE subjectname END AS subjectname1, 
+				                    CASE WHEN visit IS NULL THEN """" ELSE visit END AS visit1,  
+				                    CASE WHEN egtest IS NULL THEN """" ELSE egtest END AS egtest1  
+				                FROM (
+				                    SELECT *  
+				                    FROM "&pSchemaName&"."& "v_csmm_eg 
+				                    WHERE domain_source='EG'
+				                )
+				            ) 
+				            GROUP BY subjectname1, visit1, egtest1
+				        )
+				    ) 
+				    GROUP BY subjectname1, visit1, egtest1, Status_Score
+				), 
+				SITE_INFOS AS
+				(   
+				    SELECT DISTINCT 
+				        a.STUDYID AS Study,     
+				        a.Country,     
+				        a.SiteName as Site,     
+				        a.pkey,     
+				        concat(a.SiteName, """" - """") AS SiteName,     
+				        a.SUBJECTNAME,     
+				        a.domain_source as `Domain Source`,     
+				        a.SUBJECT_STATUS as `Subject Status`,
+				        a.ARM as `Arm`, 
+				        a.ACTARM as `Actual Arm`,
+						a.ARMNRS as `Reason Arm is Null`,
+				        a.SUBJECT_LOCKED as `Subject Locked`,
+				        --a.EDC_FORMlink as `EDC Form Link`, 
+				        --a.SDTM_BASIC_VIOLATION as `SDTM Basic Violation`, 
+				        a.SCRFAILDT, 
+				        a.ENRDDT, 
+				        a.ENDTRTDT   
+				    FROM "&pSchemaName&"."& "v_csmm_eg  a        
+				)
+				SELECT DISTINCT        
+				    SITE_INFOS.Study as `DM Study`,       
+				    --SITE_INFOS.COUNTRY AS Country,       
+				    SITE_INFOS.Site,       
+				    concat(SITE_INFOS.SiteName, SITE_INFOS.COUNTRY) as Country_Site_Name,       
+				    case when ECG.SubjectName is not null then 'Yes' else 'No' end as `Subject with EG?`,       
+				    SITE_INFOS.SUBJECTNAME as `DM Subject`,       
+				    SITE_INFOS.`Domain Source`,       
+				    SITE_INFOS.`Subject Status`,  
+				    SITE_INFOS.Arm,  
+				    SITE_INFOS.`Actual Arm`,     
+					SITE_INFOS.`Reason Arm is Null`,
+				    SITE_INFOS.`Subject Locked`, 
+				    --SITE_INFOS.`SDTM Basic Violation`,      
+				    SITE_INFOS.SCRFAILDT, 
+				    SITE_INFOS.ENRDDT, 
+				    SITE_INFOS.ENDTRTDT,       
+					egcount.subject AS subjecteg,
+				    egcount.visit AS visitcg,
+				    egcount.egtest AS egtestcg,
+				    egcount.status_score,
+				    valueav,
+				    empty,
+				    nd,
+				    ECG.*
+				FROM ECG 
+				LEFT JOIN SITE_INFOS ON ECG.STUDYID = SITE_INFOS.Study AND ECG.SubjectName = SITE_INFOS.SUBJECTNAME
+				LEFT JOIN egcount ON ECG.SubjectName1 = egcount.subject AND ECG.visit1 = egcount.visit AND ECG.egtest1 = egcount.egtest", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

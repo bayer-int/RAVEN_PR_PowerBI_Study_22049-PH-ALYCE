@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "9d476246576be30ce29c",
+  "displayName": "Listing",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fa795fb207c0ebc7a80a",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Latest Epoch"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "2fd093adc00d602534d8",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "069250c9c0055105a754",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "# Recent Subject Disposition Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "4d4edd9b03175fc92a0c",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "c01a6f5ffe9530d4a8bd",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Site"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "df408fa2ebd75fe25a7d",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "f0b0e94b67747dbdd1a9",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "60c7c0c98cd37c5cacbc",
+        "boundFilter": "df408fa2ebd75fe25a7d",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Country"
+          }
+        }
+      },
+      {
+        "name": "15134845a876f8548583",
+        "boundFilter": "c01a6f5ffe9530d4a8bd",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Site"
+          }
+        }
+      },
+      {
+        "name": "17f6bf5f127c61931073",
+        "boundFilter": "4d4edd9b03175fc92a0c",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Subject"
+          }
+        }
+      },
+      {
+        "name": "9031641d1a7690704000",
+        "boundFilter": "069250c9c0055105a754",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "# Recent Subject Disposition Status"
+          }
+        }
+      },
+      {
+        "name": "a596859795c717c51362",
+        "boundFilter": "2fd093adc00d602534d8",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "category"
+          }
+        }
+      },
+      {
+        "name": "35b7ad4516aa50e80701",
+        "boundFilter": "fa795fb207c0ebc7a80a",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OEF"
+              }
+            },
+            "Property": "Latest Epoch"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F0F3F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "100D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

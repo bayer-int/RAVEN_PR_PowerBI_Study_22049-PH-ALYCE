@@ -1,0 +1,215 @@
+table measure
+	lineageTag: adf83881-a5c3-42e8-836e-cff682f07574
+
+	measure 'Title Reasons' = ```
+			
+			var a = "Reasons for Dose Modifications - Overall"
+			var b = "Reasons for Dose Modifications - Across Countries"
+			var c = "Reasons for Dose Modifications - Across Sites"
+			var d = "Reasons for Dose Modifications - Across Visits"
+			var e = "Reasons for Dose Modifications - Across Treatment"
+			var f = SELECTEDVALUE('ECNavigationParameter'[Parameter Fields])
+			var g = IF(f="'EC'[Study]", a,
+			            IF(f="'EC'[Country]", b, 
+			            IF(f="'EC'[Site]", c,
+			            IF(f="'EC'[Visit]", d,
+			            IF(f="'EC'[ECTRT]", e
+			            )
+			            )
+			            )
+			            )
+			           )
+			return g
+			```
+		lineageTag: 192754ed-e726-47a8-8e15-9671fd287caf
+
+	measure 'Title Rate' = ```
+			
+			var a = "Dose Modification Rate - Overall"
+			var b = "Dose Modification Rate - Across Countries"
+			var c = "Dose Modification Rate - Across Sites"
+			var d = "Dose Modification Rate - Across Visits"
+			var e = "Dose Modification Rate - Across Treatment"
+			var f = SELECTEDVALUE('ECNavigationParameter'[Parameter Fields])
+			var g = IF(f="'EC'[Study]", a,
+			            IF(f="'EC'[Country]", b, 
+			            IF(f="'EC'[Site]", c,
+			            IF(f="'EC'[Visit]", d,
+			            IF(f="'EC'[ECTRT]", e
+			            )
+			            )
+			            )
+			            )
+			           )
+			return g
+			```
+		lineageTag: f7ed411f-38ca-4f14-aee6-200f417fb249
+
+	measure 'SRS Version' = 4.0
+		formatString: 0.0
+		lineageTag: abcaff1e-da01-4ef7-93ed-6436bb079800
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('INFO'[Subject]),INFO[ENRDDT]<>BLANK(),ALL(Info))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 071c3183-2f79-40fd-b0d1-e1d0d7a92382
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(INFO[Subject]),INFO[SCRFAILDT]<>BLANK(),ALL(Info))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 27082487-758c-499a-a9be-0acdc53c2190
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('INFO'[Subject]),INFO[ENDTRTDT]<>BLANK(),ALL(Info))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 1f410252-7c84-48c6-b40c-6a670d3ed81f
+
+	measure '# of Subjects enrolled' = ```
+			
+			var  a = CALCULATE(DISTINCTCOUNT('#Scr Completed'[Subject]))
+			return IF(ISBLANK(a),0,a)
+			
+			```
+		formatString: 0
+		lineageTag: 1d75f584-e32a-4209-877b-7cdc0bc9bbbe
+
+	measure '# of Subjects treated' = ```
+			
+			var  a = CALCULATE(DISTINCTCOUNT('#Scr Completed'[Subject]))
+			return IF(ISBLANK(a),0,a)
+			
+			```
+		formatString: 0
+		lineageTag: 689d7ff1-c6bb-40fd-9f6c-0fc068b9bbae
+
+	measure 'First Treatment Date' =
+			
+			var a = CALCULATE(min(EC[ECSTDAT]),ALLEXCEPT(EC,EC[Subject],EC[ECTRT]))
+			return a
+		lineageTag: 0cb6a037-8b38-4c2d-8140-b98c7348e85b
+
+	measure 'Difference in days' =
+			
+			var a = DATEDIFF(MIN(EC[ScrCmplDate]),MIN(EC[ECSTDAT]),Day)
+			var b = IF(a > 0 || a < 0  , a)
+			return b
+		formatString: 0
+		lineageTag: d8b2d4cd-28ae-4bb2-aa71-17b93efa2581
+
+	measure 'Rate for ECDOSMOD' =
+			
+			var a = CALCULATE(COUNT(EC[Subject]))--,FILTER(EC,UPPER(EC[ECDOSMOD]) <> "NONE"))
+			var b = CALCULATE(COUNT(EC[Subject]),ALL(EC[ECDOSMOD]))
+			var c =  DIVIDE(a,b)
+			return c
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: eb819bb6-0969-4f49-882b-c476c36a8651
+
+	measure 'Title Modifications #' = ```
+			
+			var a = "Dose Modifications - Overall [#]"
+			var b = "Dose Modifications - Across Countries [#]"
+			var c = "Dose Modifications - Across Sites [#]"
+			var d = "Dose Modifications - Across Visits [#]"
+			var e = "Dose Modifications - Across Treatment [#]"
+			var f = SELECTEDVALUE('ECNavigationParameter'[Parameter Fields])
+			var g = IF(f="'EC'[Study]", a,
+			            IF(f="'EC'[Country]", b, 
+			            IF(f="'EC'[Site]", c,
+			            IF(f="'EC'[Visit]", d,
+			            IF(f="'EC'[ECTRT]", e
+			            )
+			            )
+			            )
+			            )
+			           )
+			return g
+			```
+		lineageTag: a2a35f01-7ff7-4eda-904e-01340431b82b
+
+	measure 'Title Modifications %' = ```
+			
+			var a = "Dose Modifications - Overall[%]"
+			var b = "Dose Modifications - Across Countries[%]"
+			var c = "Dose Modifications - Across Sites[%]"
+			var d = "Dose Modifications - Across Visits[%]"
+			var e = "Dose Modifications - Across Treatment[%]"
+			var f = SELECTEDVALUE('ECNavigationParameter'[Parameter Fields])
+			var g = IF(f="'EC'[Study]", a,
+			            IF(f="'EC'[Country]", b, 
+			            IF(f="'EC'[Site]", c,
+			            IF(f="'EC'[Visit]", d,
+			            IF(f="'EC'[ECTRT]", e
+			            )
+			            )
+			            )
+			            )
+			           )
+			return g
+			```
+		lineageTag: 0e5726ee-864b-4e8c-9b3b-d46f7921c795
+
+	measure '% Inconsistency' =
+			
+			var a = COUNT(Inconsistency[Subject])
+			var b = CALCULATE(COUNT(Inconsistency[Subject]),all(Inconsistency))
+			var c = DIVIDE(a,b)
+			return c
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 85c47a00-af61-42dc-9e61-4cd78385c647
+
+	measure 'Title Inconsistency #' = ```
+			
+			var a = "Dose Modification Inconsistencies - Overall [#]"
+			var b = "Dose Modification Inconsistencies - Across Countries [#]"
+			var c = "Dose Modification Inconsistencies - Across Sites [#]"
+			var f = SELECTEDVALUE('Parameter'[Parameter Fields])
+			var g = IF(f="'Inconsistency'[Study]", a,
+			            IF(f="'Inconsistency'[Country]", b, 
+			            IF(f="'Inconsistency'[Site]", c           
+			            )
+			            )
+			           )
+			return g
+			```
+		lineageTag: 79528cdc-3553-4644-90d9-893a1258f18e
+
+	measure 'Title Inconsistency %' = ```
+			
+			var a = "Dose Modification Inconsistencies - Overall [%]"
+			var b = "Dose Modification Inconsistencies - Across Countries [%]"
+			var c = "Dose Modification Inconsistencies - Across Sites [%]"
+			var f = SELECTEDVALUE('Parameter'[Parameter Fields])
+			var g = IF(f="'Inconsistency'[Study]", a,
+			            IF(f="'Inconsistency'[Country]", b, 
+			            IF(f="'Inconsistency'[Site]", c           
+			            )
+			            )
+			           )
+			return g
+			```
+		lineageTag: e357a2b5-91ec-4f2c-8b0e-734cb9bf7d49
+
+	column Column
+		formatString: 0
+		lineageTag: ed75d0b8-55d6-4dfd-bc57-e41b2533cf91
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4433da3dab8b40369f54033159eb281a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

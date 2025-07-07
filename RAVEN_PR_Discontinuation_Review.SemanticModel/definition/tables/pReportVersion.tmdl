@@ -1,0 +1,19 @@
+table pReportVersion
+	lineageTag: 04e3b96e-ac0f-4031-8a51-badf235c9dee
+
+	column pReportVersion
+		dataType: string
+		lineageTag: 64442b60-f151-4666-ab4b-8739fb9a5d80
+		summarizeBy: none
+		sourceColumn: pReportVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pReportVersion = m
+		mode: import
+		source = "1.0.0" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

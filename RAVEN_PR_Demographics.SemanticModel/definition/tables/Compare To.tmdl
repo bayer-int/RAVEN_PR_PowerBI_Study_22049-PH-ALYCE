@@ -1,0 +1,58 @@
+table 'Compare To'
+	lineageTag: ee56dcaa-9c6e-4dad-aeb1-e4f1af52a554
+
+	column 'Compare To'
+		lineageTag: cca1a85d-73c7-46a3-aa16-a4859625832e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Compare Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Compare Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compare Fields'
+		isHidden
+		lineageTag: bb000d19-0a51-477d-907c-fa3d7a919e29
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Compare Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compare Order'
+		isHidden
+		formatString: 0
+		lineageTag: 02f3cc27-ce29-4d60-9559-c188c9f6bc2e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compare To2' = 'Compare To'[Compare To]
+		lineageTag: b3668165-0e41-4acb-9db0-847c46c49d7d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Compare To' = calculated
+		mode: import
+		source = ```
+				{
+				    ("Age Group", NAMEOF('DM'[Age Bin]), 0),
+				    ("Sex", NAMEOF('DM'[SEX]), 1),
+				    ("Race", NAMEOF('DM'[RACE]), 2),
+				    ("Ethnicity", NAMEOF('DM'[ETHNIC]), 3)   
+				    
+				}
+				```
+
+	annotation PBI_Id = fee341a29ec7457c8730ee9ccb7b76a2
+

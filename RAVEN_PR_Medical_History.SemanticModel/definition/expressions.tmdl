@@ -28,17 +28,6 @@ expression pSchemaName = "gold_csmm_testdata_template" meta [IsParameterQuery=tr
 
 	annotation PBI_NavigationStepName = Navigation
 
-expression 'Info Page' =
-		let
-		    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath , [Catalog= pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: AER#(lf)Purpose: The purpose of this code is to fetch Total Number of Subjects along with Subject Status available #(lf)in Demography Domain for each Site to populate Card Vizulization on Information page .#(lf)Programmer: Anil Joshi (EPTIG)#(lf)Version: 0.1#(lf)Date: 23June2024#(lf)--------------------------------------------------------------*/#(lf)Select distinct dm.STUDYID as Study,#(lf)dm.SITENAME  as Site,#(lf)dm.SUBJECTNAME as DMSubject,#(lf)ss.SUBJECT_POPULATION,#(lf)ss.SUBJECT_STATUS,#(lf)ss.HARD_LOCKED_SUBJECTS#(lf)#(lf)#(lf) from  "&pSchemaName&"."&"v_csmm_dm dm#(lf) left join  "&pSchemaName&"."&"v_csmm_subject_status ss#(lf)     on DM.SUBJECTNAME=ss.SubjectName and dm.STUDYID=ss.STUDYID#(lf)     where dm.STUDYID ='"&pStudyno&"'", null, [EnableFolding=true])
-		in
-		    Source
-	lineageTag: e78d7bb9-23ad-4daa-b901-6d2e1b971e2f
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Table
-
 /// Select Catalog Name
 expression pCatalog = "catalog_alyce_pr_dev_silver" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: fb37294a-b377-4d66-8a7e-d445e81f5a0d

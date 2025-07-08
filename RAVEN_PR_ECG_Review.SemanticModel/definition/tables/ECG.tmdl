@@ -555,7 +555,7 @@ table ECG
 				        SDTM_BASIC_VIOLATION as `Sdtm Basic Violation`, 
 				        initcap(EGSTRESC) AS `Character Result/Finding in Std Format`, 
 				        EDC_FormLink  AS `EDC Form Link`
-				    FROM "&pSchemaName&"."& "v_csmm_eg  
+				    FROM "&pSchemaName&"."&"v_csmm_eg  
 				), 
 				egcount AS (
 				    SELECT 
@@ -592,7 +592,7 @@ table ECG
 				                    CASE WHEN egtest IS NULL THEN """" ELSE egtest END AS egtest1  
 				                FROM (
 				                    SELECT *  
-				                    FROM "&pSchemaName&"."& "v_csmm_eg 
+				                    FROM "&pSchemaName&"."&"v_csmm_eg 
 				                    WHERE domain_source='EG'
 				                )
 				            ) 
@@ -621,7 +621,7 @@ table ECG
 				        a.SCRFAILDT, 
 				        a.ENRDDT, 
 				        a.ENDTRTDT   
-				    FROM "&pSchemaName&"."& "v_csmm_eg  a        
+				    FROM "&pSchemaName&"."&"v_csmm_eg  a        
 				)
 				SELECT DISTINCT        
 				    SITE_INFOS.Study as `DM Study`,       

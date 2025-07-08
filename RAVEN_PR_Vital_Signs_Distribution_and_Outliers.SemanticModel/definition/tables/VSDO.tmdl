@@ -553,7 +553,7 @@ table VSDO
 				    SUBJECT_LOCKED,
 				    DOMAIN_SOURCE as DomainSource,
 				FIRSTSUBMITDT, SCRFAILDT, ENRDDT, ENDTRTDT
-				    from   "&pSchemaName&"."&" v_csmm_vs
+				    from   "&pSchemaName&"."&"v_csmm_vs
 				     
 				     ),
 				
@@ -579,7 +579,7 @@ table VSDO
 				  OUTLIER_CATEGORY as Score,
 				  OUTLIER_CATEGORY_ORDER,
 				    pkey as VSpkey
-				    from   "&pSchemaName&"."&" v_csmm_vs
+				    from   "&pSchemaName&"."&"v_csmm_vs
 				    
 				WHERE
 				  VSSTRESN IS NOT NULL
@@ -613,10 +613,10 @@ table VSDO
 							WHEN UPPER(gsm1.flag)= 'LOW' THEN 3 END AS FLAG_SORT_country 
 				FROM SITE_INFOS
 				Left Join VS ON SITE_INFOS.DMSubject = VS.SUBJECTNAME and SITE_INFOS.DMpkey = vs.vspkey 
-				LEFT JOIN "&pSchemaName&"."&" gsm_scores_VSDO gsm ON
+				LEFT JOIN "&pSchemaName&"."&"gsm_scores_VSDO gsm ON
 							SITE_INFOS.Site_ID = gsm.GROUP_ID
 							AND gsm.level = 'Site'
-						LEFT JOIN "&pSchemaName&"."&" gsm_scores_VSDO gsm1 ON
+						LEFT JOIN "&pSchemaName&"."&"gsm_scores_VSDO gsm1 ON
 							SITE_INFOS.Country = gsm1.GROUP_ID
 							AND gsm1.level = 'Country'
 				

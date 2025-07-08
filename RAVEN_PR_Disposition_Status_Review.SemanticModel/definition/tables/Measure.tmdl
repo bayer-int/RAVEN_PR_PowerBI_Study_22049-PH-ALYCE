@@ -1,0 +1,44 @@
+table Measure
+	lineageTag: c758600e-f456-4a12-9bc0-3faceb7d76e1
+
+	measure '# Subjects' =
+			
+			var a = DISTINCTCOUNT(OEF[Subject])
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: a6bd47d5-6c18-4830-a03a-c7b2bf165042
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('OEF'[Subject]),NOT(ISBLANK(OEF[SCRFAILDT])),ALL(OEF))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 6f28e775-efe9-41ad-9d87-2e01979f6ad3
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('OEF'[Subject]),NOT(ISBLANK(OEF[ENRDDT])),ALL(OEF))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: da640972-8cd9-433f-8b9a-c5e17e2ffabc
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('OEF'[Subject]),NOT(ISBLANK(OEF[ENDTRTDT])),ALL(OEF))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: dddaa1c1-96e3-47f5-a014-85c5b1a80606
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

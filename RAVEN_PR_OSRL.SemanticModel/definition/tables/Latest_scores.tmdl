@@ -1,0 +1,341 @@
+table Latest_scores
+	lineageTag: ece8797c-e6d8-4914-a746-c33752aa5515
+
+	measure MaxAEI =
+			
+			MAX(Latest_scores[AEI]) + 6
+		lineageTag: d08639af-d209-4fd7-bcbb-c3b0234c50e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxDET =
+			
+			MAX(Latest_scores[DET]) + 6
+		lineageTag: 94d6a750-ca63-4a57-9b22-982af69a0327
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxFU =
+			
+			MAX(Latest_scores[FU]) + 6
+		lineageTag: e02c2cbb-148b-4bb5-a904-825fe3f429fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxOSRL =
+			
+			MAX(Latest_scores[OVERALL]) + 6
+		lineageTag: cd71ab60-9450-4beb-83bf-12c8bc4a8abc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxPD =
+			
+			MAX(Latest_scores[PD]) + 6
+		lineageTag: 9df5112d-1524-416f-a3a2-bda8e240146f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxPI =
+			
+			MAX(Latest_scores[PI]) + 6
+		lineageTag: c851c511-17f5-4274-8f4d-5a2b08403354
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxQAO =
+			
+			MAX(Latest_scores[QAO]) + 6
+		lineageTag: 18a85842-c22a-4c24-9c0f-a7f5c5c4bd7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxQTAT =
+			
+			MAX(Latest_scores[QTAT]) + 6
+		lineageTag: d6af8e5d-6470-4170-83b9-5071de553a2e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxQVOL =
+			
+			MAX(Latest_scores[QVOL]) + 6
+		lineageTag: 76d5f90f-b85b-44e0-9e7b-c3bab93ad96d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Low OSRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_scores),
+			        FILTER(
+			            Latest_scores,
+			         Latest_scores[flag_OVERALL] = "low"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 765aa9aa-c486-4f0b-a711-3d555c15c03c
+
+	measure '# Medium OSRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_scores),
+			        FILTER(
+			            Latest_scores,
+			         Latest_scores[flag_OVERALL] = "medium"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 13b0b81d-215c-4eb9-870a-f6cc44ce5abc
+
+	measure '# High OSRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_scores),
+			        FILTER(
+			            Latest_scores,
+			         Latest_scores[flag_OVERALL] = "high"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 3394e0cd-951c-461a-ad0f-1a6713dadb60
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5f779e63-7b68-472d-8b56-56a478bfb084
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEI
+		dataType: double
+		sourceProviderType: double
+		lineageTag: dc6a4cdc-722a-421f-a8ea-0e9e9c291e82
+		summarizeBy: none
+		sourceColumn: AEI
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DET
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 89df5c1f-cf0d-4972-ba5a-1a5c88364332
+		summarizeBy: none
+		sourceColumn: DET
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FU
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 804b5cc5-8399-44a3-84e6-345b99b1f53c
+		summarizeBy: none
+		sourceColumn: FU
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OVERALL
+		dataType: double
+		sourceProviderType: double
+		lineageTag: efbd8b06-ed99-4f54-b89b-f6d416af5b28
+		summarizeBy: none
+		sourceColumn: OVERALL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PD
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 2d0f5af2-60e2-48bc-887a-a831fb7f3c11
+		summarizeBy: none
+		sourceColumn: PD
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PI
+		dataType: int64
+		sourceProviderType: int
+		lineageTag: 04f6cb0e-65c9-4a18-b021-a296bf32dcd4
+		summarizeBy: none
+		sourceColumn: PI
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QAO
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 4bea1d7a-f2fd-4b3f-9f41-14189a3bcbc7
+		summarizeBy: none
+		sourceColumn: QAO
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTAT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 676d4fa5-2529-47fd-8665-2283d56b2b33
+		summarizeBy: none
+		sourceColumn: QTAT
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QVOL
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 2df34a74-7177-45b8-961c-ba4ba95481c8
+		summarizeBy: none
+		sourceColumn: QVOL
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Random_Value
+		dataType: double
+		sourceProviderType: double
+		lineageTag: dc3f1a9b-63ef-4567-a16b-75df2055b4b1
+		summarizeBy: none
+		sourceColumn: Random_Value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_AEI
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fa1e8846-0fc3-42e9-a4a8-98e7d6300a67
+		summarizeBy: none
+		sourceColumn: flag_AEI
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_DET
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 24213f53-0b11-4336-8aa9-49c249b59d39
+		summarizeBy: none
+		sourceColumn: flag_DET
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_FU
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bea8f529-6497-4a79-b104-aef4e1d3be15
+		summarizeBy: none
+		sourceColumn: flag_FU
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_OVERALL
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 365fb456-c687-4680-bb5d-5c34c7ac571f
+		summarizeBy: none
+		sourceColumn: flag_OVERALL
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_PD
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 43010306-65ca-453e-827f-998c1a5b583f
+		summarizeBy: none
+		sourceColumn: flag_PD
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_PI
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 57142919-9091-4884-867a-776b5191a07c
+		summarizeBy: none
+		sourceColumn: flag_PI
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_QAO
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 10942c17-bccc-4382-b159-9141b150dfad
+		summarizeBy: none
+		sourceColumn: flag_QAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_QTAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 31a0ce14-32ec-4322-ba47-45f869e066b3
+		summarizeBy: none
+		sourceColumn: flag_QTAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_QVOL
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e444f1fd-eea8-4b40-8e19-78aedf1bf652
+		summarizeBy: none
+		sourceColumn: flag_QVOL
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 95d89cf5-ac50-4f17-9257-9b48f2ab23c7
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f8814c0c-68cf-40ea-ace1-5e181aea47ab
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Latest_scores = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "WITH Latest_Scores AS (#(lf)    SELECT #(lf)        group_id,#(lf)        kri,#(lf)        score,  -- Always select the score#(lf)        flag,   -- Select the flag column#(lf)        LOAD_TIMESTAMP,#(lf)        country,  -- Include the country column#(lf)        level,    -- Include the level column#(lf)        ROW_NUMBER() OVER (PARTITION BY group_id, kri ORDER BY LOAD_TIMESTAMP DESC) AS rn#(lf)    FROM #(lf)        "&pSchemaName&"."&"osrl_scores    #(lf)    WHERE #(lf)        kri IN ('AEI', 'DET', 'FU', 'OVERALL', 'PD', 'PI', 'QAO', 'QTAT', 'QVOL')  -- Filter for specific kri values#(lf))#(lf)#(lf)SELECT #(lf)    group_id,#(lf)    MAX(CASE WHEN kri = 'AEI' THEN score END) AS AEI,#(lf)    MAX(CASE WHEN kri = 'DET' THEN score END) AS DET,#(lf)    MAX(CASE WHEN kri = 'FU' THEN score END) AS FU,#(lf)    MAX(CASE WHEN kri = 'OVERALL' THEN score END) AS OVERALL,#(lf)    MAX(CASE WHEN kri = 'PD' THEN score END) AS PD,#(lf)    MAX(CASE WHEN kri = 'PI' THEN #(lf)        CASE #(lf)            WHEN flag = 'low' THEN 1 #(lf)            WHEN flag = 'high' THEN 0 #(lf)            ELSE NULL  -- Handle other cases if necessary#(lf)        END #(lf)    END) AS PI,#(lf)    MAX(CASE WHEN kri = 'QAO' THEN score END) AS QAO,#(lf)    MAX(CASE WHEN kri = 'QTAT' THEN score END) AS QTAT,#(lf)    MAX(CASE WHEN kri = 'QVOL' THEN score END) AS QVOL,#(lf)    MAX(CASE WHEN kri = 'AEI' THEN flag END) AS flag_AEI,  -- Include flag for AEI#(lf)    MAX(CASE WHEN kri = 'DET' THEN flag END) AS flag_DET,  -- Include flag for DET#(lf)    MAX(CASE WHEN kri = 'FU' THEN flag END) AS flag_FU,    -- Include flag for FU#(lf)    MAX(CASE WHEN kri = 'OVERALL' THEN flag END) AS flag_OVERALL,  -- Include flag for OVERALL#(lf)    MAX(CASE WHEN kri = 'PD' THEN flag END) AS flag_PD,    -- Include flag for PD#(lf)    MAX(CASE WHEN kri = 'PI' THEN flag END) AS flag_PI,    -- Include flag for PI#(lf)    MAX(CASE WHEN kri = 'QAO' THEN flag END) AS flag_QAO,  -- Include flag for QAO#(lf)    MAX(CASE WHEN kri = 'QTAT' THEN flag END) AS flag_QTAT,  -- Include flag for QTAT#(lf)    MAX(CASE WHEN kri = 'QVOL' THEN flag END) AS flag_QVOL,#(lf)    RAND() AS Random_Value,#(lf)    MAX(country) AS country,  -- Include country in the final output#(lf)    MAX(level) AS level  -- Include level in the final output#(lf)#(lf)FROM #(lf)    Latest_Scores#(lf)WHERE #(lf)    rn = 1  -- Only take the latest record for each group_id and kri#(lf)GROUP BY #(lf)    group_id#(lf)ORDER BY #(lf)    group_id", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

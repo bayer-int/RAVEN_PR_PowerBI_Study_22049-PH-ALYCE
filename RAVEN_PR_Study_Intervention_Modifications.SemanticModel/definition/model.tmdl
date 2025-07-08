@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["#Scr Completed","# Treated","pServerHostName","pStudyno","pHTTPPath","pCatalog","Domain Refresh Date All","pSchemaName","Domain Refresh Date","EC","Env","Inconsistency","Info","pReportVersion"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.140.1577.0 (25.02)+00af0910c5ca19a229c472b0dfc17a2c488f6b0a
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table measure
+ref table ECNavigationParameter
+ref table '#Scr Completed'
+ref table '# Treated'
+ref table 'Domain Refresh Date'
+ref table 'Domain Refresh Date All'
+ref table EC
+ref table Env
+ref table Info
+ref table Inconsistency
+ref table Parameter
+ref table pReportVersion
+
+ref cultureInfo en-US
+

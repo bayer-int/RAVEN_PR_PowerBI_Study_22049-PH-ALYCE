@@ -6,15 +6,14 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DM","Measure","pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Domain Refresh Date","Domain Refresh Date All","Env","pReportVersion"]
+annotation PBI_QueryOrder = ["DM","Measure","pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Refresh Date","Env","pReportVersion"]
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBIDesktopVersion = 2.140.1577.0 (25.02)+00af0910c5ca19a229c472b0dfc17a2c488f6b0a
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table DateTableTemplate_7574dbb4-abc2-462f-95da-6221a6283deb
 ref table DM
 ref table Measure
 ref table 'Select Details'
@@ -22,12 +21,7 @@ ref table Dimension
 ref table 'Compare To'
 ref table 'Compare with '
 ref table Dimension_Site
-ref table 'Domain Refresh Date'
-ref table LocalDateTable_3653f4aa-fbc7-4c9f-b8e0-93c0acf429f2
-ref table 'Domain Refresh Date All'
-ref table LocalDateTable_30bef9e6-a2c0-48a9-94ed-afdff81c5e56
-ref table LocalDateTable_2c9dce5d-003d-4bb9-ac99-b52ca586c118
-ref table LocalDateTable_c59638d1-8e49-435a-836f-b025df5d9a0e
+ref table 'Refresh Date'
 ref table Env
 ref table pReportVersion
 

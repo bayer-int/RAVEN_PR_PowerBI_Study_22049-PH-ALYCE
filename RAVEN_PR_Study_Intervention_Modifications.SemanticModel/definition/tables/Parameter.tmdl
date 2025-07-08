@@ -1,0 +1,49 @@
+table Parameter
+	lineageTag: 6bb04dcd-b79c-4763-8165-eeecbd4ee069
+
+	column Parameter
+		lineageTag: 6c716b06-f1c0-47bd-affa-9eee8110fc58
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 0dc90a8b-869c-418f-9a88-3ada691f354a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8cf9db82-cffd-4266-9952-0283a0147e93
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('Inconsistency'[Study]), 0),
+				    ("Country", NAMEOF('Inconsistency'[Country]), 1),
+				    ("Site", NAMEOF('Inconsistency'[Site]), 2)
+				}
+
+	annotation PBI_Id = 1b168aa8125c4018b4fda6b599bfbd65
+

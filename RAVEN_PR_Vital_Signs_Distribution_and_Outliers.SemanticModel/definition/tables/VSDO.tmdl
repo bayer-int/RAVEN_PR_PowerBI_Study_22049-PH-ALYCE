@@ -1,0 +1,632 @@
+table VSDO
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	column Completion_Status
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ba1a16e5-622d-4136-a849-b3ec291c8925
+		summarizeBy: none
+		sourceColumn: Completion_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 287bbb82-ac7a-4575-b60c-015055193ed2
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 36bd308e-cdd0-45f3-8fff-58d7dcc1fefc
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site_ID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c0b9f8b0-b1c1-4fa3-ab43-bc4e2008d553
+		summarizeBy: none
+		sourceColumn: Site_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: fdcef7ea-a71f-4c9d-ae02-f858bd853131
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Unit
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 707f6c92-cd7c-4b0d-b2c4-73df3d56e2e2
+		summarizeBy: none
+		sourceColumn: Age_Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column VS_Test
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7a87422e-53ce-4d7a-9713-715d813df4e9
+		summarizeBy: none
+		sourceColumn: VS_Test
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bc2b5249-d5c7-4098-96c6-fbdd56159f81
+		summarizeBy: sum
+		sourceColumn: Result
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2ac2b296-0c2a-42c4-a484-ee94f5410d31
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit_number
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 9af35104-c659-452a-a6ca-b920d87ac735
+		summarizeBy: sum
+		sourceColumn: Visit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 275d876b-0430-4fa0-9cce-37c69eb7407e
+		summarizeBy: none
+		sourceColumn: Visit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 58f208ac-0c3b-4b42-9f79-07bbad4a4e00
+		summarizeBy: none
+		sourceColumn: Start_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Median
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 244f85f5-9246-4b99-b200-00517616c39f
+		summarizeBy: sum
+		sourceColumn: Median
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column q1
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 01dca0ef-21a9-45df-a173-7bc22b6af504
+		summarizeBy: sum
+		sourceColumn: q1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column q3
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 8cefe0ad-f308-4288-a025-2dbdf893fea4
+		summarizeBy: sum
+		sourceColumn: q3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IQR
+		dataType: double
+		sourceProviderType: double
+		lineageTag: f2dcf564-2a62-4606-8c0e-3623af93cb90
+		summarizeBy: sum
+		sourceColumn: IQR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SDTM_BASIC_VIOLATION
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 14baf34d-4006-442d-8277-cf58644e1cc1
+		summarizeBy: none
+		sourceColumn: SDTM_BASIC_VIOLATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7b5cbca8-f1d2-4708-a1c1-950d550151d0
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECTNAME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8133d6b4-fdb1-4fc6-a530-02bda3cbeb8f
+		summarizeBy: none
+		sourceColumn: SUBJECTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column VSSTRESN
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 05b91e3b-de82-47af-b20b-c403f4241b02
+		summarizeBy: sum
+		sourceColumn: VSSTRESN
+
+		annotation SummarizationSetBy = Automatic
+
+	column VSSTRESU
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 740e46f9-fb54-4b30-8789-e0ccd2ec2430
+		summarizeBy: none
+		sourceColumn: VSSTRESU
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT_LOCKED
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 155eb7f1-4182-47b8-9da5-c9ee0eb5b61e
+		summarizeBy: none
+		sourceColumn: SUBJECT_LOCKED
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTARM
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f5df35fa-fd18-45fb-9791-0d85b108deaa
+		summarizeBy: none
+		sourceColumn: ACTARM
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTLIER_CATEGORY_ORDER
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 42f37c90-d30b-46ef-8c76-f05155d0bf99
+		summarizeBy: sum
+		sourceColumn: OUTLIER_CATEGORY_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column DMSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 079b948c-b82a-4880-864e-c080adf278c5
+		summarizeBy: none
+		sourceColumn: DMSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECT_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 40413855-14ff-4ad0-a102-892f4f32e939
+		summarizeBy: none
+		sourceColumn: SUBJECT_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARM
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7c7bdc36-a69c-4485-8d3d-60bdf9b22935
+		summarizeBy: none
+		sourceColumn: ARM
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDC_FORMlink
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 039fbf3c-de63-4755-8c03-80f73f70ffdc
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC_FORMlink
+
+		annotation SummarizationSetBy = Automatic
+
+	column DMpkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e6ed95a8-6e88-409f-bf0c-9677226f599f
+		summarizeBy: none
+		sourceColumn: DMpkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DomainSource
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e8070f6c-5ee7-49df-9e2a-351a304e3c87
+		summarizeBy: none
+		sourceColumn: DomainSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column VSpkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 23a4505d-c5f7-4ed4-bd3e-0a0d3f995513
+		summarizeBy: none
+		sourceColumn: VSpkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f21cd97c-f9f8-4c14-946b-f38a6128879f
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 49e413f8-131f-4d3a-a53d-b10546c25cb7
+		summarizeBy: sum
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = Automatic
+
+	column denominator
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5dee4145-ac4f-4841-80b8-c3f89c1fe629
+		summarizeBy: sum
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 93216e1e-315f-48a2-a3d4-f2d59f6e89c6
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: c61741ca-fad4-44bd-8ccf-9637622b7fdf
+		summarizeBy: sum
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_Site
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 8d06e2e1-eaeb-4b7a-9fc7-089d76cc110a
+		summarizeBy: sum
+		sourceColumn: score_Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dc2a2068-52e7-4f37-89cf-827fdacbf306
+		summarizeBy: none
+		sourceColumn: flag
+		sortByColumn: FLAG_SORT
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a8b1718b-ef5b-4cd4-93a9-a8724cf2f814
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: eb6b7029-46d5-4802-a8d1-34c61fa03cc7
+		summarizeBy: sum
+		sourceColumn: numerator_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column denominator_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6b3801fa-8f77-4e78-ac62-ef70b32dfb61
+		summarizeBy: sum
+		sourceColumn: denominator_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_id_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 48b9e90f-a5e1-468b-b5ab-c9211f3a8556
+		summarizeBy: none
+		sourceColumn: group_id_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_country
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 6826afb4-2f18-40ea-90aa-20f253697d04
+		summarizeBy: sum
+		sourceColumn: metric_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_country
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: dc5021b3-4b22-4374-9b4f-569a017b5ee3
+		summarizeBy: sum
+		sourceColumn: score_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 34153ec7-fe57-4bdb-a91b-1cbc321e56df
+		summarizeBy: none
+		sourceColumn: flag_country
+		sortByColumn: FLAG_SORT_country
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bd1679ac-c1c8-4208-b51a-3c92aab9abd7
+		summarizeBy: none
+		sourceColumn: level_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 333ed2d7-8a04-4d4f-bd9b-117c66a86396
+		summarizeBy: sum
+		sourceColumn: FLAG_SORT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c75724d8-31b8-47f8-b87c-a8ae42b478f1
+		summarizeBy: sum
+		sourceColumn: FLAG_SORT_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRSTSUBMITDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 97d85c04-3262-4f88-ba0c-7983e56d75be
+		summarizeBy: none
+		sourceColumn: FIRSTSUBMITDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 17dd3351-b640-4e6a-8d8c-efc77d6e7b52
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: b5a4d9e6-2344-4baf-9833-c3bf9e7f29c2
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 279d1423-4192-4c22-942b-db4d07055a2b
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 82dcd78e-7606-40ad-9426-c8b2bca147a6
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VSDO = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
+				/*--------------------------------------------------------------
+				 *  Report Name: VSDOR Purpose: The purpose of this code is to fetch Vital Sign data distribution of  results, unit and ranges for oversight to check plausibility and identify potential issues across Study / Countries / Sites  .
+				 *  Programmer: Himanshu Ajaykumar Nashine (EGQDN)
+				 *  Version: 0.1 Date: 06Aug2024
+				--------------------------------------------------------------*/
+				
+				--Below code to fetch extra DM records present in VS table along with VS records
+				
+				with SITE_INFOS as (select
+				     distinct STUDYID as Study,
+				     SUBJECTNAME as DMSubject,
+				    Country as Country,
+				     initcap(SiteName) as Site_ID,
+				    concat(initcap(SiteName),'-',initcap(Country)) as SiteCountry,
+				    SUBJECT_STATUS,
+				    ARM ,
+				    ACTARM ,
+				    ARMNRS as `Reason Arm is Null`,
+				    EDC_FORMlink ,
+				    SDTM_BASIC_VIOLATION,
+				    pkey as DMpkey,
+				    SUBJECT_LOCKED,
+				    DOMAIN_SOURCE as DomainSource,
+				FIRSTSUBMITDT, SCRFAILDT, ENRDDT, ENDTRTDT
+				    from   "&pSchemaName&"."&" v_csmm_vs
+				     
+				     ),
+				
+				--Below code uses VS as common table to call the result for VS information 
+				 VS as (
+				SELECT SUBJECTNAME,
+				    age AS Age,
+				  ageu AS Age_Unit,
+				  --GENDER AS Sex,
+				    vstest AS VS_Test,
+				  vsorres AS Result,
+				  vsorresu AS Unit,
+				  visitnum AS Visit_number,
+				  visit AS Visit,
+				  vs_impute AS Start_Date,
+				  VSSTRESN,
+				  VSSTRESU,
+				  vsstat AS Completion_Status,
+				  Median,
+				  q1,
+				  q3,
+				  q3 - q1 as IQR,
+				  OUTLIER_CATEGORY as Score,
+				  OUTLIER_CATEGORY_ORDER,
+				    pkey as VSpkey
+				    from   "&pSchemaName&"."&" v_csmm_vs
+				    
+				WHERE
+				  VSSTRESN IS NOT NULL
+				 and DOMAIN_SOURCE= 'VS'
+				and VSTESTCD <> 'VSALL'
+				     )
+				
+				/*Main query*/
+				Select distinct SITE_INFOS.*,VS.*,
+				  gsm.numerator,
+					gsm.denominator,
+					gsm.group_id,
+					round(gsm.metric, 1) metric,
+					round(gsm.score, 1) score_Site,
+					gsm.flag,
+					gsm.level,
+					gsm1.numerator numerator_country,
+					gsm1.denominator denominator_country,
+					gsm1.group_id group_id_country,
+					round(gsm1.metric, 1) metric_country,
+					round(gsm1.score, 1) score_country,
+					gsm1.flag flag_country,
+					gsm1.level level_country,
+					CASE
+						WHEN UPPER(gsm.flag)= 'HIGH' THEN 1
+						WHEN UPPER(gsm.flag)= 'MEDIUM' THEN 2
+						WHEN UPPER(gsm.flag)= 'LOW' THEN 3 END AS FLAG_SORT,
+						CASE
+							WHEN UPPER(gsm1.flag)= 'HIGH' THEN 1
+							WHEN UPPER(gsm1.flag)= 'MEDIUM' THEN 2
+							WHEN UPPER(gsm1.flag)= 'LOW' THEN 3 END AS FLAG_SORT_country 
+				FROM SITE_INFOS
+				Left Join VS ON SITE_INFOS.DMSubject = VS.SUBJECTNAME and SITE_INFOS.DMpkey = vs.vspkey 
+				LEFT JOIN "&pSchemaName&"."&" gsm_scores_VSDO gsm ON
+							SITE_INFOS.Site_ID = gsm.GROUP_ID
+							AND gsm.level = 'Site'
+						LEFT JOIN "&pSchemaName&"."&" gsm_scores_VSDO gsm1 ON
+							SITE_INFOS.Country = gsm1.GROUP_ID
+							AND gsm1.level = 'Country'
+				
+				", null, [EnableFolding=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Site_ID", type text}})
+				in
+				    #"Changed Type"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

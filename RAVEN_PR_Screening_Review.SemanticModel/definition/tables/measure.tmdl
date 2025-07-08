@@ -1,0 +1,275 @@
+table measure
+	lineageTag: adf83881-a5c3-42e8-836e-cff682f07574
+
+	measure '# of Screening Completed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(SCR[Subject]),UPPER(SCR[EPOCH])="SCREENING" && UPPER(SCR[DSDECOD])="COMPLETED")
+			return a
+		formatString: 0
+		lineageTag: 3f2b463a-1b5c-4d5b-8ff9-02c1ade205db
+
+	measure Title = ```
+			
+			var a = "# of Screen Failure - Across Countries"
+			var b = "# of Screen Failure - Across Sites"
+			var c = SELECTEDVALUE('Parameter'[Parameter Fields])
+			var d = IF(c="'SCR'[Country]", a,            
+			            IF(c="'SCR'[SiteCountry]", b
+			              )
+			            )           
+			return d
+			```
+		lineageTag: 192754ed-e726-47a8-8e15-9671fd287caf
+
+	measure 'SRS Version' = 3.0
+		formatString: 0.0
+		lineageTag: abcaff1e-da01-4ef7-93ed-6436bb079800
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('SCR'[DM Subject]),SCR[ENRDDT]<>BLANK(),ALL(SCR))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 071c3183-2f79-40fd-b0d1-e1d0d7a92382
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('SCR'[DM Subject]),SCR[ENDTRTDT]<>BLANK(),ALL(SCR))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 1f410252-7c84-48c6-b40c-6a670d3ed81f
+
+	measure 'Cumulative Screen Failure Count' = ```
+			
+			var c = CALCULATE(
+				[# of Screen failure],
+				FILTER(
+					ALL('SCR'),        
+				'SCR'[YEAR_MONTHNUM]<=MAX('SCR'[YEAR_MONTHNUM]))
+				)
+			var d = CALCULATE(IF (ISBLANK(c),0,c))
+			    return d
+			```
+		formatString: 0
+		lineageTag: e39b8a55-81cc-4d07-8629-369f0cf3d374
+
+	measure 'Cumulative Screening Completed Count' = ```
+			
+			var a = CALCULATE(
+				[# of Screening Completed]  ,
+				FILTER(
+			     ALL('SCR'), 
+				'SCR'[YEAR_MONTHNUM]<=MAX('SCR'[YEAR_MONTHNUM]))
+				)
+			var b = CALCULATE(IF (ISBLANK(a),0,a))
+			return b
+			```
+		formatString: 0
+		lineageTag: 6c1c92fa-d958-4c75-87a1-7485dff3f7a1
+
+	measure '% Screen Failure Rate' = ```
+			DIVIDE([Cumulative Screen Failure Count],([Cumulative Screening Completed Count]+[Cumulative Screen Failure Count]))
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7a776e38-25da-49c4-aafc-4b142d286d5c
+
+	measure '# of Screen failure' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(SCR[Subject]),UPPER(SCR[EPOCH])="SCREENING" && UPPER(SCR[DSDECOD])<>"COMPLETED" && NOT(ISBLANK(SCR[DSDECOD])))
+			--var a = CALCULATE(DISTINCTCOUNT(SCR[Subject]),SCR[DSDECOD]="SCREEN FAILURE")
+			--return IF(ISBLANK(a),0,a)
+			
+			return a
+		formatString: 0
+		lineageTag: b061b68a-02f4-4f93-b663-4afd3ea88d9f
+
+	measure '% Failure Rate' = ```
+			DIVIDE([# of Screen failure],([# of Screen failure]+ [# of Screening Completed]))
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 513e39f7-c6ce-4131-8ef7-9ceb2e61a8b7
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(SCR[DM Subject]),SCR[SCRFAILDT]<>BLANK(),ALL(SCR))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 453fa00b-cf36-44b7-a23f-e46fb04bc560
+
+	measure 'Title Criterion' = ```
+			
+			var a = "Inclusion: # of Subjects with Criterion Not Met - Overall"
+			var b = "Inclusion: # of Subjects with Criterion Not Met - Across Countries"
+			var c = "Inclusion: # of Subjects with Criterion Not Met - Across Sites"
+			var d = "Exclusion: # of Subjects with Criterion Not Met - Overall"
+			var e = "Exclusion: # of Subjects with Criterion Not Met - Across Countries"
+			var f = "Exclusion: # of Subjects with Criterion Not Met - Across Sites"
+			var g = SELECTEDVALUE('Parameter In/Ex Criterion Page'[Parameter Fields])
+			var h = SELECTEDVALUE('SCR'[IECAT])
+			var i = IF(g="'SCR'[Study]" && h="INCLUSION", a,  
+			            IF( g="'SCR'[Country]" && h="INCLUSION", b,            
+			            IF(g="'SCR'[SiteCountry]" && h="INCLUSION", c,
+			            IF(g="'SCR'[Study]" && h="EXCLUSION", d,
+			            IF(g="'SCR'[Country]" && h="EXCLUSION", e,
+			            IF(g="'SCR'[SiteCountry]" && h="EXCLUSION", f
+			              )
+			            ) ) )))         
+			return i
+			```
+		lineageTag: 26b727e0-ee33-4353-b987-ddc8b911d916
+
+	measure 'Cumulative IC Count' = ```
+			
+			var c = CALCULATE(
+				[# of Subjects with IC],
+				FILTER(
+					ALL('SCR'),        
+				'SCR'[YEAR_MONTHNUM]<=MAX('SCR'[YEAR_MONTHNUM]))
+				)
+			var d = CALCULATE(IF (ISBLANK(c),0,c))
+			    return d
+			```
+		formatString: 0
+		lineageTag: ec549ec6-767f-4ab5-9d43-09cdeef15850
+
+	measure '# of Subjects in Screening Cumulative' =
+			
+			var a = [Cumulative IC Count] - [Cumulative Screening Completed Count] - [Cumulative Screen Failure Count]
+			return a
+		formatString: 0
+		lineageTag: 455c047e-7f8c-44df-8c40-399a30ec15ab
+
+	measure '% VAl' = ```
+			
+			DIVIDE(DISTINCTCOUNT(SCR[IEEX]),DISTINCTCOUNT(SCR[INEXCNT]))
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c3dcebf9-8f04-42d2-b53c-3c7814086921
+
+	measure 'count of IEEX' = CALCULATE(DISTINCTCOUNT(SCR[IEEX]),SCR[IEEX] <> BLANK())
+		formatString: 0
+		lineageTag: de18ad96-13b8-4cca-ac70-abc3ebd2924f
+
+	measure 'Title Criterion %' = ```
+			
+			var a = "Inclusion: % of Criterion Not Met - Overall"
+			var b = "Inclusion: % of Criterion Not Met - Across Countries"
+			var c = "Inclusion: % of Criterion Not Met - Across Sites"
+			var d = "Exclusion: % of Criterion Not Met - Overall"
+			var e = "Exclusion: % of Criterion Not Met - Across Countries"
+			var f = "Exclusion: % of Criterion Not Met - Across Sites"
+			var g = SELECTEDVALUE('Parameter In/Ex Criterion Page'[Parameter Fields])
+			var h = SELECTEDVALUE('SCR'[IECAT])
+			var i = IF(g="'SCR'[Study]" && h="INCLUSION", a,  
+			            IF( g="'SCR'[Country]" && h="INCLUSION", b,            
+			            IF(g="'SCR'[SiteCountry]" && h="INCLUSION", c,
+			            IF(g="'SCR'[Study]" && h="EXCLUSION", d,
+			            IF(g="'SCR'[Country]" && h="EXCLUSION", e,
+			            IF(g="'SCR'[SiteCountry]" && h="EXCLUSION", f
+			              )
+			            ) ) )))         
+			return i
+			```
+		lineageTag: efadb8e0-2762-4a96-9d34-d1d4222a244e
+
+	measure '% Reason' = DIVIDE(DISTINCTCOUNT(SCR[Subject]),[# of Screen failure])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4aec466d-9f41-4f8a-8cda-cd6d2e6cfec1
+
+	measure 'count of INEXCNT' = CALCULATE(DISTINCTCOUNT(SCR[INEXCNT]),SCR[INEXCNT] <> BLANK())
+		formatString: 0
+		lineageTag: 62c194ee-690c-48ad-b79c-133b1ac65c84
+
+	measure '# of Subjects with IC' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(SCR[Subject]))
+			--var a = CALCULATE(DISTINCTCOUNT(SCR[Subject]),SCR[DSDECOD]="SCREEN FAILURE")
+			--return IF(ISBLANK(a),0,a)
+			return a
+		formatString: 0
+		lineageTag: d5170438-7999-4b41-ad79-496dbb609f71
+
+	measure '# of Subjects in Screening' =
+			
+			var a = [# of Subjects with IC] - [# of Screening Completed] - [# of Screen failure]
+			return a
+		formatString: 0
+		lineageTag: 7235a40b-6489-438c-baeb-60b348b85538
+
+	measure Env = ```
+			
+			var a = SELECTEDVALUE(Env[Environment])
+			var b = IF(FIND("dev",a,1,0)>1,"Dev",
+			            IF(FIND("test",a,1,0)>1, "Test",
+			            IF(FIND("qa",a,1,0)>1, "QA",
+			            IF(FIND("prod",a,1,0)>1, "Prod")))
+			            )
+			return b
+			
+			```
+		lineageTag: ab1ae259-06bf-4118-902b-c3e4ef590d13
+
+	measure SUMX =
+			
+			
+			SUMX(
+			    SUMMARIZE(
+			        'SCR',
+			        'SCR'[IECAT],
+			        'SCR'[IETESTCD]
+			    ),
+			    CALCULATE([count of IEEX])
+			)
+		formatString: 0
+		lineageTag: 69b22f16-6488-40db-9602-a49659cb67e6
+
+	measure 'Reason Count of Subject' = CALCULATE(DISTINCTCOUNT(SCR[Subject]),UPPER(SCR[DSDECOD]) <> "COMPLETED" && SCR[DSDECOD] <> "")
+		formatString: 0
+		lineageTag: 2e39c7e8-8cc9-4805-bc3c-278c2ba1471e
+
+	measure 'Title Screen Failure Rate' = ```
+			
+			var a = "% Screen Failure Rate - Across Countries"
+			var b = "% Screen Failure Rate - Across Sites"
+			var c = SELECTEDVALUE('Parameter'[Parameter Fields])
+			var i =   
+			            IF( c="'SCR'[Country]" , a,            
+			            IF(c="'SCR'[SiteCountry]" ,b            
+			              )
+			            ) 
+			return i
+			```
+		lineageTag: 21f67d28-9c57-45a7-a719-119bbae768ec
+
+	measure '% Failure Rate card overall' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(SCR[Subject]),UPPER(SCR[EPOCH])="SCREENING" && UPPER(SCR[DSDECOD])<>"COMPLETED" && NOT(ISBLANK(SCR[DSDECOD])),ALL(SCR))
+			var b = CALCULATE(DISTINCTCOUNT(SCR[Subject]),UPPER(SCR[EPOCH])="SCREENING" && UPPER(SCR[DSDECOD])="COMPLETED",all(SCR))
+			var c = DIVIDE(a,a+ b)
+			return c
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e13f6c84-0be9-46a6-88e4-29d69f7d3a0e
+
+	column Column
+		formatString: 0
+		lineageTag: ed75d0b8-55d6-4dfd-bc57-e41b2533cf91
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4433da3dab8b40369f54033159eb281a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

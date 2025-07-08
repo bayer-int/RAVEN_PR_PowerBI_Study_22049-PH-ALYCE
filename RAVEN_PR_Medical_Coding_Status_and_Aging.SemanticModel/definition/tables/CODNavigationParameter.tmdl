@@ -1,0 +1,50 @@
+table CODNavigationParameter
+	lineageTag: 3bec92e9-0904-422d-b1c5-459819d4709b
+
+	column COD
+		lineageTag: 8b233367-3f6e-41db-a817-cbda8e790e61
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: b3364e8f-214d-4c42-954d-a661031bde27
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 14dc951f-3433-4b6c-a012-9b294cc5d9d7
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CODNavigationParameter = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('COD'[Study]), 0),
+				    ("Country", NAMEOF('COD'[Country]), 1),
+				    ("Site", NAMEOF('COD'[SiteCountry]), 2),
+				    ("Domain", NAMEOF('COD'[domain]), 3)
+				}
+
+	annotation PBI_Id = 3e647cc7b249407d82effac87f506434
+

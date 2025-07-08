@@ -1,0 +1,88 @@
+table '#Scr Completed'
+	lineageTag: 63c23176-d2c7-4533-ab82-d316100b0a82
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 55cd442e-7b4b-4f5a-be83-dbf531e0636e
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: edc8505d-9dad-4e77-abb8-2f248af2c72c
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1dffc78a-f670-44f5-a2d2-f644d07be2e0
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 42a141b5-196d-4c45-b5df-af3a57593e54
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Epoch
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3e2a701a-eab8-4d28-a1ee-1b419383bb44
+		summarizeBy: none
+		sourceColumn: Epoch
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSST_IMPUTE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: datetime2
+		lineageTag: ba18a408-df4f-47fc-9148-829feb3bc603
+		summarizeBy: none
+		sourceColumn: DSST_IMPUTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSDECOD
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1d9bfbf7-5fc1-4deb-aa46-1cc6ff0ee826
+		summarizeBy: none
+		sourceColumn: DSDECOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DSSTDAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5db6905a-39e8-4c4c-84d8-56e76d6184a1
+		summarizeBy: none
+		sourceColumn: DSSTDAT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '#Scr Completed' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: Study Intervention Modifications #(lf)Purpose: The purpose of this code is to fetch data from v_csmm_ds to show the # of Screening Completed Card in Study Intervention Modifications dashboard. #(lf)Programmer: Sonika Garg (EFKQB) #(lf)Version: 0.1 #(lf)Date: 29Jul2024 #(lf)Notes: We are using WITH clause #(lf)--------------------------------------------------------------*/#(lf)WITH DS AS (#(lf)    SELECT#(lf)#(tab)STUDYID Study,#(lf)#(tab)SUBJECTNAME Subject,#(lf)#(tab)COUNTRY Country,#(lf)#(tab)SITENAME Site,#(lf)#(tab)EPOCH Epoch,#(lf)#(tab)DSST_IMPUTE,#(lf)#(tab)DSDECOD DSDECOD,#(lf)#(tab)DATE_FORMAT(TO_DATE(substr(DSST_IMPUTE,1,10)),'dd-MMM-yyyy') DSSTDAT#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ds DS#(lf)#(tab)WHERE  UPPER(EPOCH)='SCREENING'#(lf)#(tab)AND UPPER(DSDECOD)='COMPLETED')#(lf)SELECT * FROM DS", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

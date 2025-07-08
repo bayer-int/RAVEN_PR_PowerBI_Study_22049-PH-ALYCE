@@ -1,0 +1,52 @@
+table Navigation
+	lineageTag: dffc715b-d8f2-4e0b-8ed0-a5dc6661697c
+
+	column Navigation
+		lineageTag: 698f032b-ec54-4986-b83d-38bdb2135088
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Navigations Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Navigations Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigations Fields'
+		isHidden
+		lineageTag: 96cc3f96-52d6-48bb-86d4-474e848f5b17
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Navigations Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigations Order'
+		isHidden
+		formatString: 0
+		lineageTag: 2d1dc755-ac0e-486c-921e-3aa1e46d6585
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Navigation = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('VSDO'[Study]), 0),
+				    ("Country", NAMEOF('VSDO'[Country]), 1),
+				    ("Site", NAMEOF('VSDO'[SiteCountry]), 2),
+				    ("Test", NAMEOF('VSDO'[VS_Test]), 3),
+				     ("Visit", NAMEOF('VSDO'[Visit]), 4)
+				
+				}
+
+	annotation PBI_Id = fc85cb39196a4ca7b6e4e2aacb5972e7
+

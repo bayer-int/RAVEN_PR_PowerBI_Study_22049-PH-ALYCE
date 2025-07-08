@@ -1,0 +1,128 @@
+table Measure
+	lineageTag: a39e4140-c987-4d60-aa90-14945340dda9
+
+	measure '# Visual Header' =
+			
+			var res = IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {0}),"Score - Overall [#]" ,
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {1}),"Score - Across Countries [#]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {2}),"Score - Across Sites [#]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {4}),"Score - Across Visits [#]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {3}),"Score - Across Tests [#]"
+			)))))
+			return Res
+		lineageTag: 43f3572f-4870-4f4e-ab3e-fc40074d6a2c
+
+	measure ExtremeOutlier% =
+			
+			Var Num=CALCULATE(COUNT(VSDO[Score]),KEEPFILTERS(VSDO[Score] IN{"Extreme Outlier"}))
+			var den=COUNT(VSDO[Score])
+			return IF(den<>0,(num*100)/den)
+		formatString: 0.0
+		lineageTag: 7a356a9f-eae8-4550-bc15-f7368625816c
+
+	measure ExtremeOutlier# = CALCULATE(COUNT(VSDO[Score]),KEEPFILTERS(VSDO[Score] IN{"Extreme Outlier"}))
+		formatString: 0
+		lineageTag: 0e3cd11b-84f7-4a3b-91a0-744dad6fcc95
+
+	measure 'Missing %' = [Outlier%]+[ExtremeOutlier%]
+		formatString: 0.0
+		lineageTag: 3522aa95-64f2-4a9f-88cf-388dce6fb8b0
+
+	measure 'Missing Count' = [ExtremeOutlier#]+[Outlier #]
+		formatString: 0
+		lineageTag: 8ba2f820-6634-4460-b683-2c487f09165c
+
+	measure Outlier% = ```
+			
+			 Var Num=CALCULATE(COUNT(VSDO[Score]),KEEPFILTERS(VSDO[Score] IN{"Outlier"}))
+			var den=COUNT(VSDO[Score])
+			return IF(den<>0,(num*100)/den)
+			
+			
+			```
+		formatString: 0.0
+		lineageTag: 4a3d6db5-7c4a-4b34-acc8-63ba2f74ca82
+
+	measure 'Outlier #' = CALCULATE(COUNT(VSDO[Score]),KEEPFILTERS(VSDO[Score] IN{"Outlier"}))
+		formatString: 0
+		lineageTag: acd4bf17-bf1d-4237-b814-7ae5c0cf09c6
+
+	measure TotalScoreCount = COUNT(VSDO[Score])
+		formatString: 0
+		lineageTag: 167a1285-9487-4200-9e1f-66975e1115e4
+
+	measure TotalScoreCountfixed = CALCULATE(COUNT(VSDO[Score]),ALL())
+		formatString: 0
+		lineageTag: e4c3a6f1-37e3-48df-b9e1-8e5f9a497f47
+
+	measure Majority% =
+			
+			Var Num=CALCULATE(COUNT(VSDO[Score]),KEEPFILTERS(VSDO[Score] IN{"Majority"}))
+			var den=COUNT(VSDO[Score])
+			return IF(den<>0,(num*100)/den)
+		formatString: 0.0
+		lineageTag: 1254dc39-fb64-432c-94ae-206bc416c829
+
+	measure Majority# = CALCULATE(COUNT(VSDO[Score]),KEEPFILTERS(VSDO[Score] IN{"Majority"}))
+		formatString: 0
+		lineageTag: 0c1777b4-e12c-4fab-b8a5-b797c4a887c1
+
+	measure '% Visual Header' =
+			
+			var res = IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {0}),"Score - Overall [%]" ,
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {1}),"Score - Across Countries [%]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {2}),"Score - Across Sites [%]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {4}),"Score - Across Visits [%]",
+			IF( (SELECTEDVALUE(Navigation[Navigations Order]) in {3}),"Score - Across Tests [%]"
+			)))))
+			return Res
+		lineageTag: 6542b8f3-84e2-4d9b-ab5a-7cf1bf52b40b
+
+	measure '# Subjects Screen Failed' = ```
+			
+			var a = CALCULATE(DISTINCTCOUNT(VSDO[DMSubject]),VSDO[SCRFAILDT]<>BLANK(),ALL(VSDO))
+			return IF(ISBLANK(a),0,a)
+			
+			```
+		formatString: 0
+		lineageTag: b2915c10-6bbf-49f5-b6f3-a6c597cc94b8
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(VSDO[DMSubject]),VSDO[ENRDDT]<>BLANK(),ALL(VSDO))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: a7d11a66-1f5b-41cd-b8bb-9311439163ff
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(VSDO[DMSubject]),VSDO[ENDTRTDT]<>BLANK(),ALL(VSDO))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 08242775-126d-4378-8ed9-d659021d11d3
+
+	measure Env = ```
+			
+			var a = SELECTEDVALUE(Env[Environment])
+			var b = IF(FIND("dev",a,1,0)>1,"Dev",
+			            IF(FIND("test",a,1,0)>1, "Test",
+			            IF(FIND("qa",a,1,0)>1, "QA",
+			            IF(FIND("prod",a,1,0)>1, "Prod")))
+			            )
+			return b
+			
+			```
+		lineageTag: 017249a5-f521-4851-888d-c45ca76def81
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Measures = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Measures", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Measures"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,55 @@
+table 'Domain Refresh Date All'
+	lineageTag: 1bf215b1-5b11-424a-b1e3-e446b36363c6
+
+	column STUDYID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 05d3ef5e-1638-4e1e-927b-35e214566a5a
+		summarizeBy: none
+		sourceColumn: STUDYID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAIN
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1bd793fb-1091-4e96-98c0-0ddec43143cb
+		summarizeBy: none
+		sourceColumn: DOMAIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ADF_runupdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9718e5cd-371f-4a73-a5d3-abbb807d84f3
+		summarizeBy: none
+		sourceColumn: ADF_runupdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORM_LASTMODIFIEDDATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: 4f182f27-d62e-431a-b7a6-7ea9572faefb
+		summarizeBy: none
+		sourceColumn: FORM_LASTMODIFIEDDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Domain Refresh Date All' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "select * from "&pSchemaName&"."& "v_datarefresh_ts where domain = 'ALL'", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

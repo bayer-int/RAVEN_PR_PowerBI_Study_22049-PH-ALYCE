@@ -1,0 +1,48 @@
+table 'MH Count/Ratio'
+	lineageTag: a2009c97-851c-45fb-942c-41aa81fb7f97
+
+	column 'MH Counts/Ratios'
+		lineageTag: 0d6fb755-f80e-4713-811b-baacdc36ec5c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'MH Count/Ratio Order'
+
+		relatedColumnDetails
+			groupByColumn: 'MH Count/Ratio Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MH Count/Ratio Fields'
+		isHidden
+		lineageTag: 8919fda3-7e07-4fd6-be70-25d4632c608d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'MH Count/Ratio Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MH Count/Ratio Order'
+		isHidden
+		formatString: 0
+		lineageTag: 34adfaa6-c8a0-46d1-b0b2-af3b7b7c9915
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MH Count/Ratio' = calculated
+		mode: import
+		source =
+				{
+				    ("MH Count", NAMEOF('MH'[All MH]), 0),
+				    ("MH Ratio", NAMEOF('MH'[MH Volume]), 1)
+				}
+
+	annotation PBI_Id = 60cc10ffb5e84fe8b16351ef44560698
+

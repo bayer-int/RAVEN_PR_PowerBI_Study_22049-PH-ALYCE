@@ -1,0 +1,352 @@
+table COD
+	lineageTag: 7d880309-5e34-4864-8f89-caa54b39419b
+
+	column study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7d7f4aed-111a-4c07-9228-7fb1f2a57475
+		summarizeBy: none
+		sourceColumn: study
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 049c8a69-7a29-454f-8be3-74ce974071dd
+		summarizeBy: none
+		sourceColumn: domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ffea0d35-f459-4147-8c26-5a073984fcf9
+		summarizeBy: none
+		sourceColumn: subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c4566b24-a2d9-4b95-a1e9-3757869e07ba
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitename
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bc12ac42-cded-4ec4-bc94-7978b76d0176
+		summarizeBy: none
+		sourceColumn: sitename
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 23fb682d-113d-4e85-8bcf-563c6c332343
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalTerm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 287aa553-1814-4085-977d-9353d47cf7a9
+		summarizeBy: none
+		sourceColumn: OriginalTerm
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodingTerm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c387af6f-41bf-4055-b955-c5ee1b3f6b48
+		summarizeBy: none
+		sourceColumn: CodingTerm
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalStartDate
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c0643c6e-d39a-4c8d-aff9-7c2d97a13e81
+		summarizeBy: none
+		sourceColumn: OriginalStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalStartDateImpute
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 94a0d6d6-5823-47b8-bb33-364cdd4392df
+		summarizeBy: none
+		sourceColumn: OriginalStartDateImpute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bb908933-fe73-4806-8c3f-59d2c0c52dcd
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = User
+
+	column Not_Coded_Aging
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: abc64e63-06bb-4d8c-b064-b195823eb8c0
+		summarizeBy: sum
+		sourceColumn: Not_Coded_Aging
+
+		annotation SummarizationSetBy = Automatic
+
+	column AENotCodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4f05617b-d517-4f7a-ae03-d9c8dbda57d1
+		summarizeBy: none
+		sourceColumn: AENotCodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column CMNotCodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7e5128ad-b57c-4ca8-8d25-b1b34d0fa11c
+		summarizeBy: none
+		sourceColumn: CMNotCodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column MHNotCodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 411ea405-a363-45c2-8e7e-6a143f6ddc2d
+		summarizeBy: none
+		sourceColumn: MHNotCodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column CENotCodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a2a1f69b-57de-43d7-8c02-569259176f83
+		summarizeBy: none
+		sourceColumn: CENotCodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRNotCodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8ad23035-2aa0-46bf-a67d-8dc9ce8ca63a
+		summarizeBy: none
+		sourceColumn: PRNotCodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column legend
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d0dfab30-68a4-458b-8adc-b60d8a0e53ae
+		summarizeBy: none
+		sourceColumn: legend
+		sortByColumn: legend_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column legend_sort
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 98f45fc6-19b6-4f70-820e-1395785f781c
+		summarizeBy: none
+		sourceColumn: legend_sort
+
+		annotation SummarizationSetBy = User
+
+	column CodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1e0cd91f-7a84-40fb-92fe-63ea851ee9b3
+		summarizeBy: none
+		sourceColumn: CodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column NotCodedTerms
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9e1faa4c-4069-4178-bca7-4dd6bfa8aa09
+		summarizeBy: none
+		sourceColumn: NotCodedTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDTM_BASIC_VIOLATION
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b6fc4205-373a-4351-94e8-b41d1bba3ecb
+		summarizeBy: none
+		sourceColumn: SDTM_BASIC_VIOLATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column WFFlag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bdde87a9-0cac-41ad-97bc-e6c197826a76
+		summarizeBy: none
+		sourceColumn: WFFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin1
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: af7b950b-670a-4ff7-a981-561da5703c48
+		summarizeBy: none
+		sourceColumn: bin1
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin2
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 662fe120-291e-4916-ab86-4d24831dfd4a
+		summarizeBy: none
+		sourceColumn: bin2
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin3
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: aee5d3e5-7f42-440a-a3e5-04ee94ba2b96
+		summarizeBy: none
+		sourceColumn: bin3
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin4
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5e678fd7-d6af-4ec2-85f7-0ab3cf15aba2
+		summarizeBy: none
+		sourceColumn: bin4
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin5
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e8b70c0d-3bcb-412e-b9f4-56780070befe
+		summarizeBy: none
+		sourceColumn: bin5
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin6
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b4d5ff5d-74e3-4e04-998a-075a084ca26b
+		summarizeBy: none
+		sourceColumn: bin6
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin7
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 31f87927-2b45-44ec-a597-91e980dcb17c
+		summarizeBy: none
+		sourceColumn: bin7
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgingBinSort
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: cb9e8fb8-3c1d-468c-94cb-7b46c4d78bf4
+		summarizeBy: none
+		sourceColumn: AgingBinSort
+
+		annotation SummarizationSetBy = User
+
+	column AgingBin
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a39981f2-90e5-4fec-8ffe-86b9a6ffcf43
+		summarizeBy: none
+		sourceColumn: AgingBin
+		sortByColumn: AgingBinSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin0
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1741e305-6282-4c6d-bc51-c48ba0ee4592
+		summarizeBy: none
+		sourceColumn: bin0
+
+		annotation SummarizationSetBy = Automatic
+
+	column edc_formlink
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d8caf965-658a-4f4d-9c89-26f05cb5415c
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: edc_formlink
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9cbfb771-16a2-4859-a391-33b404d37c01
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c6a973e0-d5ea-4f41-ae44-9aa75b4b35d1
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition COD = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "WITH COD AS (#(lf)SELECT                  #(lf)#(tab)#(tab)#(tab)#(tab)studyid as study,#(lf)#(tab)#(tab)#(tab)#(tab)domain,#(lf)#(tab)#(tab)#(tab)#(tab)subjectname as subject,cat_decode `Category`, scat_decode `Sub Category`,#(lf)#(tab)#(tab)#(tab)#(tab)Country,#(lf)#(tab)#(tab)#(tab)#(tab)sitename,#(lf)                concat(initcap(Sitename),'-',initcap(Country)) as SiteCountry,#(lf)#(tab)#(tab)#(tab)#(tab)term_trt as OriginalTerm,#(lf)                DECOD as CodingTerm,#(lf)#(tab)#(tab)#(tab)#(tab)STDTC as OriginalStartDate,#(lf)#(tab)#(tab)#(tab)#(tab)ST_IMPUTE as OriginalStartDateImpute,#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)                when UPPER(DECOD) = 'NOT CODED' or DECOD is null then #(lf)                 (datediff(current_date,SUBSTR(OriginalStartDateImpute,1,10))) #(lf)                end as Age,#(lf)#(tab)#(tab)#(tab)#(tab)Not_Coded_Aging,#(lf)                case #(lf)                when upper(domain)='AE' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                term_trt #(lf)                end as AENotCodedTerms,#(tab)#(lf)                case #(lf)                when upper(domain)='CM' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                term_trt #(lf)                end as CMNotCodedTerms,#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)                when upper(domain)='MH' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                term_trt #(lf)                end as MHNotCodedTerms,#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)                when upper(domain)='CE' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                term_trt #(lf)                end as CENotCodedTerms,#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)                when upper(domain)='PR' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                term_trt #(lf)                end as PRNotCodedTerms,#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)#(tab)#(tab)#(tab)#(tab)when UPPER(DECOD) != 'NOT CODED' and DECOD IS NOT NULL then #(lf)#(tab)#(tab)#(tab)#(tab)'Coded Terms'#(lf)                when upper(domain)='AE' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                'AE Not Coded' #(lf)                when upper(domain)='CM' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                'CM Not Coded' #(lf)#(tab)#(tab)#(tab)#(tab)when upper(domain)='MH' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                'MH Not Coded' #(lf)#(tab)#(tab)#(tab)#(tab)when upper(domain)='CE' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                'CE Not Coded'#(lf)                when upper(domain)='PR' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                'PR Not Coded' #(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)end as legend,#(tab)#(lf)                case #(lf)#(tab)#(tab)#(tab)#(tab)when UPPER(DECOD) != 'NOT CODED' and DECOD IS NOT NULL then #(lf)#(tab)#(tab)#(tab)#(tab)1#(lf)                when upper(domain)='AE' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                2#(lf)                when upper(domain)='CM' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                3 #(lf)#(tab)#(tab)#(tab)#(tab)when upper(domain)='MH' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                4#(lf)#(tab)#(tab)#(tab)#(tab)when upper(domain)='CE' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                5#(lf)                when upper(domain)='PR' AND (UPPER(DECOD) = 'NOT CODED' or DECOD is null) then #(lf)                6#(lf)#(tab)#(tab)#(tab)#(tab)end as legend_sort,#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)                when UPPER(DECOD) != 'NOT CODED' and DECOD IS NOT NULL then #(lf)                term_trt #(lf)                end as CodedTerms,#(lf)#(tab)#(tab)#(tab)#(tab)case #(lf)                when UPPER(DECOD) = 'NOT CODED' or DECOD is null then #(lf)                term_trt #(lf)                end as NotCodedTerms,#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)edc_formlink,#(lf)#(tab)#(tab)#(tab)#(tab)SDTM_BASIC_VIOLATION,#(lf)                TERMWF_TRTWF WFFlag               #(lf)FROM "&pSchemaName&"."& "coding_aging_cdf#(lf)                WHERE  TERM_TRT is not null#(tab)#(tab)#(tab)#(tab)#(lf)                and (UPPER(SDTM_BASIC_VIOLATION) = 'N' OR SDTM_BASIC_VIOLATION is null))
+				  SELECT COD.*,#(lf)case when COD.Not_Coded_Aging <1 then '<1 days' end as bin0,#(lf)case when COD.Not_Coded_Aging >=1 and COD.Not_Coded_Aging <=3 then '1-3 days'  end as bin1,#(lf)case when COD.Not_Coded_Aging >=4 and COD.Not_Coded_Aging <=6 then '4-6 days' end as bin2,#(lf)case when COD.Not_Coded_Aging >=7 and COD.Not_Coded_Aging <=14 then '1-2 weeks' end as bin3, #(lf)case when COD.Not_Coded_Aging >=15 and COD.Not_Coded_Aging <=28 then '2-4 weeks' end as bin4,#(lf)case when COD.Not_Coded_Aging >=29 and COD.Not_Coded_Aging <=90 then '1-3 months' end as bin5,#(lf)case when COD.Not_Coded_Aging >=91 and COD.Not_Coded_Aging <=180 then '3-6 months' end as bin6,#(lf)case when COD.Not_Coded_Aging >181 then '>6 months'end as bin7,#(lf)case #(lf)when COD.Not_Coded_Aging >=1 and COD.Not_Coded_Aging <=3 then '1-3 days' #(lf)when COD.Not_Coded_Aging >=4 and COD.Not_Coded_Aging <=6 then '4-6 days' #(lf)when COD.Not_Coded_Aging >=7 and COD.Not_Coded_Aging <=14 then '1-2 weeks' #(lf)when COD.Not_Coded_Aging >=15 and COD.Not_Coded_Aging <=28 then '2-4 weeks' #(lf)when COD.Not_Coded_Aging >=29 and COD.Not_Coded_Aging <=90 then '1-3 months'#(lf)when COD.Not_Coded_Aging >=91 and COD.Not_Coded_Aging <=180 then '3-6 months'#(lf)when COD.Not_Coded_Aging >181 then '>6 months'#(lf)end as AgingBin,#(lf)case #(lf)when COD.Not_Coded_Aging >=1 and COD.Not_Coded_Aging <=3 then 1 #(lf)when COD.Not_Coded_Aging >=4  and COD.Not_Coded_Aging <=6 then 2 #(lf)when COD.Not_Coded_Aging >=7  and COD.Not_Coded_Aging <=14 then 3#(lf)when COD.Not_Coded_Aging >=15 and COD.Not_Coded_Aging <=28 then 4#(lf)when COD.Not_Coded_Aging >=29 and COD.Not_Coded_Aging <=90 then 5#(lf)when COD.Not_Coded_Aging >=91 and COD.Not_Coded_Aging <=180 then 6#(lf)when COD.Not_Coded_Aging >181 then 7#(lf)end as AgingBinSort FROM COD#(lf)", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+table Parameter
+	lineageTag: f516760b-ff2f-40b7-a76f-7120f6b66ac1
+
+	column SOC/PT:
+		lineageTag: 836d1662-c543-48fc-8b0f-86af04aa8b7d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 6a022c14-a488-425a-9bc5-830c37b1beee
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: a61f756c-c4b3-4833-998e-4b868747236f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("System Organ Class", NAMEOF('MH'[SystemOrganClass]), 0),
+				    ("Preferred Term", NAMEOF('MH'[PreferredTerm]), 1)
+				}
+
+	annotation PBI_Id = ac4e474c261f42659abca9ff1561df27
+

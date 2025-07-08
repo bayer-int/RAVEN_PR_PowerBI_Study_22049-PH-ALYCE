@@ -1,0 +1,70 @@
+table Measure
+	lineageTag: 5f3dec27-496e-40d2-b892-86d3e4bb41e8
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(PC[Subject]),PC[ENDTRTDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: ddfd5293-1eee-46cc-836f-1949f5f7aa67
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(PC[Subject]),PC[ENRDDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 6a40debe-0a9f-46a3-89f9-987a4b2fffc4
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(PC[Subject]),PC[SCRFAILDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: e0de1a79-8123-40ee-a250-dc5c30a53d35
+
+	measure '% Sample' = ```
+			
+			var _dcs = CALCULATE( COUNT(PC[Subject]),ALLSELECTED(PC[Data Collection Status]),ALLSELECTED(PC[Data Collection Status order]))
+			var _atd = CALCULATE( COUNT(PC[Subject]),ALLSELECTED(PC[Absolute Time Difference (Minutes)]),ALLSELECTED(PC[Absolute Time Difference (Minutes) order]))
+			var _rtd = CALCULATE( COUNT(PC[Subject]),ALLSELECTED(PC[Relative Time Difference (%)]),ALLSELECTED(PC[Relative Time Difference (%) order]))
+			var _ptwdf = CALCULATE( COUNT(PC[Subject]),ALLSELECTED(PC[Phase I Time Window Deviation Flag]),ALLSELECTED(PC[Phase I Time Window Deviation Flag order]))
+			
+			var _selectedColorBy = MIN('Color By'[Color By])  // Get the selected value from the Color By field
+			
+			var _result = 
+			  switch(true(),
+			    _selectedColorBy = "Data Collection Status", DIVIDE(COUNT(PC[Subject]),_dcs),
+			    _selectedColorBy = "Absolute Time Difference (Minutes)", DIVIDE(COUNT(PC[Subject]),_atd),
+			    _selectedColorBy = "Relative Time Difference (%)", DIVIDE(COUNT(PC[Subject]),_rtd),
+			    _selectedColorBy = "Phase I Time Window Deviation Flag", DIVIDE(COUNT(PC[Subject]),_ptwdf),
+			    1 // Default value if no conditions are met
+			  )
+			  RETURN _result 
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 16122b40-d7be-466b-928f-409f2558dad9
+
+	measure '# Sample' = COUNT(PC[Subject])
+		formatString: 0
+		lineageTag: 1992684e-9946-4bd5-8741-be0943021b8c
+
+	measure Title = "Sample by " & min('Navigation'[Navigation]) & " and " &  min('Color By'[Color By])
+		lineageTag: 43d82b03-47f1-4124-ae11-fb4c81e8a8e0
+
+	column Column
+		formatString: 0
+		lineageTag: bd28783f-56a6-4693-9d16-ba3cf1df4535
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = User
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 3f4849545717492d85248fccbb70e64f
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

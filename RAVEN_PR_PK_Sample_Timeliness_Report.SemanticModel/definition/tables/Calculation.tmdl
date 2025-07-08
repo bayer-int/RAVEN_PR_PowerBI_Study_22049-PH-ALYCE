@@ -1,0 +1,48 @@
+table Calculation
+	lineageTag: 4f39908c-eb2c-462a-a86e-5765eb49ddf4
+
+	column Calculation
+		lineageTag: 72efb8c3-f015-423c-9537-694b25b6859f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Calculation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Calculation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculation Fields'
+		isHidden
+		lineageTag: 1e9ce59b-2736-44cb-b169-c14a0b07fb01
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Calculation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculation Order'
+		isHidden
+		formatString: 0
+		lineageTag: b0385aab-bb8c-45ca-a802-0270256ff049
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calculation = calculated
+		mode: import
+		source =
+				{
+				    ("# Sample", NAMEOF('Measure'[# Sample]), 0),
+				    ("% Sample", NAMEOF('Measure'[% Sample]), 1)
+				}
+
+	annotation PBI_Id = 10f12ea80f974e2696a7b38d628484b1
+

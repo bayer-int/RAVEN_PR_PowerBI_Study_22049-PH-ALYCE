@@ -521,7 +521,7 @@ table VSMV
 				    SUBJECT_LOCKED,
 				    DOMAIN_SOURCE as DomainSource,
 				FIRSTSUBMITDT, SCRFAILDT, ENRDDT, ENDTRTDT
-				    from   "&pSchemaName&"."&" v_csmm_vs
+				    from   "&pSchemaName&"."&"v_csmm_vs
 				     ),
 				
 				
@@ -561,7 +561,7 @@ table VSMV
 				        VSLOC,
 				        pkey as VSpkey,
 				        VSPERF
-				      from  "&pSchemaName&"."&" v_csmm_vs
+				      from  "&pSchemaName&"."&"v_csmm_vs
 				      WHERE
 				    DOMAIN_SOURCE = 'VS'
 				    ) A
@@ -595,10 +595,10 @@ table VSMV
 				  SITE_INFOS
 				  Left Join VS ON SITE_INFOS.DMSubject = VS.SUBJECTNAME
 				  and SITE_INFOS.DMpkey = vs.vspkey
-				  LEFT JOIN "&pSchemaName&"."&" gsm_scores_vsmv gsm ON
+				  LEFT JOIN "&pSchemaName&"."&"gsm_scores_vsmv gsm ON
 							SITE_INFOS.Site_ID = gsm.GROUP_ID
 							AND gsm.level = 'Site'
-						LEFT JOIN "&pSchemaName&"."&" gsm_scores_vsmv gsm1 ON
+						LEFT JOIN "&pSchemaName&"."&"gsm_scores_vsmv gsm1 ON
 							SITE_INFOS.Country = gsm1.GROUP_ID
 							AND gsm1.level = 'Country'
 				

@@ -45,7 +45,7 @@ table 'Domain Refresh Date'
 		mode: directQuery
 		source = ```
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "select * from "&pSchemaName&"."& "V_datarefresh_ts where domain in ( 'TR','RS') 
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "select * from "&pSchemaName&"."&"V_datarefresh_ts where domain in ( 'TR','RS') 
 				", null, [EnableFolding=true])
 				in
 				    Source

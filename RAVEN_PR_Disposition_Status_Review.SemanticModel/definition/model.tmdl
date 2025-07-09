@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["OEF","Refresh Date","pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Measure","Env","pReportVersion"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.144.1155.0 (25.06)+46435b07013d2a234d7fd007083a9e70b8e79f1c
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Navigation
+ref table OEF
+ref table 'Refresh Date'
+ref table Measure
+ref table Env
+ref table pReportVersion
+
+ref cultureInfo en-US
+

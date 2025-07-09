@@ -432,7 +432,7 @@ table FRAQS
 					ARMNRS,
 				    DOMAIN_SOURCE
 				  from
-				    "&pSchemaName&"."& "v_csmm_qs
+				    "&pSchemaName&"."&"v_csmm_qs
 				),
 				qscount as (
 				  select
@@ -493,7 +493,7 @@ table FRAQS
 				                  select
 				                    *
 				                  from
-				                    "&pSchemaName&"."& "v_csmm_qs
+				                    "&pSchemaName&"."&"v_csmm_qs
 				                  where
 				                    DOMAIN_SOURCE ='QS'--where subjectname = '160023005'
 				                    --and visit = 'Visit Independent' and
@@ -582,7 +582,7 @@ table FRAQS
 				      end
 				    ) as status_missing
 				  from
-				    "&pSchemaName&"."& "v_csmm_qs
+				    "&pSchemaName&"."&"v_csmm_qs
 				  where
 				    DOMAIN_SOURCE ='QS'
 				)

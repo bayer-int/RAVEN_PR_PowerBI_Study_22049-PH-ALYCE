@@ -1,0 +1,20 @@
+/// Select Schema Name
+table pReportVersion
+	lineageTag: b088a48f-dccc-4495-9939-a26f19dc2c3a
+
+	column pReportVersion
+		dataType: string
+		lineageTag: 5639ff56-e5b1-46c7-9595-0da2345fa651
+		summarizeBy: none
+		sourceColumn: pReportVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pReportVersion = m
+		mode: import
+		source = "1.0.0" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

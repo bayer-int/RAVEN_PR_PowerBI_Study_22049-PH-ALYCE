@@ -126,18 +126,22 @@ try {
     if (-not $reportsList) {
         throw "No .Report files found in the current directory."
     }
-
+    
     Write-Host "Reports to be deployed:"
-    $reportsList | ForEach-Object { Write-Host ("- " + ($_ -split "\.")[0]) }
-
+    $reportsList | ForEach-Object {
+        $baseName = ($_ -split "\.")[0] -replace "_", " "
+        Write-Host ("- " + $baseName)
+    }
+    
     foreach ($item in $reportsList) {
         $name = ($item -split "\.")[0]
-        $ModelName = $name
-        $ReportName = $name
+        $ModelName = $name -replace "_", " "
+        $ReportName = $name -replace "_", " "
         $pbipSemanticModelPath = "${name}.SemanticModel"
         $pbipReportPath = "${name}.Report"
-
+    
         Write-Host "Updating parameters in Semantic Model '$ModelName'"
+        # Add your parameter update logic here
         try {
             Set-SemanticModelParameters -path $pbipSemanticModelPath -parameters @{
                 "pHTTPPath" = "$pHTTPPath"

@@ -29,8 +29,8 @@ write-host "The list of the Reports are as below:"
 echo $reportsList
 foreach ($item in $reportsList)
 {
-	$name = ("$item." -split  "\.")[0]
-	write-host $name
+	$name = ("$item." -split  "\.")[0] -replace "_", " "
+	write-host ("- " + $name)
 }
 
 write-host "We will Generate the token and refresh the SQL credneitals in the Dataset for each Reports One by One"
@@ -75,8 +75,8 @@ write-host ("Generating the token for Databricks Authentication")
 foreach ($item in $reportsList)
 {
 	$name = ("$item." -split  "\.")[0]
-	$ModelName = $name 
-	$ReportName = $name
+	$ModelName = $name -replace "_", " "
+	$ReportName = $name -replace "_", " "
 	$pbipSemanticModelPath = $name  + ".SemanticModel"
 	$pbipReportPath = $name  + ".Report"
 	

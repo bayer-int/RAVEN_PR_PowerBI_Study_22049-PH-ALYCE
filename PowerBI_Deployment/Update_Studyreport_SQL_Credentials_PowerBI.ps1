@@ -81,8 +81,8 @@ write-host ("Generating the token for Databricks Authentication")
 # Loop through reports
 foreach ($item in $reportsList) {
     $name = $item.BaseName
-    $baseName = $name -replace '\.Report$', ''
-    $ReportName = "${baseName}_$studyId"
+    $baseName = $name -replace "'\.Report$', '_'", " "
+    $ReportName = "${baseName}_$studyId" -replace "_", " "
 
     Write-Host "Folder name: $name"
     Write-Host "Base name (without .Report): $baseName"

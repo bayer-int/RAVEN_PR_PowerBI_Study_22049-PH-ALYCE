@@ -39,7 +39,10 @@ $workspaceId = $workspace.Id
 $rootPath = Split-Path -Path $PSScriptRoot -Parent
 $reportsList = Get-ChildItem -Path $rootPath -Directory -Filter "*.Report"
 Write-Host "Found reports:"
-$reportsList | ForEach-Object { Write-Host $_.Name }
+$reportsList | ForEach-Object {
+    $reportName = [System.IO.Path]::GetFileNameWithoutExtension($_.Name) -replace "_", " "
+    Write-Host ("-" + $reportName)
+}
 
 # Function: Get Databricks token
 write-host ("Generating the token for Databricks Authentication")
@@ -82,7 +85,7 @@ write-host ("Generating the token for Databricks Authentication")
 foreach ($item in $reportsList) {
     $name = $item.BaseName
     $baseName = $name -replace '\.Report$', ''
-    $ReportName = "${baseName}_$studyId"
+    $ReportName = "${baseName}_$studyId" -replace "_", " "
 
     Write-Host "Folder name: $name"
     Write-Host "Base name (without .Report): $baseName"

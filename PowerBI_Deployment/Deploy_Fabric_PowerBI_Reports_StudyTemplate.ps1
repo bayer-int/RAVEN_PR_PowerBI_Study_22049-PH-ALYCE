@@ -133,14 +133,14 @@ try {
 
     Write-Host "Reports to be deployed:"
     $reportsList | ForEach-Object {
-        $reportName = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
-        Write-Host "- $reportName"
+        $reportName = [System.IO.Path]::GetFileNameWithoutExtension($_.Name) -replace "_", " "
+        Write-Host ("- " + $reportName)
     }
 
     foreach ($item in $reportsList) {
         $name = [System.IO.Path]::GetFileNameWithoutExtension($item.Name)
-        $ModelName = "${name}_${studyId}"
-        $ReportName = "${name}_${studyId}"
+        $ModelName = "${name}_${studyId}" -replace "_", " "
+        $ReportName = "${name}_${studyId}" -replace "_", " "
         $pbipSemanticModelPath = Join-Path -Path $rootPath -ChildPath "${name}.SemanticModel"
         $pbipReportPath = Join-Path -Path $rootPath -ChildPath "${name}.Report"
 

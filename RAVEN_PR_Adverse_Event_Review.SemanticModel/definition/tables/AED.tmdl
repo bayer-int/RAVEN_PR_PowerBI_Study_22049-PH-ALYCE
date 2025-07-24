@@ -1161,9 +1161,8 @@ table AED
 				        ae.AEDECOD AS DictionaryDerivedTerm,
 				        ae.AESERN_STD AS SeriousAdverseEventN,
 				        CASE
-						WHEN ae.AESER IN ('Yes','Y') then 'Y'
-						WHEN ae.AESER IN ('No','N') then 'N'
-				          WHEN ae.AESER IS NULL THEN 'Not Entered'
+					      WHEN ae.AESER_DECODE IS NULL THEN 'Not Entered'
+				          ELSE AESER_DECODE
 				        END AS SeriousAdverseEvent,
 				        ae.AEREL AS AErelatedtostudydrug,
 				        AEREL2,

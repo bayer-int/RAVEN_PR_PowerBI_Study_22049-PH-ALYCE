@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "127246f28008e42e51d3",
   "position": {
     "x": 0,
@@ -322,6 +322,34 @@
               },
               "queryRef": "PC.EDC Form Link",
               "nativeQueryRef": "EDC Form Link"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PC"
+                    }
+                  },
+                  "Property": "PKEY"
+                }
+              },
+              "queryRef": "PC.PKEY",
+              "nativeQueryRef": "PKEY"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PC"
+                    }
+                  },
+                  "Property": "PCSEQ"
+                }
+              },
+              "queryRef": "PC.PCSEQ",
+              "nativeQueryRef": "PCSEQ"
             }
           ]
         }
@@ -829,6 +857,36 @@
               }
             },
             "Property": "Site Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "9b6e6f40617c162dfea6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "PKEY"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "32c5c7a597a3853defbc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "PCSEQ"
           }
         },
         "type": "Categorical",

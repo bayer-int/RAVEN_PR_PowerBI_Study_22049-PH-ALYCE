@@ -39,38 +39,6 @@
                       "Entity": "COD"
                     }
                   },
-                  "Property": "Country"
-                }
-              },
-              "queryRef": "COD.Country",
-              "nativeQueryRef": "Country1",
-              "active": false,
-              "displayName": "Country"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "COD"
-                    }
-                  },
-                  "Property": "sitename"
-                }
-              },
-              "queryRef": "COD.sitename",
-              "nativeQueryRef": "Site",
-              "active": false,
-              "displayName": "Site"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "COD"
-                    }
-                  },
                   "Property": "subject"
                 }
               },
@@ -138,6 +106,26 @@
               "queryRef": "CountNonNull(COD.NotCodedTerms)",
               "nativeQueryRef": "Not Coded Terms",
               "displayName": "Not Coded Terms"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "COD"
+                        }
+                      },
+                      "Property": "bin0"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(COD.bin0)",
+              "nativeQueryRef": "<1 day",
+              "displayName": "<1 day"
             },
             {
               "field": {
@@ -281,6 +269,28 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "COD"
+                      }
+                    },
+                    "Property": "NotCodedTerms"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "expansionStates": [
@@ -294,44 +304,6 @@
               "COD.study"
             ],
             "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "COD.Country"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "COD"
-                    }
-                  },
-                  "Property": "Country"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "COD.sitename"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "COD"
-                    }
-                  },
-                  "Property": "sitename"
-                }
-              }
-            ],
             "isPinned": true
           },
           {
@@ -387,6 +359,20 @@
           },
           "selector": {
             "metadata": "COD.study"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65.95382246481111D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(COD.bin0)"
           }
         }
       ],
@@ -623,6 +609,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -638,6 +625,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

@@ -58,22 +58,6 @@
                       "Entity": "DTH"
                     }
                   },
-                  "Property": "SiteCountry"
-                }
-              },
-              "queryRef": "DTH.SiteCountry",
-              "nativeQueryRef": "Site",
-              "active": false,
-              "displayName": "Site"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DTH"
-                    }
-                  },
                   "Property": "Subject"
                 }
               },
@@ -146,30 +130,6 @@
         ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "DTH.Study"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "DTH.SiteCountry"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "columnHeaders": [
         {
@@ -574,20 +534,6 @@
           },
           "selector": {
             "metadata": "DTH.Country"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "272.9303478156131D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DTH.SiteCountry"
           }
         },
         {
@@ -1224,6 +1170,20 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "216D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DTH.SiteCountry"
+          }
         }
       ],
       "subTotals": [
@@ -1425,6 +1385,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

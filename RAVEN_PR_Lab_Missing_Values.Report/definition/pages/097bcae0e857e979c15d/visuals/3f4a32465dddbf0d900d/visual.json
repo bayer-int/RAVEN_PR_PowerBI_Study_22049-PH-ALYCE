@@ -229,13 +229,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "LBMV"
+                      }
+                    },
+                    "Property": "Country Risk Score"
                   }
                 },
-                "Property": "Result, Unit and Range in Standard Unit available"
+                "Function": 4
               }
             },
             "direction": "Descending"

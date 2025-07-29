@@ -39,38 +39,6 @@
                       "Entity": "COD"
                     }
                   },
-                  "Property": "Country"
-                }
-              },
-              "queryRef": "COD.Country",
-              "nativeQueryRef": "Country1",
-              "active": false,
-              "displayName": "Country"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "COD"
-                    }
-                  },
-                  "Property": "sitename"
-                }
-              },
-              "queryRef": "COD.sitename",
-              "nativeQueryRef": "Site",
-              "active": false,
-              "displayName": "Site"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "COD"
-                    }
-                  },
                   "Property": "subject"
                 }
               },
@@ -174,7 +142,7 @@
                         "Entity": "COD"
                       }
                     },
-                    "Property": "CodedTerms"
+                    "Property": "OriginalTerm"
                   }
                 },
                 "Function": 5
@@ -241,6 +209,20 @@
           },
           "selector": {
             "metadata": "COD.study"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "217.7111111111111D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "COD.Country"
           }
         }
       ],
@@ -483,6 +465,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -498,6 +481,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

@@ -102,7 +102,7 @@ table Measure
 
 	measure Env =
 			
-			var a = SELECTEDVALUE(Env[Environment])
+			var a = SELECTEDVALUE(Env[Env])
 			var b = IF(FIND("dev",a,1,0)>1,"Dev",
 			            IF(FIND("test",a,1,0)>1, "Test",
 			            IF(FIND("qa",a,1,0)>1, "QA",

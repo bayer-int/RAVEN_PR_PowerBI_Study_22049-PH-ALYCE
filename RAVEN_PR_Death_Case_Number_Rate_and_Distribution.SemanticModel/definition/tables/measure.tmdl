@@ -133,12 +133,12 @@ table measure
 		formatString: 0
 		lineageTag: b061b68a-02f4-4f93-b663-4afd3ea88d9f
 
-	measure 'Relation to Study Drug = Yes' = CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = "YES"))
+	measure 'Relation to Study Drug = Yes' = CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = "Y"))
 		formatString: 0
 		lineageTag: 6d3d56b5-437e-4d46-b126-117aca42a609
 
 	measure 'Relation to Study Drug = No' = ```
-			CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = "NO" 
+			CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = "N" 
 			))
 			```
 		formatString: 0

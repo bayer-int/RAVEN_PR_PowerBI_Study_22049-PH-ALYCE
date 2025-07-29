@@ -58,13 +58,12 @@
                       "Entity": "DTH"
                     }
                   },
-                  "Property": "SiteCountry"
+                  "Property": "Subject"
                 }
               },
-              "queryRef": "DTH.SiteCountry",
-              "nativeQueryRef": "Site",
-              "active": false,
-              "displayName": "Site"
+              "queryRef": "DTH.Subject",
+              "nativeQueryRef": "Subject",
+              "active": false
             }
           ],
           "fieldParameters": [
@@ -126,30 +125,6 @@
         ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "DTH.Study"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "DTH.SiteCountry"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "columnHeaders": [
         {
@@ -561,20 +536,6 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "272.9303478156131D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DTH.SiteCountry"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
                   "Value": "143D"
                 }
               }
@@ -889,6 +850,20 @@
               }
             ],
             "metadata": "measure.Death Details %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "216D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DTH.SiteCountry"
           }
         }
       ],

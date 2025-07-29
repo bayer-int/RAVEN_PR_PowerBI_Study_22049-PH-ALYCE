@@ -39,13 +39,12 @@
                       "Entity": "DTH"
                     }
                   },
-                  "Property": "SiteCountry"
+                  "Property": "Subject"
                 }
               },
-              "queryRef": "DTH.SiteCountry",
-              "nativeQueryRef": "Site",
-              "active": false,
-              "displayName": "Site"
+              "queryRef": "DTH.Subject",
+              "nativeQueryRef": "Subject",
+              "active": false
             }
           ],
           "fieldParameters": [
@@ -159,10 +158,9 @@
           },
           {
             "queryRefs": [
-              "DTH.SiteCountry"
+              "DTH.Subject"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           }
         ],
         "root": {}
@@ -336,20 +334,6 @@
           "selector": {
             "metadata": "DTH.Country"
           }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "228D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DTH.SiteCountry"
-          }
         }
       ],
       "subTotals": [
@@ -497,7 +481,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -621,6 +604,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       }
     ]

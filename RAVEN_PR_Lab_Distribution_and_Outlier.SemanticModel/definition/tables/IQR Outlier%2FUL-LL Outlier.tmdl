@@ -1,0 +1,48 @@
+table 'IQR Outlier/UL-LL Outlier'
+	lineageTag: cdd0f24e-2347-41b6-9ff2-ca93be578510
+
+	column Parameter
+		lineageTag: 2414773e-d609-4dcc-ae0c-f551bc589a36
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 9a85c5d1-8b5e-402c-9777-e2d943d6108e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8da7de2d-4682-4ad5-9793-cddb73726567
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'IQR Outlier/UL-LL Outlier' = calculated
+		mode: import
+		source =
+				{
+				    ("IQR Outlier Category", NAMEOF(LBDOUR[IQR Outlier Category]), 0),
+				    ("UL LL Outlier Category", NAMEOF(LBDOUR[UL LL Outlier Category]), 1)
+				}
+
+	annotation PBI_Id = fe5ab56b5c8448f28c2a4d8c2ddf5420
+

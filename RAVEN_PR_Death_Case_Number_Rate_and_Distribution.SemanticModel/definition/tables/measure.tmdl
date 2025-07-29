@@ -1,0 +1,404 @@
+table measure
+	lineageTag: adf83881-a5c3-42e8-836e-cff682f07574
+
+	measure '# of Death Cases' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(DTH[DEATH_SUBJECT]),DTH[DEATH_SUBJECT]<>BLANK())
+			--return IF(ISBLANK(a),0,a)
+			return a
+		formatString: 0
+		lineageTag: 3f2b463a-1b5c-4d5b-8ff9-02c1ade205db
+
+	measure 'Title #' = ```
+			
+			var a = "Death Case Distribution - Overall [#]"
+			var b = "Death Case Distribution - Across Countries [#]"
+			var c = "Death Case Distribution - Across Sites [#]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'SCR COMPLETE'[Study]", a,
+			            IF(d="'SCR COMPLETE'[Country]", b, 
+			            IF(d="'SCR COMPLETE'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 192754ed-e726-47a8-8e15-9671fd287caf
+
+	measure 'Title %' = ```
+			
+			var a = "Death Case Distribution - Overall [%]"
+			var b = "Death Case Distribution - Across Countries [%]"
+			var c = "Death Case Distribution - Across Sites [%]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'SCR COMPLETE'[Study]", a,
+			            IF(d="'SCR COMPLETE'[Country]", b, 
+			            IF(d="'SCR COMPLETE'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: f7ed411f-38ca-4f14-aee6-200f417fb249
+
+	measure 'SRS Version' = 4.0
+		formatString: 0.0
+		lineageTag: abcaff1e-da01-4ef7-93ed-6436bb079800
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DTH'[Subject]),DTH[ENRDDT]<>BLANK(),ALL(DTH))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 071c3183-2f79-40fd-b0d1-e1d0d7a92382
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(DTH[Subject]),DTH[SCRFAILDT]<>BLANK(),ALL(DTH))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 27082487-758c-499a-a9be-0acdc53c2190
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DTH'[Subject]),DTH[ENDTRTDT]<>BLANK(),ALL(DTH))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 1f410252-7c84-48c6-b40c-6a670d3ed81f
+
+	measure '% of Death Cases' = ```
+			
+			var a = [# of Death Cases]
+			var b = DIVIDE(a,[# of Subjects Completed Screening])
+			return b
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c5166654-b8d2-448f-8702-21d1a85a1909
+
+	measure 'Cumulative Death Count' = ```
+			
+			var a = SELECTEDVALUE('DTH'[DsEpoch])
+			var c = CALCULATE(
+				[# of Death Cases],
+				FILTER(
+					ALL('DTH'), 
+			       'DTH'[DsEpoch] = a &&       
+				'DTH'[YEAR_MONTHNUM]<=MAX('DTH'[YEAR_MONTHNUM]))
+				)
+			var d = CALCULATE(IF (ISBLANK(c),0,c))
+			    return d
+			```
+		formatString: 0
+		lineageTag: e39b8a55-81cc-4d07-8629-369f0cf3d374
+
+	measure '# of Subjects Completed Screening' =
+			
+			--CALCULATE(DISTINCTCOUNT(DTH[Subject]),ALL(DTH[DsEpoch]),UPPER(DTH[DsEpoch]) = "SCREENING" && UPPER(DTH[Dsdecod])="COMPLETED")
+			CALCULATE(DISTINCTCOUNT(DTH[Subject]),ALL(DTH[DsEpoch]),DTH[status] = "COMPLETED")
+		formatString: 0
+		lineageTag: 1d75f584-e32a-4209-877b-7cdc0bc9bbbe
+
+	measure '# of Subjects Alive' = [# of Subjects Completed Screening] - [# of Death Cases]
+		formatString: 0
+		lineageTag: 97506194-d238-4e91-8ba0-b3ac98b4135d
+
+	measure 'Cumulative Screening Completed Count' = ```
+			
+			var a = CALCULATE(
+				[# of Subjects Completed Screening]  ,
+				FILTER(
+			     ALL('DTH'), 
+				'DTH'[YEAR_MONTHNUM]<=MAX('DTH'[YEAR_MONTHNUM]))
+				)
+			var b = CALCULATE(IF (ISBLANK(a),0,a))
+			return b
+			```
+		formatString: 0
+		lineageTag: 6c1c92fa-d958-4c75-87a1-7485dff3f7a1
+
+	measure '# over time scr count' = CALCULATE(DISTINCTCOUNT(DTH[Subject]),REMOVEFILTERS(DTH[DsEpoch]),FILTER(DTH,NOT(DTH[ScrCmplDate]=BLANK())))
+		formatString: 0
+		lineageTag: b5278b48-3ba7-41ca-b457-7ed7fa6e9db4
+
+	measure '% over period' = ```
+			DIVIDE([Cumulative Death Count],[Cumulative Screening Completed Count])
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7a776e38-25da-49c4-aafc-4b142d286d5c
+
+	measure '# AE FATAL' = CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome])="FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y")))
+		formatString: 0
+		lineageTag: b061b68a-02f4-4f93-b663-4afd3ea88d9f
+
+	measure 'Relation to Study Drug = Yes' = CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = "Y"))
+		formatString: 0
+		lineageTag: 6d3d56b5-437e-4d46-b126-117aca42a609
+
+	measure 'Relation to Study Drug = No' = ```
+			CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = "N" 
+			))
+			```
+		formatString: 0
+		lineageTag: 83eb1732-cb95-47ce-bd48-1066940a1ace
+
+	measure 'Relatedness Rate' = ```
+			
+			 var a = [Relation to Study Drug = Yes]
+			 --var b = CALCULATE([# AE FATAL],ALL(DTH[Country]))
+			 var b = CALCULATE([# AE FATAL])
+			 return DIVIDE(a,b)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0c31bbbc-0985-436f-a2d9-31aba8c9e97e
+
+	measure '# of Subjects Completed Screening-old' = ```
+			
+			var a = IF (ISINSCOPE(DTH[DsEpoch]),[# of Death Cases],[# of Subjects Completed Screening])
+			var b = IF (ISINSCOPE(DTH[DsEpoch]),[# of Death Cases],[# of Subjects Completed Screening])
+			var c = IF (ISINSCOPE(DTH[DsEpoch]),[# of Death Cases],[# of Subjects Completed Screening])
+			var d= SELECTEDVALUE(DTHNavigationParameter[Parameter Fields])
+			var e = IF (d="'DTH'[Study]",a, 
+			            IF(d="'DTH'[Country]",b,
+						IF(d="'DTH'[Site]",c
+			            )
+			            )
+			           )
+			 return e
+			```
+		formatString: 0
+		lineageTag: 439c4a08-c0ad-477c-95d1-184c9d168bb9
+
+	measure '% of Alive' = ```
+			
+			var a = [# of Subjects Alive]
+			var b = DIVIDE(a,[# of Subjects Completed Screening])
+			return b
+			
+			```
+		lineageTag: f29b728d-ff98-42bb-a8f9-33994ce2d4db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recent Death Cases Title #' = ```
+			
+			var a = "Death Cases - Overall [#]"
+			var b = "Death Cases - Across Countries [#]"
+			var c = "Death Cases - Across Sites [#]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 44533ed7-af0f-45ab-8de9-cabdef30404d
+
+	measure 'Recent Death Cases Title %' = ```
+			
+			var a = "Death Cases - Overall [%]"
+			var b = "Death Cases - Across Countries [%]"
+			var c = "Death Cases - Across Sites [%]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 85ca6d2b-3394-4c77-a2b4-f6696b00ba2e
+
+	measure 'Recent Death Cases Title' = ```
+			
+			var a = "Death Cases - Overall"
+			var b = "Death Cases - Across Countries"
+			var c = "Death Cases - Across Sites"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: fcaa2ae5-897d-480e-8d3c-006b66497498
+
+	measure 'Death Cases Across Epoch Title' = ```
+			
+			var a = "# Death Cases Across Epoch - Overall"
+			var b = "# Death Cases Across Epoch - Across Countries"
+			var c = "# Death Cases Across Epoch - Across Sites"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: f7576f66-cc27-49c9-9707-8bb49ba7766b
+
+	measure 'Fatal AE Title' = ```
+			
+			var a = "Fatal AEs Relatedness - Overall"
+			var b = "Fatal AEs Relatedness - Across Countries"
+			var c = "Fatal AEs Relatedness - Across Sites"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 0bb2237d-1c70-4c27-8a8d-928280797f82
+
+	measure 'Fatal AE Title #' = ```
+			
+			var a = "Fatal AEs - Overall [#]"
+			var b = "Fatal AEs - Across Countries [#]"
+			var c = "Fatal AEs - Across Sites [#]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 2b7a0f5c-20b8-4600-8ec2-32476693782b
+
+	measure 'Fatal AE Title %' = ```
+			
+			var a = "Fatal AEs - Overall [%]"
+			var b = "Fatal AEs - Across Countries [%]"
+			var c = "Fatal AEs - Across Sites [%]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: f1964144-b842-4684-ac1a-c7ec0b23fe51
+
+	measure 'Relatedness Rate No' = ```
+			
+			 var a = [Relation to Study Drug = No]
+			 --var b = CALCULATE([# AE FATAL],ALL(DTH[Country]))
+			 var b = CALCULATE([# AE FATAL])
+			 return DIVIDE(a,b)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 31858992-a803-44f5-acba-4a9383d43f14
+
+	measure Measure
+		lineageTag: 9d80c097-72b9-4c4f-a2ce-f434f0fb46b9
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure '# of Death Cases during SCREENING' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(DTH[DEATH_SUBJECT]),DTH[DEATH_SUBJECT]<>BLANK(),DTH[DsEpoch] = "SCREENING")
+			return IF(ISBLANK(a),0,a)
+			--return a
+		formatString: 0
+		lineageTag: bb271cf4-4f35-41dc-a312-f353af5b8a86
+
+	measure '# of Death Cases after SCREENING' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(DTH[DEATH_SUBJECT]),DTH[DEATH_SUBJECT]<>BLANK(),DTH[DsEpoch]<>"SCREENING")
+			--return IF(ISBLANK(a),0,a)
+			return a
+		formatString: 0
+		lineageTag: 9c130c77-c66d-4151-b8bd-868f430df7b1
+
+	measure 'Relation to Study Drug = Blank' = CALCULATE(DISTINCTCOUNT(DTH[Subject]),FILTER(DTH,(UPPER(DTH[AEOutcome]) = "FATAL" || UPPER(DTH[AEReasonForSeriousnessIsDeath]) = "Y") && UPPER(DTH[AEREL]) = ""))
+		formatString: 0
+		lineageTag: 4f35b733-7991-4c23-aff9-49c727917074
+
+	measure 'Relatedness Rate Blank' = ```
+			
+			 var a = [Relation to Study Drug = Blank]
+			 --var b = CALCULATE([# AE FATAL],ALL(DTH[Country]))
+			 var b = CALCULATE([# AE FATAL])
+			 return DIVIDE(a,b)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f5ea7926-f891-4cd4-97d7-e0dc35156f62
+
+	measure 'Death Details %' =
+			
+			var  a =  DISTINCTCOUNT(DTH[Subject])
+			var b = CALCULATE(DISTINCTCOUNT(DTH[Subject]),all(DTH[DDORRES]))
+			var c = DIVIDE(a,b)*100
+			return c
+		formatString: 0.0
+		lineageTag: 7fef3b21-b031-430c-8143-f2c70400b2fc
+
+	measure 'Classification Title #' = ```
+			
+			var a = "Original Result for Selected Test - Overall [#]"
+			var b = "Original Result for Selected Test - Across Countries [#]"
+			var c = "Original Result for Selected Test - Across Sites [#]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: e3726f86-7d51-460b-b29a-eb3870ce5b07
+
+	measure 'Measure 2'
+		lineageTag: a1b78485-e9c4-45f6-9d12-0b2ce3c90e40
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Classification Title %' = ```
+			
+			var a = "Original Result for Selected Test - Overall [%]"
+			var b = "Original Result for Selected Test - Across Countries [%]"
+			var c = "Original Result for Selected Test - Across Sites [%]"
+			var d = SELECTEDVALUE('DTHNavigationParameter'[Parameter Fields])
+			var e = IF(d="'DTH'[Study]", a,
+			            IF(d="'DTH'[Country]", b, 
+			            IF(d="'DTH'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: b539664f-4f90-4688-8863-e9aeeda3016b
+
+	column Column
+		formatString: 0
+		lineageTag: ed75d0b8-55d6-4dfd-bc57-e41b2533cf91
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4433da3dab8b40369f54033159eb281a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

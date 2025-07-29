@@ -1,0 +1,50 @@
+table 'Dore Navigation Parameter'
+	lineageTag: 7f94f18c-1011-430d-9f62-756e331daa1b
+
+	column 'Dora Navigation Parameter'
+		lineageTag: 6d4967c0-487b-49d0-9b44-7d96326f977c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Dora Navigation Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Dora Navigation Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dora Navigation Parameter Fields'
+		isHidden
+		lineageTag: a49525cd-6d75-4822-8929-716d9a3af397
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Dora Navigation Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dora Navigation Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: e980ed7f-f7d2-43a4-8b20-4510d3f64fa3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dore Navigation Parameter' = calculated
+		mode: import
+		source = ```
+				{
+				        -- ("Overall", NAMEOF('Dore'[EPOCH]), 0,"Overall"),
+				        ("Country", NAMEOF('Dore'[COUNTRY]), 0),       
+				    ("Site", NAMEOF('Dore'[SiteCountry]), 1)
+				}
+				```
+
+	annotation PBI_Id = 9c3d3a3d12b644e587e11df7eb206807
+

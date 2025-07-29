@@ -1,0 +1,352 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "24b57c9204e23b84d3d6",
+  "position": {
+    "x": 0,
+    "y": 331.67173252279639,
+    "z": 0,
+    "height": 388.08510638297872,
+    "width": 1280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "SUBJECTNAME"
+                }
+              },
+              "queryRef": "Thor.SUBJECTNAME",
+              "nativeQueryRef": "Subject",
+              "displayName": "Subject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "TRCAT"
+                }
+              },
+              "queryRef": "Thor.TRCAT",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "TRASMTTX"
+                }
+              },
+              "queryRef": "Thor.TRASMTTX",
+              "nativeQueryRef": "Assessment Number1",
+              "displayName": "Assessment Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Max_TRDTC_byAssessment"
+                }
+              },
+              "queryRef": "Thor.Max_TRDTC_byAssessment",
+              "nativeQueryRef": "Maximum Date of Procedure1",
+              "displayName": "Maximum Date of Procedure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Min_TRDTC_byAssessment"
+                }
+              },
+              "queryRef": "Thor.Min_TRDTC_byAssessment",
+              "nativeQueryRef": "Minimum Date of Procedure",
+              "displayName": "Minimum Date of Procedure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "diff_byassessmnet"
+                }
+              },
+              "queryRef": "Thor.diff_byassessmnet",
+              "nativeQueryRef": "Difference between Max & Min Date Procedure1",
+              "displayName": "Difference between Max & Min Date Procedure"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Thor"
+                  }
+                },
+                "Property": "SUBJECTNAME"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.64437639250703D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.TRCAT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "190.76293407677827D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.diff_byassessmnet"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listing'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter6b0ce65bf6640e717303",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "SUBJECTNAME"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter41e277c07ef73d572a3c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "TRCAT"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtere820f6f959a01238c588",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Max_TRDTC_byAssessment"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterd71f8f305a19c84406bd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Min_TRDTC_byAssessment"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter48e093f94fbff06c28ae",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "diff_byassessmnet"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Thor",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "diff_byassessmnet"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "isHiddenInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "423210186e5a046ad857",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "TRASMTTX"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      }
+    ]
+  }
+}

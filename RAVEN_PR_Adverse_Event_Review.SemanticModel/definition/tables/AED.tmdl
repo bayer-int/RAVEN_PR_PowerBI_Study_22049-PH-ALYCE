@@ -1,0 +1,1285 @@
+table AED
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	measure '% SAE' = DIVIDE([SAE Count],[# All AE],0)*100
+		formatString: 0.0
+		displayFolder: measure
+		lineageTag: 2182fa39-4620-4814-8757-b27c82b26e9e
+
+	measure 'AE Volume' = DIVIDE([# All AE],DISTINCTCOUNT(AED[DM Subject]))
+		formatString: 0.0
+		displayFolder: measure
+		lineageTag: d3b53b5b-a526-421d-85b9-d69cd7d58605
+
+	measure 'Fatal AE Count' = CALCULATE(DISTINCTCOUNT('AED'[FatalAESubject]),'AED'[FatalAESubject]<>BLANK())
+		formatString: 0
+		displayFolder: measure
+		lineageTag: d6e5df5d-36ad-4fd4-8003-6ab64261e553
+
+	measure 'SAE Count' = CALCULATE(DISTINCTCOUNT('AED'[SeriousAdverseEventSubject]),'AED'[SeriousAdverseEventSubject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: 82b7d2ae-9775-4256-8e41-df18836b8127
+
+	measure 'AE Leading to Drug Withdrawal' = CALCULATE(DISTINCTCOUNT('AED'[AEleadingtowithdrawalofstudydrugsSubject]),'AED'[AEleadingtowithdrawalofstudydrugsSubject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: 2005b90d-1aee-400e-83cc-43567e54d7d2
+
+	measure 'Non Serious AE' = CALCULATE(DISTINCTCOUNT('AED'[NonSeriousAdverseEventSubject]),'AED'[NonSeriousAdverseEventSubject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: 468f484f-8291-4e40-bf2f-1e4ff9a59aac
+
+	measure 'All AE' = CALCULATE(DISTINCTCOUNT('AED'[AllAESubject]),'AED'[AllAESubject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: ec1aed5d-bf85-4bc5-9596-75b1914e871e
+
+	measure 'Reasonable causal relationship to Study Drug' = CALCULATE(DISTINCTCOUNT('AED'[RelationshiptoStudyDrugSubject]),'AED'[RelationshiptoStudyDrugSubject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: a1c94e8f-0fb4-41c0-b32d-2546951542a9
+
+	measure '# Subjects with AE' =
+			
+			var a = CALCULATE(DISTINCTCOUNTNOBLANK('AED'[SUBJECT]),AED[AETerm]<> BLANK())
+			var b =  IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		displayFolder: measure
+		lineageTag: cd8b420f-78a3-4a6e-b904-c10e22d7035e
+
+	measure '# Subjects without AE' =
+			
+			var a = CALCULATE(DISTINCTCOUNTNOBLANK('AED'[DM Subject]),AED[AETerm]= BLANK())
+			var b =  IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		displayFolder: measure
+		lineageTag: f48efe9f-470e-4e0e-ae70-a3b83e146fa3
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('AED'[DM Subject]),NOT(ISBLANK(AED[SCRFAILDT])),ALL(AED))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		displayFolder: measure
+		lineageTag: e45fd9a5-9c9b-4c75-94d7-b7ce48a326a4
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('AED'[DM Subject]),NOT(ISBLANK(AED[ENRDDT])),ALL(AED))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		displayFolder: measure
+		lineageTag: 015e9481-ac0d-46e0-94dd-408a28e6da98
+
+	measure '# Subjects Treatment Completed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('AED'[DM Subject]),NOT(ISBLANK(AED[ENDTRTDT])),ALL(AED))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		displayFolder: measure
+		lineageTag: 49e798c1-7ebd-4f2d-b54f-d2f41abafc52
+
+	measure '# All AE' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('AED'[AllAESubject]),'AED'[SUBJECT]<>BLANK())
+			var b =  IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		displayFolder: measure
+		lineageTag: e1ccbcfe-652d-460f-ab3f-d9b2616457dc
+
+	measure '# Subjects' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('AED'[DM Subject]),'AED'[DM Subject]<>BLANK())
+			var b =  IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		displayFolder: measure
+		lineageTag: 74c12922-cfe0-4d60-9fe2-28e9aa0d46e5
+
+	measure '# Subjects with AE GSM' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('AED'[Screening completed Subject]),'AED'[Screening completed Subject]<>BLANK())
+			var b =  IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: fd90ba93-79c3-4d1d-9d8c-0ca4934e00ff
+
+	measure 'AE Ratio' = ```
+			VAR A = DISTINCTCOUNTNOBLANK(AED[AllAESubject])
+			VAR B = CALCULATE(DISTINCTCOUNTNOBLANK(AED[DM Subject]),ALL(AED[Serious]))
+			RETURN A/B
+			
+			```
+		formatString: 0.0
+		displayFolder: measure
+		lineageTag: 52aa31fb-2c29-4479-aa72-67804714ec01
+
+	measure 'AE Count' = DISTINCTCOUNTNOBLANK(AED[AllAESubject])
+		formatString: 0
+		displayFolder: measure
+		lineageTag: 5d1fadcd-db5f-4867-8290-52ab092b96cd
+
+	measure 'Dynamic Title SOC/PT' =
+			
+			VAR B = IF((SELECTEDVALUE('AE Count/Ratio'[AE Count/Ratio Order]) IN {0}),"Adverse Event Count - ",IF((SELECTEDVALUE('AE Count/Ratio'[AE Count/Ratio Order]) IN {1}),"Adverse Event Ratio- "))
+			VAR C = IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {0}),"Across SOCs",IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {1}),"Across PTs"))
+			RETURN B & C
+		displayFolder: measure
+		lineageTag: 4e5a5db5-50ff-45e0-90d9-e2b2997fcbae
+
+	measure 'Dynamic Title Table Country/Site' =
+			
+			VAR C = IF((SELECTEDVALUE('Country/Site'[Country/Site Order]) IN {0}),"Adverse Event Count and Ratio - Across Countries",IF((SELECTEDVALUE('Country/Site'[Country/Site Order]) IN {1}),"Adverse Event Count and Ratio - Across Sites"))
+			RETURN C
+		displayFolder: measure
+		lineageTag: 5db017f0-0a09-43a6-ade4-3f719367bfb8
+
+	measure 'Dynamic Title Graph Country/Site' =
+			
+			VAR C = IF((SELECTEDVALUE('Country/Site'[Country/Site Order]) IN {0}),"Adverse Event Ratio - Across Countries",IF((SELECTEDVALUE('Country/Site'[Country/Site Order]) IN {1}),"Adverse Event Ratio - Across Sites"))
+			RETURN C
+		displayFolder: measure
+		lineageTag: d3d80d96-e08c-4329-8a61-73bca00814d6
+
+	measure 'Dynamic Title Table SOC/PT' =
+			
+			VAR C = IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {0}),"Adverse Event Count and Ratio - Across SOCs",IF((SELECTEDVALUE(Parameter[Parameter Order]) IN {1}),"Adverse Event Count and Ratio - Across PTs"))
+			RETURN C
+		displayFolder: measure
+		lineageTag: 1fa2d2df-786e-431f-bce3-d7918d1b1fce
+
+	measure 'Dynamic Title Graph1 Country/Site' =
+			
+			VAR C = IF((SELECTEDVALUE('Country/Site'[Country/Site Order]) IN {0}),"Adverse Event Count - Across Countries",IF((SELECTEDVALUE('Country/Site'[Country/Site Order]) IN {1}),"Adverse Event Count - Across Sites"))
+			RETURN C
+		displayFolder: measure
+		lineageTag: d7d8988e-7587-4bca-8c6a-72fcbbbee90e
+
+	column SUBJECT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2bdedcbf-f368-4c3e-b2dd-6b53583598ac
+		summarizeBy: none
+		sourceColumn: SUBJECT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 63ede137-fbc8-405b-9b6e-ec07733f0be8
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column AENumber
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 667f8425-5ea4-43d4-9e6a-ef050b514de4
+		summarizeBy: none
+		sourceColumn: AENumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column AErelatedtostudydrug
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c69d27b9-d630-41f2-9faf-52db1c30e319
+		summarizeBy: none
+		sourceColumn: AErelatedtostudydrug
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActiontakenwithStudyDrug
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3e4a5055-d3d4-4fb5-a3a2-f6a77edddee5
+		summarizeBy: none
+		sourceColumn: ActiontakenwithStudyDrug
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutcomeofAdverseEvent
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d42e4678-3be4-4d8a-abac-85dc335da239
+		summarizeBy: none
+		sourceColumn: OutcomeofAdverseEvent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intensity
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b189f8cf-65e4-4d0d-a332-84da7c829866
+		summarizeBy: none
+		sourceColumn: Intensity
+
+		annotation SummarizationSetBy = Automatic
+
+	column BodySystemorOrganClass
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5c2af209-ad4c-425e-ba56-ba814e33a002
+		summarizeBy: none
+		sourceColumn: BodySystemorOrganClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 183f26d9-383b-421a-9d0d-c8297aab8873
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5cb2b8b8-84d4-4fb5-bc71-0d16b0ab89ed
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SystemOrganClass
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8f30cbeb-451d-488a-9c72-951ba0d63463
+		summarizeBy: none
+		sourceColumn: SystemOrganClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEleadingtowithdrawalofstudydrug
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bd58f815-af9e-47cc-aec0-a44984100427
+		summarizeBy: none
+		sourceColumn: AEleadingtowithdrawalofstudydrug
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreferredTerm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 87e9f37f-ea6d-4786-bae9-5e93d2ac4b1e
+		summarizeBy: none
+		sourceColumn: PreferredTerm
+
+		annotation SummarizationSetBy = Automatic
+
+	column AETerm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a40e7069-b566-41b8-aadd-c0d8a1ee65ca
+		summarizeBy: none
+		sourceColumn: AETerm
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: b2d8dcbd-10f9-43a6-9465-f515918e98b3
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 8e70c6e6-097d-4a1c-a3f8-44a842290bdf
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column SeriousAdverseEventSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e9aab0ac-52f1-4cb2-b844-4be5e36a4998
+		summarizeBy: none
+		sourceColumn: SeriousAdverseEventSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshiptoStudyDrugSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fde333a6-6bcb-45a6-bd11-211c6e4136bc
+		summarizeBy: none
+		sourceColumn: RelationshiptoStudyDrugSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column FatalAESubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e240c084-3bba-4291-bfed-03490775e308
+		summarizeBy: none
+		sourceColumn: FatalAESubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEleadingtowithdrawalofstudydrugsSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4eac0e80-0070-410c-9f43-fc681decb453
+		summarizeBy: none
+		sourceColumn: AEleadingtowithdrawalofstudydrugsSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllAESubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eb5798a2-bd3e-4deb-8586-3a61fc7d9dd2
+		summarizeBy: none
+		sourceColumn: AllAESubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column NonSeriousAdverseEventSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9f9ea048-4636-42d7-8712-bf2ca3970968
+		summarizeBy: none
+		sourceColumn: NonSeriousAdverseEventSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshiptoStudyDrugSubjectYN
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 55a8bb3f-f544-4682-baa2-9ee10da27c50
+		summarizeBy: none
+		sourceColumn: RelationshiptoStudyDrugSubjectYN
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEIME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e2d11fd8-fb61-44e9-be19-342b39fc19b9
+		summarizeBy: none
+		sourceColumn: AEIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEIME_SER
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0f7daff3-57d4-4890-9f99-3a2933868c09
+		summarizeBy: none
+		sourceColumn: AEIME_SER
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEST_IMPUTE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: datetime2
+		lineageTag: 2c5df883-44b0-4784-a55d-1a678d5d428d
+		summarizeBy: none
+		sourceColumn: AEST_IMPUTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column AEEN_IMPUTE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: datetime2
+		lineageTag: 7775142e-7f82-451c-9a2a-06354946ef96
+		summarizeBy: none
+		sourceColumn: AEEN_IMPUTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_Site_Name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 04405d4a-d35a-4dce-a130-7f1d9929e67b
+		summarizeBy: none
+		sourceColumn: Country_Site_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Laterality
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7baca880-1d8a-42e4-b266-4711f245f5f0
+		summarizeBy: none
+		sourceColumn: Laterality
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location of Event'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1fd5ec04-06fc-41ec-8b4b-b53879ddab87
+		summarizeBy: none
+		sourceColumn: Location of Event
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Results in Death'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d0f44a33-507b-4c06-b454-43dbcc489044
+		summarizeBy: none
+		sourceColumn: Results in Death
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requires or Prolongs Hospitalization'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 524f943c-cf12-49cd-8521-0647b3d95a73
+		summarizeBy: none
+		sourceColumn: Requires or Prolongs Hospitalization
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Life Threatening'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dc14a04f-6794-42ec-9c31-f99b6763abc3
+		summarizeBy: none
+		sourceColumn: Is Life Threatening
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Other Medically Important Serious Event'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 24fe2ad5-ab6b-4a02-8f63-f8f760d39684
+		summarizeBy: none
+		sourceColumn: Other Medically Important Serious Event
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Intervention Required (Device)'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1ab216a7-55e9-4de1-a135-78d33ae8c9e3
+		summarizeBy: none
+		sourceColumn: Intervention Required (Device)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Concomitant or Additional Treatment Given'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 54827a12-59f9-4c8a-a664-2f4a3775e81c
+		summarizeBy: none
+		sourceColumn: Concomitant or Additional Treatment Given
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Persist or Signif Disability/Incapacity'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fd7054c0-1d2b-47b6-b349-1446ff1180e9
+		summarizeBy: none
+		sourceColumn: Persist or Signif Disability/Incapacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Congenital Anomaly or Birth Defect'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d81f0e1a-9058-4a2a-bc92-036532989536
+		summarizeBy: none
+		sourceColumn: Congenital Anomaly or Birth Defect
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b16cbe06-04f9-466a-b2e9-f6ad00c88a2c
+		summarizeBy: none
+		sourceColumn: DM Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain_source
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c4364e12-dcfd-4abe-9c34-32da01524ce3
+		summarizeBy: none
+		sourceColumn: domain_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject with AE?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 316999eb-fcc3-4339-b4c0-6e292712df15
+		summarizeBy: none
+		sourceColumn: Subject with AE?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Total Observation Period'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: b4ae4969-4ee9-4794-b001-2d1105840c21
+		summarizeBy: none
+		sourceColumn: Site Total Observation Period
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Total Observation Period'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: d36dec3b-efe3-4c28-a57a-648c078d9310
+		summarizeBy: none
+		sourceColumn: Country Total Observation Period
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Risk Score'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 0bd9e170-1585-44ff-a670-edea3a0c6331
+		summarizeBy: none
+		sourceColumn: Site Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Risk Score'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 8558d2b4-604e-488d-baed-642dcbd95088
+		summarizeBy: none
+		sourceColumn: Country Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: edeec3a2-a7e3-463b-9638-30cef089309f
+		summarizeBy: none
+		sourceColumn: Site Risk Level
+		sortByColumn: FLAG_SORT_site
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 139083a1-6d18-420e-933a-4a0ae029d5e5
+		summarizeBy: none
+		sourceColumn: Country Risk Level
+		sortByColumn: FLAG_SORT_country
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Site Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7c180c35-ec17-43d0-ace4-47253dd4c24c
+		summarizeBy: none
+		sourceColumn: Country Site Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6e9bb41a-fb7b-4f54-9aa3-c79dbf9bda4e
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ba54a2ff-8e11-42d0-8a5a-acc97b1160ac
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f6e84a8f-7a81-42b2-bf95-a1b421196841
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 663466ba-cd97-4e10-a8f3-7a06cb3039f2
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 424f376b-b415-4cf0-9ac2-a3e9d9bc5093
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SDTM Basic Violation'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e577d5bd-04e6-42b3-801e-57dd58a5486c
+		summarizeBy: none
+		sourceColumn: SDTM Basic Violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 97d40282-0a4f-4b0c-8a83-de2cd806c756
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 7cb5ddcd-6705-4686-aeee-9e845fc7157d
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: d90fff80-efee-415f-a340-49078394a53a
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Page Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7a63555d-e259-44db-81f4-fa7fe2e3f989
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Data Page Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Group_ID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5ccae31e-ca94-41d5-a482-813ca2daa9d4
+		summarizeBy: none
+		sourceColumn: Site Group_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Group_ID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7c7069d1-60ec-45f7-8d8c-98a40246ac9e
+		summarizeBy: none
+		sourceColumn: Country Group_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_country
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 3cd2c8ab-c429-422a-a19d-8a8b3e83af72
+		summarizeBy: none
+		sourceColumn: metric_country
+
+		annotation SummarizationSetBy = User
+
+	column metric_site
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: e4b57430-8d4d-40df-848c-fc7819659664
+		summarizeBy: none
+		sourceColumn: metric_site
+
+		annotation SummarizationSetBy = User
+
+	column 'Date last modified'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 81c8a4e3-a03b-412c-ac12-5430951c4eb2
+		summarizeBy: none
+		sourceColumn: Date last modified
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serious
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dad9114b-6eb8-49b9-b98b-90fbdc190278
+		summarizeBy: none
+		sourceColumn: Serious
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4f1e9132-ecd0-4e29-8161-81f18bba19c7
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fatal
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 78264d53-0ca2-4acb-9c79-eaab75307584
+		summarizeBy: none
+		sourceColumn: Fatal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date First Entered'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 57534bfa-2f75-439a-a680-3c8c3e22028a
+		summarizeBy: none
+		sourceColumn: Date First Entered
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site All AE'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: cec738e5-4898-48d6-83be-688e98e11866
+		summarizeBy: sum
+		sourceColumn: Site All AE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country All AE'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: e22c7723-be61-4be3-8a47-f373e3f310b4
+		summarizeBy: sum
+		sourceColumn: Country All AE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteName
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f860010c-c02b-407b-9a06-361f0f0f8a06
+		summarizeBy: none
+		sourceColumn: SiteName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECTNAME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f2ac846f-a19f-42f9-a54e-a2771136fbe0
+		summarizeBy: none
+		sourceColumn: SUBJECTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column pkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ca8bbcae-bbca-4aa2-a4fe-ff885b5d8840
+		summarizeBy: none
+		sourceColumn: pkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 09bca6d3-3656-4d06-8054-41e92120cb41
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT_site
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2feead1a-e30d-4a89-9888-289f2d8c2b3a
+		summarizeBy: sum
+		sourceColumn: FLAG_SORT_site
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b948d4e1-846c-48ce-9590-a1b2e8e137cf
+		summarizeBy: sum
+		sourceColumn: FLAG_SORT_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TEAE Flag'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 19c9a287-1d79-488c-b9b6-49ac233ae89f
+		summarizeBy: none
+		sourceColumn: TEAE Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Confirmed Dose Limiting Toxicity'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6f3aed55-87f5-44fd-b4c8-c2df461bad05
+		summarizeBy: none
+		sourceColumn: Confirmed Dose Limiting Toxicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action taken with Study Drug Other'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 69453458-df88-4668-bfcc-0b5a13f272be
+		summarizeBy: none
+		sourceColumn: Action taken with Study Drug Other
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related to Study Drug 2?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 09752ed5-ca98-497d-9a67-9f795782d7cb
+		summarizeBy: none
+		sourceColumn: Related to Study Drug 2?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related to Study Drug 3?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bf7782f8-8164-4a75-ae20-98eda85f1e00
+		summarizeBy: none
+		sourceColumn: Related to Study Drug 3?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related to Study Drug 4?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 16d5cd55-0bc1-4c3d-b5e4-7e2713eb43b3
+		summarizeBy: none
+		sourceColumn: Related to Study Drug 4?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related to Study Drug 5?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 50337ed6-1151-4fb5-bb33-bdf19bf77f0a
+		summarizeBy: none
+		sourceColumn: Related to Study Drug 5?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Related to Study Drug 6?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2d466608-1f37-43d3-8131-cb8bc181cc34
+		summarizeBy: none
+		sourceColumn: Related to Study Drug 6?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Worst Action taken with Study Drug 2'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5e1019dc-fd2f-4b1b-9b55-b40cbbb803b0
+		summarizeBy: none
+		sourceColumn: Worst Action taken with Study Drug 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Worst Action taken with Study Drug 3'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0f46b26e-dd92-4de9-8aac-d07e12e9b7cf
+		summarizeBy: none
+		sourceColumn: Worst Action taken with Study Drug 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Worst Action taken with Study Drug 4'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 436fd89d-d63c-4e9c-a950-d4efb262f134
+		summarizeBy: none
+		sourceColumn: Worst Action taken with Study Drug 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Worst Action taken with Study Drug 5'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 33d96c5f-0a5e-4dfc-bd6a-8668209b9d98
+		summarizeBy: none
+		sourceColumn: Worst Action taken with Study Drug 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Worst Action taken with Study Drug 6'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e541beec-8f76-49bf-8aa1-55932547bfa5
+		summarizeBy: none
+		sourceColumn: Worst Action taken with Study Drug 6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Screening completed Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5b750e4f-5137-4ab4-ae4e-a3c3da23fb92
+		summarizeBy: none
+		sourceColumn: Screening completed Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4ef66d24-89e3-46a5-a062-fafa773e7322
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AED = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
+				WITH AE AS (
+				  SELECT
+				    Study,
+				    Country,
+				    Site,
+				    SiteName,
+				    SUBJECTNAME,
+				    domain_source,
+				    `Subject Status`,
+				    Arm,
+				    `Actual Arm`,
+				    ARMNRS AS `Reason Arm is Null`,
+				    `Subject Locked`,
+				    `SDTM Basic Violation`,
+				    SCRFAILDT,
+				    ENRDDT,
+				    ENDTRTDT,
+				    CASE
+				      WHEN AETerm IS NOT NULL THEN SUBJECT
+				    END AS SUBJECT,
+				    AENumber,
+				    SeriousAdverseEvent as `Serious`,
+				    AErelatedtostudydrug,
+				    AEREL2 AS `Related to Study Drug 2?`,
+				    AEREL3 as `Related to Study Drug 3?`,
+				    AEREL4 as `Related to Study Drug 4?`,
+				    AEREL5 as `Related to Study Drug 5?`,
+				    AEREL6 as `Related to Study Drug 6?`,
+				    ActiontakenwithStudyDrugother as `Action taken with Study Drug Other`,
+				    ActiontakenwithStudyDrug,
+				    WACTSD2 as `Worst Action taken with Study Drug 2`,
+				    WACTSD3 as `Worst Action taken with Study Drug 3`,
+				    WACTSD4 as `Worst Action taken with Study Drug 4`,
+				    WACTSD5 as `Worst Action taken with Study Drug 5`,
+				    WACTSD6 as `Worst Action taken with Study Drug 6`,
+				    OutcomeofAdverseEvent,
+				    Intensity,
+				    BodySystemorOrganClass,
+				    AETerm,
+				    Category,
+				    SubcategoryofAE as `Sub-Category`,
+				    AETRTEM as `TEAE Flag`,
+				    AEST_IMPUTE AS StartDate,
+				    AEEN_IMPUTE AS EndDate,
+				    AEIME,
+				    AEIME_SER,
+				    AEST_IMPUTE,
+				    AEEN_IMPUTE,
+				    AEDLT as `Confirmed Dose Limiting Toxicity`,
+				    AELAT as `Laterality`,
+				    AELOC as `Location of Event`,
+				    AESDTH as `Results in Death`,
+				    AESHOSP as `Requires or Prolongs Hospitalization`,
+				    AESLIFE as `Is Life Threatening`,
+				    AESMIE as `Other Medically Important Serious Event`,
+				    AEINTREQ as `Intervention Required (Device)`,
+				    AECONTRT as `Concomitant or Additional Treatment Given`,
+				    AESDISAB as `Persist or Signif Disability/Incapacity`,
+				    AESCONG as `Congenital Anomaly or Birth Defect`,
+				    `Data Page Link`,
+				    FORM_LASTMODIFIEDDATE as `Date last modified`,
+				    FIRSTSUBMITDT as `Date First Entered`,
+				    pkey,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      AND BodySystemorOrganClass IS NULL THEN 'AE reported but coding is missing'
+				      WHEN AETerm IS NOT NULL
+				      AND BodySystemorOrganClass IS NOT NULL THEN BodySystemorOrganClass
+				      WHEN AETerm IS NULL
+				      AND BodySystemorOrganClass IS NULL THEN 'No AE reported'
+				      WHEN AETerm IS NULL
+				      AND BodySystemorOrganClass IS NOT NULL THEN 'No AE reported'
+				    END AS SystemOrganClass,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      and upper(ActiontakenwithStudyDrug) = 'DRUG WITHDRAWN'
+				      OR upper(ActiontakenwithStudyDrugother) LIKE '%DRUG WITHDRAWN%' THEN 'Yes'
+				      ELSE 'No'
+				    END AS AEleadingtowithdrawalofstudydrug,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      and (
+				        upper(ActiontakenwithStudyDrug) = 'DRUG WITHDRAWN'
+				        OR upper(ActiontakenwithStudyDrugother) LIKE '%DRUG WITHDRAWN%'
+				      ) THEN CONCAT(SUBJECT, ' - ', AENumber)
+				    END AS AEleadingtowithdrawalofstudydrugsSubject,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      and UPPER(OutcomeofAdverseEvent) = 'FATAL' THEN 'Yes'
+				      ELSE 'No'
+				    END AS `Fatal`,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      and UPPER(OutcomeofAdverseEvent) = 'FATAL' THEN CONCAT(SUBJECT, ' - ', AENumber)
+				    END AS FatalAESubject,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      AND DictionaryDerivedTerm IS NULL THEN 'AE reported but coding is missing'
+				      WHEN AETerm IS NOT NULL
+				      AND DictionaryDerivedTerm IS NOT NULL THEN DictionaryDerivedTerm
+				      WHEN AETerm IS NULL
+				      AND DictionaryDerivedTerm IS NULL THEN 'No AE reported'
+				      WHEN AETerm IS NULL
+				      AND DictionaryDerivedTerm IS NOT NULL THEN 'No AE reported'
+				    END AS PreferredTerm,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      AND SeriousAdverseEventN = 1 THEN CONCAT(SUBJECT, ' - ', AENumber)
+				    END AS SeriousAdverseEventSubject,
+				    CASE
+				      WHEN (AErelatedtostudydrug = 'Y')
+				      AND AETerm IS NOT NULL THEN CONCAT(SUBJECT, ' - ', AENumber)
+				    END AS RelationshiptoStudyDrugSubject,
+				    CASE
+				      WHEN (AErelatedtostudydrug = 'Y')
+				      AND AETerm IS NOT NULL THEN 'Yes'
+				      ELSE 'No'
+				    END AS RelationshiptoStudyDrugSubjectYN,
+				    CASE
+				      WHEN AETerm IS NOT NULL THEN CONCAT(SUBJECT, ' - ', AENumber)
+				    END AS AllAESubject,
+				    CASE
+				      WHEN AETerm IS NOT NULL
+				      AND SeriousAdverseEventN = 0 THEN CONCAT(SUBJECT, ' - ', AENumber)
+				    END AS NonSeriousAdverseEventSubject
+				  FROM
+				    (
+				      SELECT
+				        DISTINCT ae.STUDYID AS Study,
+				        ae.Country,
+				        ae.SiteName as Site,
+				        concat(ae.SiteName, ' - ') AS SiteName,
+				        ae.SUBJECTNAME,
+				        ae.domain_source,
+				        ae.SUBJECT_STATUS as `Subject Status`,
+				        ae.ARM as Arm,
+				        ae.ACTARM as `Actual Arm`,
+				        ae.ARMNRS,
+				        ae.SUBJECT_LOCKED as `Subject Locked`,
+				        ae.SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,
+				        ae.SCRFAILDT,
+				        ae.ENRDDT,
+				        ae.ENDTRTDT,
+				        ae.Subjectname AS SUBJECT,
+				        ae.AEGRPID AS AENumber,
+				        ae.AETERM AS AETerm,
+				        ae.AEDECOD AS DictionaryDerivedTerm,
+				        ae.AESERN_STD AS SeriousAdverseEventN,
+				        CASE
+					      WHEN ae.AESER_DECODE IS NULL THEN 'Not Entered'
+				          ELSE AESER_DECODE
+				        END AS SeriousAdverseEvent,
+				        ae.AEREL AS AErelatedtostudydrug,
+				        AEREL2,
+				        AEREL3,
+				        AEREL4,
+				        AEREL5,
+				        AEREL6,
+				        ae.AESTDTC,
+				        ae.AEENDTC,
+				        ae.AEACNOTH AS ActiontakenwithStudyDrugother,
+				        ae.WACTSD1 AS ActiontakenwithStudyDrug,
+				        WACTSD2,
+				        WACTSD3,
+				        WACTSD4,
+				        WACTSD5,
+				        WACTSD6,
+				        ae.AEOUT AS OutcomeofAdverseEvent,
+				        ae.AETRTEM,
+				        CASE
+				          WHEN ae.AEWS IS NULL THEN 'Not Entered'
+				          ELSE ae.AEWS
+				        END AS Intensity,
+				        ae.AECAT AS Category,
+				        ae.AESCAT as SubcategoryofAE,
+				        ae.AEDLT,
+				        ae.AEBODSYS AS BodySystemorOrganClass,
+				        AEIME,
+				        AEIME_SER,
+				        AEST_IMPUTE,
+				        AEEN_IMPUTE,
+				        AELAT,
+				        AELOC,
+				        AESDTH,
+				        AESHOSP,
+				        AESLIFE,
+				        AESMIE,
+				        AEINTREQ,
+				        AECONTRT,
+				        AESDISAB,
+				        AESCONG,
+				        EDC_FORMlink as `Data Page Link`,
+				        SDTM_BASIC_VIOLATION,
+				        FORM_LASTMODIFIEDDATE,
+				        FIRSTSUBMITDT,
+				        pkey
+				      FROM
+				        "&pSchemaName&"."&" v_aeonerecdrm ae
+				    )
+				),
+				GSM_SITE AS (
+				  SELECT
+				    gsm.*,
+				    concat(gsm.Group_ID, ' - ', gsm.country) as `Site`
+				  FROM
+				    "&pSchemaName&"."&" gsm_scores_aer gsm
+				  WHERE
+				    level = 'Site'
+				),
+				GSM_COUNTRY AS (
+				  SELECT
+				    gsm.*,
+				    concat(gsm.Group_ID, ' - ', gsm.country) as `Site`
+				  FROM
+				    "&pSchemaName&"."&" gsm_scores_aer gsm
+				  WHERE
+				    level = 'Country'
+				),
+				DS AS (
+				  SELECT DISTINCT SUBJECTNAME FROM "&pSchemaName&"."&" v_csmm_DS
+				where 
+				upper(DSDECOD) = 'COMPLETED'
+				and upper(EPOCH) = 'SCREENING'
+				and upper(DSCAT) = 'DISPOSITION EVENT'
+				)
+				SELECT
+				  DISTINCT AE.*,
+				  concat(AE.SiteName, AE.COUNTRY) as Country_Site_Name,
+				  CASE
+				    WHEN AETerm IS not NULL THEN 'Yes'
+				    When AETERM IS NULL THEN 'No'
+				  END as `Subject with AE?`,
+				  AE.SUBJECTNAME as `DM Subject`,
+				  CASE WHEN AETERM IS NOT NULL AND AE.SUBJECTNAME IN (SELECT DISTINCT SUBJECTNAME FROM DS) THEN  AE.SUBJECTNAME end as `Screening completed Subject`,
+				  GSM_SITE.Group_ID as `Site Group_ID`,
+				  GSM_COUNTRY.Group_ID as `Country Group_ID`,
+				  GSM_SITE.Numerator as `Site All AE`,
+				  GSM_COUNTRY.Numerator as `Country All AE`,
+				  GSM_SITE.Denominator as `Site Total Observation Period`,
+				  GSM_COUNTRY.Denominator as `Country Total Observation Period`,
+				  GSM_COUNTRY.metric as metric_country,
+				  GSM_SITE.metric as metric_site,
+				  GSM_SITE.Score AS `Site Risk Score`,
+				  GSM_COUNTRY.Score AS `Country Risk Score`,
+				  GSM_SITE.flag as `Site Risk Level`,
+				  GSM_COUNTRY.flag as `Country Risk Level`,
+				  GSM_SITE.Site as `Country Site Name`,
+				  GSM_COUNTRY.Country as `Country Name`,
+				  CASE
+				    WHEN UPPER(gsm_site.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(gsm_site.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(gsm_site.flag) = 'LOW' THEN 3
+				  END AS FLAG_SORT_site,
+				  CASE
+				    WHEN UPPER(gsm_country.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(gsm_country.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(gsm_country.flag) = 'LOW' THEN 3
+				  END AS FLAG_SORT_country
+				FROM
+				  AE
+				  LEFT JOIN GSM_SITE ON GSM_SITE.Group_ID = AE.Site
+				  LEFT JOIN GSM_COUNTRY ON GSM_COUNTRY.Group_ID = AE.Country
+				", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

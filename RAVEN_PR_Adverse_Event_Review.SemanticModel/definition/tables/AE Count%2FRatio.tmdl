@@ -1,0 +1,48 @@
+table 'AE Count/Ratio'
+	lineageTag: bc733b40-cbef-4e5e-9e3e-efd1b6e5bbb8
+
+	column 'AE Count/Ratio'
+		lineageTag: d10bad9c-7537-45a9-ad6d-53815bd277e7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'AE Count/Ratio Order'
+
+		relatedColumnDetails
+			groupByColumn: 'AE Count/Ratio Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AE Count/Ratio Fields'
+		isHidden
+		lineageTag: d57f9b12-fd2d-4f36-a794-44cc2865d2e7
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'AE Count/Ratio Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AE Count/Ratio Order'
+		isHidden
+		formatString: 0
+		lineageTag: 98188865-2373-4590-b1d0-61ab1b400cae
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'AE Count/Ratio' = calculated
+		mode: import
+		source =
+				{
+				    ("AE Count", NAMEOF('AED'[AE Count]), 0),
+				    ("AE Ratio", NAMEOF('AED'[AE Ratio]), 1)
+				}
+
+	annotation PBI_Id = c707651063294cc2b9eb5ff1096089b9
+

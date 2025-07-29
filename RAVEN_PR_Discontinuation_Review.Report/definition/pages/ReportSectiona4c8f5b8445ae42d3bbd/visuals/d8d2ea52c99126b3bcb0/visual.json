@@ -1,0 +1,145 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "d8d2ea52c99126b3bcb0",
+  "position": {
+    "x": 0,
+    "y": 336.25,
+    "z": 6000,
+    "height": 383.75,
+    "width": 1280,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "BAYER_STUDY_NUM"
+                }
+              },
+              "queryRef": "Dora - Join.BAYER_STUDY_NUM",
+              "nativeQueryRef": "Study",
+              "displayName": "Study"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "SITEID"
+                }
+              },
+              "queryRef": "Dora - Join.SITEID",
+              "nativeQueryRef": "Site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "CNT ALL"
+                }
+              },
+              "queryRef": "Dora - Join.CNT ALL",
+              "nativeQueryRef": "Total # ",
+              "displayName": "Total # "
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dora - Join"
+                    }
+                  },
+                  "Property": "dropout cnt"
+                }
+              },
+              "queryRef": "Dora - Join.dropout cnt",
+              "nativeQueryRef": "Dropout #",
+              "displayName": "Dropout #"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94.95879120879121D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.BAYER_STUDY_NUM"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9973795096526D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.SITEID"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58.07791319768206D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.CNT ALL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dora - Join.dropout cnt"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

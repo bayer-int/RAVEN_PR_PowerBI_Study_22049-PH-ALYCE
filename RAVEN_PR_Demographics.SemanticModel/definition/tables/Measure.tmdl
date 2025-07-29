@@ -1,0 +1,127 @@
+table Measure
+	lineageTag: 47e475c8-60a8-4ba9-b247-ea7c9c6726e6
+
+	measure '% Of Subjects' =
+			
+			var S_C = CALCULATE(DISTINCTCOUNT(DM[USUBJID]))
+			var T_SC = CALCULATE(DISTINCTCOUNT(DM[USUBJID]),all(DM))
+			return DIVIDE(S_C,T_SC,0)*100
+		formatString: 0.00
+		lineageTag: f1c6256a-e57c-4327-9bf6-b2f269f3d26b
+
+	measure '# subjects' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(DM[USUBJID]))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 6fb9dbbb-699d-4db1-9b83-1c6b3f41314b
+
+	measure Studyid = SELECTEDVALUE(DM[BAYER_STUDY_NUM])
+		lineageTag: 6700cb52-90db-49d7-9ed9-1394ef431732
+
+	measure %calculation_Compare =
+			
+			var a = CALCULATE(DISTINCTCOUNT(DM[USUBJID]))
+			var b = CALCULATE(DISTINCTCOUNT(DM[USUBJID]),ALLEXCEPT('Dimension','Dimension'[Parameter]))
+			 return divide(a,b,0)*100
+		lineageTag: 43b89a00-491c-4e02-a611-5a848657ba74
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure #_Dynamic_Header =
+			
+			--VAR AGEU = SELECTEDVALUE(DM[AGEU])
+			VAR AGEU = CALCULATE(MAX(DM[AGEU]))
+			VAR SD = SELECTEDVALUE('Select Details'[Select Details2])
+			VAR Dim = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR Dim1 = if(Dim = "Overall"," - "&Dim," - Across "& Dim)
+			VAR SD_Adv = if (SD = "Age Group","Age Group ("&AGEU&")",SD)
+			-- return "Distribution of "& SD_Adv &Dim1 &" [#]"
+			return  SD_Adv &Dim1 &" [#]"
+		lineageTag: e17f6c06-6412-4844-9094-707e9006c35b
+
+	measure %_Dynamic_Header =
+			
+			
+			--VAR AGEU = SELECTEDVALUE(DM[AGEU])
+			VAR AGEU = CALCULATE(MAX(DM[AGEU]))
+			VAR SD = SELECTEDVALUE('Select Details'[Select Details2])
+			VAR Dim = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR Dim1 = if(Dim = "Overall"," - "&Dim," - Across "& Dim)
+			VAR SD_Adv = if (SD = "Age Group","Age Group ("&AGEU&")",SD)
+			-- return "Distribution of "& SD_Adv &Dim1 &" [%]"
+			return SD_Adv &Dim1 &" [%]"
+		lineageTag: 08d5a80b-b667-43fa-9070-c43d41bc9022
+
+	measure '# dynamic Header for Compare' =
+			
+			--VAR AGEU = SELECTEDVALUE(DM[AGEU])
+			VAR AGEU = CALCULATE(MAX(DM[AGEU]))
+			var CTO = SELECTEDVALUE('Compare To'[Compare To2])
+			var CWI = SELECTEDVALUE('Compare with'[Compare with2])
+			VAR Nav = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR Nav1 = if(Nav= "Overall"," - "&Nav," - Across "& Nav)
+			VAR CTO1 = if(CTO="Age Group","Age Group ("&AGEU&")",CTO)
+			VAR CWI1 = if(CWI="Age Group","Age Group ("&AGEU&")",CWI)
+			
+			var Final = CTO1 & " vs "&CWI1&Nav1&" [#]"
+			return Final
+		lineageTag: 397bcc41-5ff2-4d4a-a12d-b8cdf8c7a40d
+
+	measure '% dynamic Header for Compare' =
+			
+			--VAR AGEU = SELECTEDVALUE(DM[AGEU])
+			VAR AGEU = CALCULATE(MAX(DM[AGEU]))
+			var CTO = SELECTEDVALUE('Compare To'[Compare To2])
+			var CWI = SELECTEDVALUE('Compare with'[Compare with2])
+			VAR Nav = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR Nav1 = if(Nav= "Overall"," - "&Nav," - Across "& Nav)
+			var CTO1 = if(CTO="Age Group","Age Group ("&AGEU&")",CTO)
+			var CWI1 = if(CWI="Age Group","Age Group ("&AGEU&")",CWI)
+			var Final = CTO1 & " vs "&CWI1&Nav1&" [%]"
+			return Final
+		lineageTag: 834b13be-c3d6-4e5d-b6d3-d1cdbad96d33
+
+	measure 'Refresh Date' = TODAY()
+		formatString: dd-mmm-yy
+		lineageTag: e9eff24e-b98a-452f-9344-89e302352fc5
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'SRS Version' = 4.0
+		formatString: 0.0
+		lineageTag: 552128ab-b21b-440c-9bec-dbb7f4459740
+
+	measure '# Screen Failed' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(DM[USUBJID]),NOT(ISBLANK(DM[SCRFAILDT])),ALL(DM))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: cb133df3-3e61-4e91-bf00-46e3759065a6
+
+	measure '# Enrolled' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(DM[USUBJID]),NOT(ISBLANK(DM[ENRDDT])),ALL(DM))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 83650d5f-947b-490b-bc77-826448de5b53
+
+	measure '# End of Treatment' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(DM[USUBJID]),NOT(ISBLANK(DM[ENDTRTDT])),ALL(DM))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: a307743c-5f36-4224-962e-eb3cb86def04
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

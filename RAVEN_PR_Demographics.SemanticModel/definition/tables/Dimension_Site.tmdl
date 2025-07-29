@@ -1,0 +1,49 @@
+table Dimension_Site
+	lineageTag: 5c28007d-aa3e-4065-aa00-6bced1695951
+
+	column Dimension_Site
+		lineageTag: 17c5d2ed-c4a7-441a-8722-4d4d513a045a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Dimension_Site Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Dimension_Site Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimension_Site Fields'
+		isHidden
+		lineageTag: 9e3a0449-2514-4282-9c5f-f74f02a81323
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Dimension_Site Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimension_Site Order'
+		isHidden
+		formatString: 0
+		lineageTag: d8d58c1e-03a7-422d-a470-e3c2fb511122
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dimension_Site = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('DM'[BAYER_STUDY_NUM]), 0),
+				    ("Country", NAMEOF('DM'[COUNTRY]), 1),
+				    ("Site", NAMEOF('DM'[SITEID]), 2)
+				}
+
+	annotation PBI_Id = 9b20a6ca0dc8469a8d421c25a880bd37
+

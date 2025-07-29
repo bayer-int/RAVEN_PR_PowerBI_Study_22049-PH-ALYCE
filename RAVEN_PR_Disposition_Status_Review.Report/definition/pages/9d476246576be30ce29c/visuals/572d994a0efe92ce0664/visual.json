@@ -617,7 +617,8 @@
                 }
               },
               "queryRef": "OEF.EDC Form Link",
-              "nativeQueryRef": "EDC Form Link"
+              "nativeQueryRef": "EDC Form Link",
+              "displayName": "EDC Form Link"
             }
           ]
         }
@@ -632,7 +633,7 @@
                     "Entity": "OEF"
                   }
                 },
-                "Property": "Subject Status"
+                "Property": "Subject"
               }
             },
             "direction": "Ascending"
@@ -1046,6 +1047,37 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "webURL": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "OEF"
+                        }
+                      },
+                      "Property": "EDC Form Link"
+                    }
+                  },
+                  "Function": 3
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "OEF.EDC Form Link"
+          }
         }
       ],
       "grid": [
@@ -1065,6 +1097,22 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "OEF.EDC Form Link"
           }
         }
       ]
@@ -1156,8 +1204,7 @@
             "Property": "Reason Arm is Null"
           }
         },
-        "type": "Categorical",
-        "howCreated": "User"
+        "type": "Categorical"
       },
       {
         "name": "76f107fb40faf1d0ecaf",
@@ -1814,7 +1861,8 @@
             "Property": "Reason Arm is Null"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       }
     ],
     "filterSortOrder": "Custom"

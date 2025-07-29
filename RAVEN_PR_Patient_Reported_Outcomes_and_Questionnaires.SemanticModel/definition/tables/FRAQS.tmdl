@@ -467,7 +467,6 @@ table FRAQS
 				            subjectname1,
 				            qscat1,
 				            visit1,
-				            --qs_impute,qsstat1
 				            min(qs_impute) as dt,
 				            max(qsstat1) as st
 				          from
@@ -495,9 +494,7 @@ table FRAQS
 				                  from
 				                    "&pSchemaName&"."&"v_csmm_qs
 				                  where
-				                    DOMAIN_SOURCE ='QS'--where subjectname = '160023005'
-				                    --and visit = 'Visit Independent' and
-				                    --qscat = 'Close Liver Observation Case Review (v1.0)'
+				                    DOMAIN_SOURCE ='QS'
 				                )
 				            ) a
 				          group by
@@ -519,7 +516,6 @@ table FRAQS
 				    DOMAIN as Domain,
 				    SITENAME as Site,
 				    SUBJECTNAME as Subject,
-				    --qs.USUBJID as qsUsubjid,
 				    VISITNUM as VISIT_NUMBER,
 				    VISIT as Visit_Name,
 				    concat(
@@ -541,14 +537,10 @@ table FRAQS
 				      else visit
 				    end as visit1,
 				    QSCAT as CategoryofQuestion,
-				    --QSSCAT as SubcategoryforQuestion,
 				    qstestcd as Question_Short_Name,
 				    qstest as Question_Name,
 				    qsdtc as Date_Time_of_Finding,
 				    qsdtc_raw,
-				    --QSTPT as Planned_Time_Point_Name,
-				    --QSTPTNUM as Planned_Time_Point_Number,
-				    --QSTPTREF as Time_Point_Reference,
 				    QSSTAT as Completionstatus,
 				    SDTM_BASIC_VIOLATION,
 				    EDC_FORMLINK as `EDC Form Link`,
@@ -587,7 +579,7 @@ table FRAQS
 				    DOMAIN_SOURCE ='QS'
 				)
 				select
-				  * --count(distinct SVC)
+				  * 
 				from
 				  (
 				    select

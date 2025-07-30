@@ -160,30 +160,61 @@ try {
             exit 1
         }
 
-        Write-Host "Deploying Semantic Model '$ModelName'"
+        Write-Host "Deploying Semantic Model '$ModelName' with retry logic"
+
+        $maxRetries = 3
+        $retryCount = 0
+        $semanticModelImport = $null
+        $success = $false
+
+        while (-not $success -and $retryCount -lt $maxRetries) {
         try {
             $semanticModelImport = Import-FabricItem -workspaceId $workspaceId -path $pbipSemanticModelPath -itemProperties @{
                 "displayName" = "$ModelName"
             }
-            Write-Host "Semantic Model '$ModelName' deployed"
+            Write-Host "Semantic Model '$ModelName' deployed successfully on attempt $($retryCount + 1)"
+            $success = $true
         } catch {
-            Write-Error "Failed to deploy Semantic Model '$ModelName': $_"
-            Stop-Transcript
-            exit 1
-        }
-
-        Write-Host "Deploying Report '$ReportName'"
-        try {
-            Import-FabricItem -workspaceId $workspaceId -path $pbipReportPath -itemProperties @{
-                "semanticModelId" = $semanticModelImport.Id
-                "displayName"     = "$ReportName"
+            Write-Warning "Attempt $($retryCount + 1) failed to deploy Semantic Model '$ModelName': $_"
+            $retryCount++
+            if ($retryCount -lt $maxRetries) {
+                Write-Host "Retrying in 5 seconds..."
+                Start-Sleep -Seconds 5
+            } else {
+                Write-Error "Semantic Model '$ModelName' failed to deploy after $maxRetries attempts."
+                Stop-Transcript
+                exit 1
             }
-            Write-Host "Report '$ReportName' deployed successfully"
-        } catch {
-            Write-Error "Failed to deploy Report '$ReportName': $_"
-            Stop-Transcript
-            exit 1
         }
+        }
+        Write-Host "Deploying Report '$ReportName' with retry logic"
+
+        $maxRetries = 3
+        $retryCount = 0
+        $reportImport = $null
+        $success = $false
+        
+        while (-not $success -and $retryCount -lt $maxRetries) {
+            try {
+                $reportImport = Import-FabricItem -workspaceId $workspaceId -path $pbipReportPath -itemProperties @{
+                    "displayName" = "$ReportName"
+                    "sourceId" = $semanticModelImport.id
+                }
+                Write-Host "Report '$ReportName' deployed successfully on attempt $($retryCount + 1)"
+                $success = $true
+            } catch {
+                Write-Warning "Attempt $($retryCount + 1) failed to deploy Report '$ReportName': $_"
+                $retryCount++
+                if ($retryCount -lt $maxRetries) {
+                    Write-Host "Retrying in 5 seconds..."
+                    Start-Sleep -Seconds 5
+                } else {
+                    Write-Error "Report '$ReportName' failed to deploy after $maxRetries attempts."
+                    Stop-Transcript
+                    exit 1
+                }
+            }
+        }  
     }
 
 } catch {

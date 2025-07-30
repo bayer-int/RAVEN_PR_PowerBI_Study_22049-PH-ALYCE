@@ -196,9 +196,10 @@ try {
         
         while (-not $success -and $retryCount -lt $maxRetries) {
             try {
+                Write-Host "Using Semantic Model ID: $($semanticModelImport.id)"
                 $reportImport = Import-FabricItem -workspaceId $workspaceId -path $pbipReportPath -itemProperties @{
                     "displayName" = "$ReportName"
-                    "sourceId" = $semanticModelImport.id
+                    "semanticModelId" = $semanticModelImport.id
                 }
                 Write-Host "Report '$ReportName' deployed successfully on attempt $($retryCount + 1)"
                 $success = $true
@@ -214,7 +215,8 @@ try {
                     exit 1
                 }
             }
-        }  
+        }
+          
     }
 
 } catch {

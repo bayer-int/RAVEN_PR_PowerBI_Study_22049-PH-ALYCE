@@ -1,0 +1,774 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.2.0/schema.json",
+  "displayName": "Inconsistency #",
+  "name": "8158306abb2d86c234ce",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "c6cc1fc031bad915a00a",
+      "722b35cbdaaddc34eacc",
+      "f68dab667d4a0f07f54d",
+      "e5369d2da8db0cab7817",
+      "6817b948dc62f9c30d92"
+    ]
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "d0af54df89827ecb509d",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "107e989ef55a1e02adda",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Subject Status"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "292adfa12536326d2e68",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Arm"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "e9391d2b94d961e5b9c2",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Actual Arm"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "47384df409ff3582a8a2",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Subject Locked"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtere33eebda98d7f4b15e2c",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Country"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter67cc4e0f073938ef955a",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Site"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtere4f294c4b7e50bbba645",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "Subject"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter5600708ea9a1217e0ebc",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "ECADJ"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterd033b03650e907de6157",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "ECDOSMOD"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "5d3bd45c3fe29a1770ee",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "e",
+                "Entity": "EC",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "Not": {
+                    "Expression": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "e"
+                                }
+                              },
+                              "Property": "SDTM Basic Violation"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Y'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "EC"
+                }
+              },
+              "Property": "SDTM Basic Violation"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "d0af54df89827ecb509d": {
+        "visualContainers": {
+          "d66bd422bb84a06ae9ca": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "224d9eeab9377043b096": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "6817b948dc62f9c30d92": {
+            "filters": {
+              "byName": {
+                "Filter4c46e90f3bf3dc48ded1": {
+                  "name": "Filter4c46e90f3bf3dc48ded1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "EC"
+                            }
+                          },
+                          "Property": "Subject"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filter59450e0328ad6a2a0798": {
+                  "name": "Filter59450e0328ad6a2a0798",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EC"
+                        }
+                      },
+                      "Property": "ECDOSMOD"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filterece376e2b1cd38f66a59": {
+                  "name": "Filterece376e2b1cd38f66a59",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EC"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "970ae2769343a8a475a0": {
+                  "name": "970ae2769343a8a475a0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EC"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "bd0d40ce6b05913126fc": {
+                  "name": "bd0d40ce6b05913126fc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "77e9abac0c2339265b3a": {
+                  "name": "77e9abac0c2339265b3a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Site"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Inconsistency"
+                            }
+                          },
+                          "Property": "Subject"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Parameter"
+                          }
+                        },
+                        "Property": "Parameter"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "cf467da88e5b011982c0": {
+            "filters": {
+              "byName": {
+                "1f0a2ff443c9754ca6de": {
+                  "name": "1f0a2ff443c9754ca6de",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ECNavigationParameter"
+                        }
+                      },
+                      "Property": "EC"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "p",
+                                "Entity": "Parameter",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "p"
+                                            }
+                                          },
+                                          "Property": "Parameter Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''Inconsistency''[Study]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Parameter"
+                        }
+                      },
+                      "Property": "Parameter"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Parameter"
+                              }
+                            },
+                            "Property": "Parameter Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''Inconsistency''[Study]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Overall"
+                }
+              ]
+            }
+          },
+          "e5369d2da8db0cab7817": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Subject"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "722b35cbdaaddc34eacc": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "f68dab667d4a0f07f54d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c6cc1fc031bad915a00a": {
+            "filters": {
+              "byName": {
+                "Filter4c46e90f3bf3dc48ded1": {
+                  "name": "Filter4c46e90f3bf3dc48ded1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "EC"
+                            }
+                          },
+                          "Property": "Subject"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filter59450e0328ad6a2a0798": {
+                  "name": "Filter59450e0328ad6a2a0798",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EC"
+                        }
+                      },
+                      "Property": "ECDOSMOD"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filterece376e2b1cd38f66a59": {
+                  "name": "Filterece376e2b1cd38f66a59",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EC"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "970ae2769343a8a475a0": {
+                  "name": "970ae2769343a8a475a0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "EC"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "bd0d40ce6b05913126fc": {
+                  "name": "bd0d40ce6b05913126fc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "77e9abac0c2339265b3a": {
+                  "name": "77e9abac0c2339265b3a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Site"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Inconsistency"
+                            }
+                          },
+                          "Property": "Subject"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Inconsistency"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Parameter"
+                          }
+                        },
+                        "Property": "Parameter"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

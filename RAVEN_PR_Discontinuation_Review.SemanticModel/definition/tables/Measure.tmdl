@@ -1,0 +1,280 @@
+table Measure
+	lineageTag: 1cb4886b-5870-4d46-87b2-6caa28fb597c
+
+	measure 'Cumulative Dropout Count per EPOCH' = ```
+			
+			--var a = SELECTEDVALUE('Dora'[EPOCH])
+			var a = SELECTEDVALUE('Dora_Rate'[EPOCH])
+			var b = CALCULATE(
+				[dropout cnt1],
+				FILTER(
+					ALL('Dora'), 
+			        'Dora'[EPOCH] = a && 
+				'Dora'[YEAR_MONTHNUM]<=MAX('Dora'[YEAR_MONTHNUM]))
+				)
+			    return b
+			```
+		formatString: 0
+		lineageTag: f1d6c777-4549-42f0-9a55-51393b24bccc
+
+	measure 'dropout cnt' =
+			
+			var a = distinctcount(Dora_Rate[Subject])
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: b0b4f0fe-c954-499d-85b7-8d90be3d2ee1
+
+	measure 'Disposition % overall' = ```
+			
+			var Total  = 
+			CALCULATE(distinctcount('Dora'[SUBJECT]),
+			REMOVEFILTERS('Dora'[EPOCH]),
+			KEEPFILTERS(UPPER('Dora'[EPOCH]) IN {"SCREENING"}),
+			KEEPFILTERS(UPPER('Dora'[DSDECOD]) IN {"COMPLETED"})
+			)
+			
+			
+			var a = DIVIDE([Cumulative Dropout Count per EPOCH],[Cumulative Total Count])
+			return a
+			
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e310becd-cb9c-48df-8719-626022d2070e
+
+	measure 'Cumulative Total Count' = ```
+			
+			
+			var b = CALCULATE(
+				--[Total cnt Matrix],
+			    [#Total Cnt],
+				FILTER(
+					ALL('Dora'),         
+				'Dora'[YEAR_MONTHNUM]<=MAX('Dora'[YEAR_MONTHNUM]))
+				)
+			    return b
+			```
+		formatString: 0
+		lineageTag: 89603c15-5574-419e-866f-cd1456c93131
+
+	measure 'Total cnt Matrix' =
+			
+			--CALCULATE(distinctcount('Dora'[SUBJECT]),
+			--REMOVEFILTERS('Dora'[EPOCH]),
+			--KEEPFILTERS(UPPER('Dora'[DS1EPOCH]) IN {"SCREENING"}),
+			--KEEPFILTERS(UPPER('Dora'[DS1DSDECOD]) IN {"COMPLETED"})
+			--)
+			DISTINCTCOUNT(Dora[SUBJECT])
+		formatString: 0
+		lineageTag: b0491183-d819-4aeb-a1e0-c806e1fed5f6
+
+	measure '#Total Cnt' = ```
+			
+			CALCULATE(distinctcount('Dora'[Subject]),ALL(Dora[EPOCH]),UPPER('Dora'[EPOCH]) = "SCREENING" && UPPER('Dora'[DSDECOD]) = "COMPLETED")
+			
+			```
+		formatString: 0
+		lineageTag: a9e9df30-33ce-44ae-943d-58711c22376d
+
+	measure '# Subjects Epoch Completed' = ```
+			
+			var a = SELECTEDVALUE('Dora'[EPOCH])
+			var b = CALCULATE(DISTINCTCOUNT('Dora'[SUBJECT]),
+			           KEEPFILTERS(UPPER('Dora'[EPOCH]) IN {a}),
+			           KEEPFILTERS(UPPER('Dora'[DSDECOD]) IN {"COMPLETED"})
+			)
+			
+			var c = CALCULATE(DISTINCTCOUNT('Dora'[Subject]),
+			           FILTER(Dora,UPPER('Dora'[EPOCH]) = "TREATMENT" &&
+			           UPPER('Dora'[DSDECOD]) = "COMPLETED"))
+			
+			RETURN IF(ISBLANK(c),0,c)
+			
+			```
+		formatString: 0
+		lineageTag: d0ebfc8b-0ca8-469f-9c7d-55fe65d7b45d
+
+	measure '#Subjects In Treatment' =
+			
+			var a = COUNT('Dora #Subjects In Treatment'[SUBJECTNAME])
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: e4a24658-8ecc-48ac-9475-cbaef6342825
+
+	measure 'overall dora % country' =
+			
+			var p = DIVIDE([dropcnt1],[#Total Cnt])
+			return p
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 491a782e-034c-44bf-b8e1-b1a144e29055
+
+	measure 'Title Overall Dora' =
+			
+			var a = SELECTEDVALUE('Dora_Rate'[EPOCH])
+			var b = "# of Subjects Discontinued Over Time - Epoch ("&a&")"
+			return b
+		lineageTag: 073f4bcf-ccc3-4be6-84ac-b4ab2063cb50
+
+	measure 'Title Country/Site Dora' =
+			
+			var a = "Discontinuation Reason - Overall"
+			var b = "Discontinuation Rate - Across Countries"
+			var c = "Discontinuation Rate - Across Sites"
+			var d = SELECTEDVALUE('DoraNavigationParameter'[DoreNavigationParameter Fields])
+			var e = IF(d="'Dora'[EPOCH]", a,
+			            IF(d="'Dora'[COUNTRY]", b,
+			            IF(d="'Dora'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+		lineageTag: b122da65-b190-436b-99dd-83aeb9f9cfd6
+
+	measure 'Dore dropout cnt' =
+			
+			var dropcnt = CALCULATE(DISTINCTCOUNT('Dore'[SUBJECT]),FILTER(Dore,Dore[EPOCH] <>BLANK()))
+			var a = CALCULATE(DISTINCTCOUNT('Dore'[SUBJECT]))
+			return a
+		formatString: 0
+		lineageTag: b7d1a02a-c93a-48ed-8fb5-6b8dada71ac6
+
+	measure 'DoReOVerall %' = ```
+			
+			var a = CALCULATE([Dore dropout cnt],all('Dore'[DSDECOD_INITCAP]))
+			
+			var e = DIVIDE([Dore dropout cnt],a)
+			return e
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 66fbabbb-e188-4298-a7cd-970a6702ed42
+
+	measure 'DoRe Country/Site %' = ```
+			
+			var a = CALCULATE([Dore dropout cnt],all('Dore'[DSDECOD_INITCAP]))
+			var b = CALCULATE([Dore dropout cnt],all('Dore'[COUNTRY]))
+			var c = CALCULATE([Dore dropout cnt],all('Dore'[SiteCountry]))
+			var d = SELECTEDVALUE('Dore Navigation Parameter'[Dora Navigation Parameter Fields])
+			var e = IF(d="'Dore'[EPOCH]", DIVIDE([Dore dropout cnt],a),
+			            IF(d="'Dore'[COUNTRY]", DIVIDE([Dore dropout cnt],a), 
+			            IF(d="'Dore'[SiteCountry]", DIVIDE([Dore dropout cnt],a)
+			              )
+			            )
+			           )
+			return e
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 964087c7-c3ca-4e02-84a9-46c93f0aa223
+
+	measure 'Title Country/Site Dore #' = ```
+			
+			var a = "Discontinuation Reasons - Overall [#]"
+			var b = "Discontinuation Reasons - Across Countries [#]"
+			var c = "Discontinuation Reasons - Across Sites [#]"
+			var d = SELECTEDVALUE('Dore Navigation Parameter'[Dora Navigation Parameter Fields])
+			var e = IF(d="'Dore'[EPOCH]", a,
+			            IF(d="'Dore'[COUNTRY]", b, 
+			            IF(d="'Dore'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 2aa2c55b-12f7-40c9-93ed-6486ef145944
+
+	measure 'SRS Version' = 5.0
+		formatString: 0.0
+		lineageTag: 8a9a4576-ba5f-477d-9d8f-63a8f99ea550
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(DORA[DM Subject]),DORA[SCRFAILDT]<>BLANK(),ALL(DORA))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: cbd4f299-fb2c-41f7-98b4-d3d2e8201bf3
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DORA'[DM Subject]),DORA[ENRDDT]<>BLANK(),ALL(DORA))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 42ded441-66bb-4a71-a08a-2ac2c875b59f
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DORA'[DM Subject]),DORA[ENDTRTDT]<>BLANK(),ALL(DORA))
+			return IF(ISBLANK(a),0,a)
+		lineageTag: 99ce09f6-d903-4d93-9fe3-51c2e2440319
+
+	measure dropcnt1 = SUMX(VALUES(Dora[COUNTRY]),[dropout cnt])
+		formatString: 0
+		lineageTag: f39b4ece-65a9-48db-a2c9-8ef8a06610f6
+
+	measure 'Title Country/Site Dore %' = ```
+			
+			var a = "Discontinuation Reasons - Overall [%]"
+			var b = "Discontinuation Reasons - Across Countries [%]"
+			var c = "Discontinuation Reasons - Across Sites [%]"
+			var d = SELECTEDVALUE('Dore Navigation Parameter'[Dora Navigation Parameter Fields])
+			var e = IF(d="'Dore'[EPOCH]", a,
+			            IF(d="'Dore'[COUNTRY]", b, 
+			            IF(d="'Dore'[SiteCountry]", c
+			              )
+			            )
+			           )
+			return e
+			```
+		lineageTag: 0fb6d735-80c8-412c-bf34-93be9596a541
+
+	measure 'Title Overall Dore #' = "Discontinuation Reasons - Overall [#]"
+		lineageTag: 411e69bb-a589-4893-9063-c4812318beb7
+
+	measure 'Title Overall Dore %' = "Discontinuation Reasons - Overall [%]"
+		lineageTag: 86149e04-5432-49b1-8364-bfe9b3775384
+
+	measure 'dropout cnt1' = ```
+			
+			var dropcnt = CALCULATE(DISTINCTCOUNT('Dora'[Subject]),
+			FILTER(Dora, UPPER('Dora'[DSDECOD]) <> "COMPLETED" && Dora[DSDECOD] <> ""
+			--NOT(ISBLANK(Dora[DSDECOD])) 
+			)
+			)
+			
+			var b = IF(ISBLANK(dropcnt),0,dropcnt)
+			return b
+			
+			```
+		formatString: 0
+		lineageTag: 336d306f-a82c-420c-939d-db542c9c0a72
+
+	measure Env = ```
+			
+			var a = SELECTEDVALUE(Env[Environment])
+			var b = IF(FIND("dev",a,1,0)>1,"Dev",
+			            IF(FIND("test",a,1,0)>1, "Test",
+			            IF(FIND("qa",a,1,0)>1, "QA",
+			            IF(FIND("prod",a,1,0)>1, "Prod")))
+			            )
+			return b
+			
+			```
+		lineageTag: 0e9790c1-370b-46c3-9080-72efa66e8c7c
+
+	column Column
+		formatString: 0
+		lineageTag: 3643ad5b-ea23-4a92-89aa-76f613985244
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = ee36d6bb225c434987d8bb570ec1fb6c
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

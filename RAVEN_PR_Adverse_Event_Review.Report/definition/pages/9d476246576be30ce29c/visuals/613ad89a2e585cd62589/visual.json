@@ -1,0 +1,847 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "613ad89a2e585cd62589",
+  "position": {
+    "x": 0,
+    "y": 463.09930423782419,
+    "z": 2000,
+    "height": 257.45730550284628,
+    "width": 1277.5711574952561,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "SystemOrganClass"
+                }
+              },
+              "queryRef": "AED.SystemOrganClass",
+              "nativeQueryRef": "System Organ Class",
+              "active": true,
+              "displayName": "System Organ Class"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "PreferredTerm"
+                }
+              },
+              "queryRef": "AE.PreferredTerm",
+              "nativeQueryRef": "Preferred Term",
+              "active": false,
+              "displayName": "Preferred Term"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "SUBJECT"
+                }
+              },
+              "queryRef": "AE.SUBJECT",
+              "nativeQueryRef": "Subject",
+              "active": false,
+              "displayName": "Subject"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parameter"
+                    }
+                  },
+                  "Property": "SOC/PT:"
+                }
+              },
+              "index": 0,
+              "length": 1
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "# Subjects with AE"
+                }
+              },
+              "queryRef": "AED.# Subjects with AE",
+              "nativeQueryRef": "# Subjects with AE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "All AE"
+                }
+              },
+              "queryRef": "AED.All AEs",
+              "nativeQueryRef": "All AE",
+              "displayName": "All AE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "SAE Count"
+                }
+              },
+              "queryRef": "AE.SAE Count",
+              "nativeQueryRef": "Serious",
+              "displayName": "Serious"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "Fatal AE Count"
+                }
+              },
+              "queryRef": "AE.Fatal AE Count",
+              "nativeQueryRef": "Fatal",
+              "displayName": "Fatal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "Reasonable causal relationship to Study Drug"
+                }
+              },
+              "queryRef": "AE.Relationship to Study Drug Subject",
+              "nativeQueryRef": "Related to Study Drug 1",
+              "displayName": "Related to Study Drug 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "AE Leading to Drug Withdrawal"
+                }
+              },
+              "queryRef": "AE.AE Leading to Drug Withdrawal",
+              "nativeQueryRef": "Leading to Drug Withdrawal",
+              "displayName": "Leading to Drug Withdrawal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "% SAE"
+                }
+              },
+              "queryRef": "AED.% SAE",
+              "nativeQueryRef": "% SAE",
+              "format": "0.0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "AE Volume"
+                }
+              },
+              "queryRef": "AED.AE Volume",
+              "nativeQueryRef": "AE Ratio",
+              "displayName": "AE Ratio",
+              "format": "0.0"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AED"
+                  }
+                },
+                "Property": "All AE"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "AED.SystemOrganClass"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "AE.PreferredTerm"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "PreferredTerm"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "AE.SUBJECT"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "537.3368388507034D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.SystemOrganClass"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64.53052792726217D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.Fatal AE Count"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.3989553809929D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.SAE Count"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "371.65382441373214D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.PreferredTerm"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112.97708635858794D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.AE Leading to Drug Withdrawal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "111.34996335518719D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.Relationship to Study Drug Subject"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "369.6027019680307D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AED.SystemOrganClass"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.2826014232435D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AED.All AEs"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AED"
+                    }
+                  },
+                  "Property": "Dynamic Title Table SOC/PT"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterf30e31ca080608377b96",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "SystemOrganClass"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtere1196b7225b4d9b0b4fa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "PreferredTerm"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter8087bfd66cd956b86c4f",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AED"
+                  }
+                },
+                "Property": "SUBJECT"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter39307a5ec4b9bc4cccc9",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "AED"
+                      }
+                    },
+                    "Property": "SeriousAdverseEventSubject"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Aggregation": {
+                    "Expression": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "AED"
+                          }
+                        },
+                        "Property": "SeriousAdverseEventSubject"
+                      }
+                    },
+                    "Function": 2
+                  }
+                },
+                "Scope": [
+                  {
+                    "RoleRef": {
+                      "Role": "Columns"
+                    }
+                  }
+                ]
+              }
+            },
+            "Operator": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter3803a4bb3a08e0b1d355",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "AED"
+                      }
+                    },
+                    "Property": "SUBJECT"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Aggregation": {
+                    "Expression": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "AED"
+                          }
+                        },
+                        "Property": "SUBJECT"
+                      }
+                    },
+                    "Function": 2
+                  }
+                },
+                "Scope": [
+                  {
+                    "RoleRef": {
+                      "Role": "Columns"
+                    }
+                  }
+                ]
+              }
+            },
+            "Operator": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterd5b265493d1bd75a0613",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "AED"
+                      }
+                    },
+                    "Property": "RelationshiptoStudyDrugSubject"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Aggregation": {
+                    "Expression": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "AED"
+                          }
+                        },
+                        "Property": "RelationshiptoStudyDrugSubject"
+                      }
+                    },
+                    "Function": 2
+                  }
+                },
+                "Scope": [
+                  {
+                    "RoleRef": {
+                      "Role": "Columns"
+                    }
+                  }
+                ]
+              }
+            },
+            "Operator": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterea2d057750546dcaad59",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "AE Ratio"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter4688f5db98171b442381",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "AE Volume"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter1f2a194d20e80c05cd3c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "Fatal AE Count"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter0fe30dd2a4cecb335a7a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "SAE Count"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter97079f242d4bbcb32712",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "AE Leading to Drug Withdrawal"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter1c2c1858e026dd0c23a5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "Non Serious AE"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterff321a77e6aa5b469a5e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "AED"
+                  }
+                },
+                "Property": "AllAESubject"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter4afb9ddc32765265ea5b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "Reasonable causal relationship to Study Drug"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterd0a39641cc3c77ac0e0e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "SUBJECT"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "0e025c3ad5b954c58410",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "% SAE"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b6204eba055c708f4025",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "# Subjects with AE"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "09579f6580dd70278142",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "All AE"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      }
+    ]
+  }
+}

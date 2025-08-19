@@ -1,0 +1,217 @@
+table Measure
+	lineageTag: 47e475c8-60a8-4ba9-b247-ea7c9c6726e6
+
+	measure '% Of Subjects' =
+			
+			var S_C = CALCULATE(DISTINCTCOUNT(FRAQS[Subject]))
+			var T_SC = CALCULATE(DISTINCTCOUNT(FRAQS[Subject]),all(FRAQS))
+			return DIVIDE(S_C,T_SC,0)*100
+		formatString: 0.00
+		lineageTag: f1c6256a-e57c-4327-9bf6-b2f269f3d26b
+
+	measure '# Subjects with QS' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(FRAQS[Subject]),not(ISBLANK(FRAQS[Subject])) && not(ISBLANK(FRAQS[CategoryofQuestion])))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 6fb9dbbb-699d-4db1-9b83-1c6b3f41314b
+
+	measure Environment = "Prod"
+		lineageTag: 72078e40-5196-4996-88b6-eec72f2820b6
+
+	measure 'Refresh Date' = TODAY()
+		formatString: dd-mmm-yy
+		lineageTag: e9eff24e-b98a-452f-9344-89e302352fc5
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'SRS Version' = 4.0
+		formatString: 0.0
+		lineageTag: 552128ab-b21b-440c-9bec-dbb7f4459740
+
+	measure 'Report Version' = 1.0
+		formatString: 0.0
+		lineageTag: f8a67861-4772-4098-8699-0cb31272c4a5
+
+	measure 'FRAQS # Subjects' = CALCULATE(DISTINCTCOUNT(FRAQS[Subject]))
+		formatString: 0
+		lineageTag: 41a105be-c9d1-461c-9c24-61a4ec50e687
+
+	measure 'No. of Expected Questions' =
+			CALCULATE(COUNT(FRAQS[Question_Short_Name]))
+			--  Count([QUESTION_CODE]) as [No. of Expected Questions]
+		formatString: 0
+		lineageTag: f9097835-3c10-4c89-a4b5-91e4f2176c0e
+
+	measure '# Value Available' =
+			
+			--VAR A = CALCULATE(COUNT(FRAQS[status]),FRAQS[status]="Value Available")
+			VAR A = sumx(VALUES(FRAQS[SVC]),CALCULATE(MIN(FRAQS[valueav])))
+			return if(ISBLANK(A),0,A)
+		formatString: 0
+		lineageTag: c1c4de51-e69c-4479-883c-8da0b8c7bcc2
+
+	measure '# Not Done' =
+			
+			--VAR A = CALCULATE(COUNT(FRAQS[status]),FRAQS[status]="Value Available")
+			VAR A = sumx(VALUES(FRAQS[SVC]),CALCULATE(MIN(FRAQS[nd])))
+			return if(ISBLANK(A),0,A)
+		formatString: 0
+		lineageTag: 2a9d9545-3cc6-4ac2-8e33-a28f396efc69
+
+	measure '% Not Done' =
+			
+			VAR SV = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR B = [# Not Done]
+			VAR Z = [Total Count]
+			VAR AOVerall = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Study]))
+			VAR ACountry = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Country]))
+			VAR ASite = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Site]))
+			VAR AVisit = CALCULATE(COUNT(FRAQS[Subject]),all(FRAQS[Visit_Name]))
+			VAR C = SWITCH(SV,"Overall",AOVerall,"Countries",ACountry,"Sites",ASite,"Visit",AVisit)
+			return DIVIDE(B,Z,0)*100
+		formatString: 0.0
+		lineageTag: b3dd2b0f-6c97-49fd-9759-ac148958de02
+
+	measure Studyid = SELECTEDVALUE(FRAQS[DMStudy])
+		lineageTag: 2cc13179-8528-4835-9146-10daf67db9fe
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(FRAQS[DMSubjectname]),FRAQS[ENRDDT]<>BLANK(),ALL(FRAQS))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 4203f8e2-7a3a-4d53-8c50-8db06f7e5a6f
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(FRAQS[DMSubjectname]),FRAQS[ENDTRTDT]<>BLANK(),ALL(FRAQS))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: a570af7e-9d6e-418b-9f42-72233e47c4ce
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(FRAQS[DMSubjectname]),FRAQS[SCRFAILDT]<>BLANK(),ALL(FRAQS))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 04be8986-58d3-49e2-917a-d833510552d5
+
+	measure '# Subjects' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(FRAQS[DMSubjectname]))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 9cf7726f-3051-4f5e-9a46-a89a9b69affb
+
+	measure '# Empty' =
+			
+			--VAR A = CALCULATE(COUNT(FRAQS[status]),FRAQS[status]="Value Available")
+			VAR A = sumx(VALUES(FRAQS[SVC]),CALCULATE(MIN(FRAQS[empty])))
+			return if(ISBLANK(A),0,A)
+		formatString: 0
+		lineageTag: 654af1a7-dc73-41c8-a185-a95de74fc0ba
+
+	measure 'Total Missing' = [# Empty]+[# Not Done]
+		formatString: 0
+		lineageTag: 738ecabb-5274-4684-8be9-ce6f99d2f115
+
+	measure 'Total Count' = ([# Empty]+[# Not Done]+[# Value Available])
+		formatString: 0
+		lineageTag: c6d0a00d-ab21-4944-b1b7-f076a4e33035
+
+	measure '# Dynamic Header' =
+			
+			VAR A = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR BO = if(A="Overall","Questionnaires Completion Assessment" & " - " &A&" [#]","Questionnaires Completion Assessment" & " - Across " &A&" [#]")
+			
+			return BO
+		lineageTag: 213bb91f-862b-4a49-acb2-9f991942aa1f
+
+	measure '% Dynamic Header' = ```
+			
+			VAR A = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR BO =if(A="Overall", "Questionnaires Completion Assessment" & " - " &A&" [%]","Questionnaires Completion Assessment" & " - Across " &A&" [%]")
+			return BO
+			
+			```
+		lineageTag: 9bbd5a65-ddd5-444a-a6c1-9520da1bfef9
+
+	measure '% Value Available' =
+			
+			VAR SV = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR B = [# Value Available]
+			VAR Z = [Total Count]
+			VAR AOVerall = CALCULATE(COUNT(FRAQS[SVC]),ALL(FRAQS[Study]))
+			VAR ACountry = CALCULATE(COUNT(FRAQS[SVC]),ALL(FRAQS[Country]))
+			VAR ASite = CALCULATE(COUNT(FRAQS[SVC]),ALL(FRAQS[Site]))
+			VAR AVisit = CALCULATE(COUNT(FRAQS[SVC]),all(FRAQS[Visit_Name]))
+			VAR C = SWITCH(SV,"Overall",AOVerall,"Countries",ACountry,"Sites",ASite,"Visit",AVisit)
+			return DIVIDE(B,Z,0)*100
+		formatString: 0.0
+		lineageTag: 2fa1ec20-ac67-4766-8e7d-5a1c5918cdf1
+
+	measure '% Empty' =
+			
+			VAR SV = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR B = [# Empty]
+			VAR Z = [Total Count]
+			VAR AOVerall = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Study]))
+			VAR ACountry = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Country]))
+			VAR ASite = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Site]))
+			VAR AVisit = CALCULATE(COUNT(FRAQS[Subject]),all(FRAQS[Visit_Name]))
+			VAR C = SWITCH(SV,"Overall",AOVerall,"Countries",ACountry,"Sites",ASite,"Visit",AVisit)
+			return DIVIDE(B,Z,0)*100
+		formatString: 0.0
+		lineageTag: 37236b40-add4-465a-8216-359b7f06ab89
+
+	measure '% Missing' =
+			
+			VAR SV = SELECTEDVALUE('Dimension'[Parameter2])
+			VAR B = [Total Missing]
+			VAR Z = [Total Count]
+			VAR AOVerall = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Study]))
+			VAR ACountry = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Country]))
+			VAR ASite = CALCULATE(COUNT(FRAQS[Subject]),ALL(FRAQS[Site]))
+			VAR AVisit = CALCULATE(COUNT(FRAQS[Subject]),all(FRAQS[Visit_Name]))
+			VAR C = SWITCH(SV,"Overall",AOVerall,"Countries",ACountry,"Sites",ASite,"Visit",AVisit)
+			return DIVIDE(B,Z,0)*100
+		formatString: 0.0
+		lineageTag: 0eb38f56-6172-4bf4-b337-2250aa5e4429
+
+	measure 'Status Measure' =
+			
+			VAR A = SELECTEDVALUE(FRAQS[status])
+			VAR B = SWITCH(A,"Value Available",[# Value Available],"Empty",[# Empty],"Not Done",[# Not Done],[Total Missing])
+			return B
+		formatString: 0
+		lineageTag: 6698d49a-0cd2-4765-abdc-be680b3ced43
+
+	measure '# Subjects without QS' =
+			
+			var A=  CALCULATE(DISTINCTCOUNT(FRAQS[Subject]),not(ISBLANK(FRAQS[Subject])) && ISBLANK(FRAQS[CategoryofQuestion]))
+			RETURN if(isblank(A),0,A)
+		formatString: 0
+		lineageTag: 0ea72419-c704-415c-8c8b-59a58c3a1b4f
+
+	measure 'Status Measure1' =
+			
+			VAR A = SELECTEDVALUE(FRAQS[status])
+			VAR B = SWITCH(A,"Value Available",[# Value Available],"Empty",[# Empty],"Not Done",not [# Not Done])
+			return B
+		lineageTag: d1a969b7-e9e5-4c75-8f1a-97cf2c644a20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

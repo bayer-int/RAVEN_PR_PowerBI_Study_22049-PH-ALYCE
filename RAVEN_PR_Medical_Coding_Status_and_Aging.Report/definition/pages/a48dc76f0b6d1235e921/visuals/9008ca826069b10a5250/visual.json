@@ -1,0 +1,251 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "9008ca826069b10a5250",
+  "position": {
+    "x": 0,
+    "y": 449.58886780518657,
+    "z": 5000,
+    "height": 270.41113219481343,
+    "width": 1280.8096141682479,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "COD"
+                    }
+                  },
+                  "Property": "domain"
+                }
+              },
+              "queryRef": "COD.domain",
+              "nativeQueryRef": "Domain",
+              "active": true,
+              "displayName": "Domain"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "COD"
+                        }
+                      },
+                      "Property": "OriginalTerm"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(COD.OriginalTerm)",
+              "nativeQueryRef": "OriginalTerm",
+              "displayName": "OriginalTerm"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "COD"
+                        }
+                      },
+                      "Property": "CodedTerms"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(COD.CodedTerms)",
+              "nativeQueryRef": "CodedTerms",
+              "displayName": "CodedTerms"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "COD"
+                        }
+                      },
+                      "Property": "NotCodedTerms"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(COD.NotCodedTerms)",
+              "nativeQueryRef": "NotCodedTerms",
+              "displayName": "NotCodedTerms"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure"
+                    }
+                  },
+                  "Property": "% Coded"
+                }
+              },
+              "queryRef": "measure.% Coded",
+              "nativeQueryRef": "% Coded"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure"
+                    }
+                  },
+                  "Property": "% NotCoded"
+                }
+              },
+              "queryRef": "measure.%",
+              "nativeQueryRef": "% NotCoded"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "measure"
+                  }
+                },
+                "Property": "% NotCoded"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "183.91904422702365D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "COD.domain"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123.68886627719738D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CountNonNull(COD.NotCodedTerms)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "98.78335263109668D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "measure.%"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "119.55572116398518D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(COD.OriginalTerm)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136.4308223317185D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(COD.CodedTerms)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure"
+                    }
+                  },
+                  "Property": "Title %"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

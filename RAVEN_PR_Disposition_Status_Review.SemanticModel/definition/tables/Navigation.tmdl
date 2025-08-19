@@ -1,0 +1,49 @@
+table Navigation
+	lineageTag: d537c3a4-7cce-4d3f-aea1-9a86eb8c5e21
+
+	column Navigation
+		lineageTag: 26566c27-3dcc-4ad6-9d72-b82e8a2edd6e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Navigation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Navigation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Fields'
+		isHidden
+		lineageTag: 24ab09a4-dab6-45c0-9927-f120ea77b8d4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Navigation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Order'
+		isHidden
+		formatString: 0
+		lineageTag: 2f7732b9-0ef7-4e29-af65-21ccd729990e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Navigation = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('OEF'[Study]), 0),
+				    ("Country", NAMEOF('OEF'[Country]), 1),
+				    ("Site", NAMEOF('OEF'[Site]), 2)
+				}
+
+	annotation PBI_Id = ba90d03e638b422d9f9d8195c21e5622
+

@@ -1,0 +1,201 @@
+table OSRL_source
+	lineageTag: 4c118c08-2ce8-48d8-a6cc-92ced12b721a
+
+	measure HighGSM =
+			
+			COALESCE(
+			CALCULATE(
+			    DISTINCTCOUNT(OSRL_source[group_id]),
+			    OSRL_source[kri] IN {"DOR", "SCR", "AER", "DTH", "EX", "LBDOUR", "LBMV", "SIM", "VSDO", "VSMV"},
+			    OSRL_source[flag] = "High"
+			),
+			0)
+		formatString: 0
+		lineageTag: 6a08f29d-d14d-4738-a964-7e980b92dbce
+
+	measure MediumGSM = ```
+			
+			VAR HighGroups = 
+			    CALCULATETABLE(
+			        VALUES(OSRL_source[group_id]),
+			        OSRL_source[flag] = "High",
+			        OSRL_source[kri] IN {"DOR", "SCR", "AER", "DTH", "EX", "LBDOUR", "LBMV", "SIM", "VSDO", "VSMV"}
+			    )
+			RETURN
+			COALESCE(CALCULATE(
+			    DISTINCTCOUNT(OSRL_source[group_id]),
+			    OSRL_source[flag] = "Medium",
+			    OSRL_source[kri] IN {"DOR", "SCR", "AER", "DTH", "EX", "LBDOUR", "LBMV", "SIM", "VSDO", "VSMV"},
+			    NOT OSRL_source[group_id] IN HighGroups
+			),0)
+			```
+		formatString: 0
+		lineageTag: 71cbdaaf-eab8-46b5-9282-23ae8ae43eac
+
+	measure LowGSM = ```
+			
+			VAR ExcludedGroups = 
+			    CALCULATETABLE(
+			        VALUES(OSRL_source[group_id]),
+			        OSRL_source[flag] IN {"High", "Medium"},
+			        OSRL_source[kri] IN {"DOR", "SCR", "AER", "DTH", "EX", "LBDOUR", "LBMV", "SIM", "VSDO", "VSMV"}
+			    )
+			RETURN
+			COALESCE(CALCULATE(
+			    DISTINCTCOUNT(OSRL_source[group_id]),
+			    OSRL_source[flag] = "Low",
+			    OSRL_source[kri] IN {"DOR", "SCR", "AER", "DTH", "EX", "LBDOUR", "LBMV", "SIM", "VSDO", "VSMV"},
+			    NOT OSRL_source[group_id] IN ExcludedGroups
+			),0)
+			```
+		formatString: 0
+		lineageTag: 1dd5ddfe-aa73-4475-8827-fea84205d228
+
+	measure %HighRisk = OSRL_source[HighGSM]/OSRL_source[#Sites]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 60df2792-87a0-4b20-9ef2-61e974426ee5
+
+	measure #Sites =
+			
+			COALESCE(
+			CALCULATE(
+			    DISTINCTCOUNT(OSRL_source[group_id])
+			),
+			0)
+		formatString: 0
+		lineageTag: f0ae5222-ee0d-4143-8a10-42eaa96b420c
+
+	measure Measure
+		lineageTag: faa4a773-d72a-42f6-bc7e-12a03aed60ef
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a5a8b9b1-438c-402c-a0e7-5ff585aa848e
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: ba089f4f-1216-4dea-927a-e4cfe2a895dd
+		summarizeBy: sum
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column denominator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7027a32d-1451-4307-984c-e70443fae7f7
+		summarizeBy: sum
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 2318c8d9-1bf6-4c8f-8ac6-4ca95406f152
+		summarizeBy: sum
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c758cc4c-8d8e-4087-b25a-5aa044ed2437
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 351551e6-2d86-4b20-98e8-a76654b646e9
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c495a1a5-e4a3-4f9b-bd89-bbe90ea18e92
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6f869f94-5835-4e4f-98d6-0084047ab448
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column kri
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4163933b-de62-47f4-aa55-b447da021dba
+		summarizeBy: none
+		sourceColumn: kri
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3725518f-cd67-4d86-9699-54e0e5eeb96f
+		summarizeBy: none
+		sourceColumn: SITE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOAD_TIMESTAMP
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 74131bb5-936e-48a6-846e-21db2450c20d
+		summarizeBy: none
+		sourceColumn: LOAD_TIMESTAMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_kri
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2e55ae52-f8ac-41bb-bbcf-a87968ef3a82
+		summarizeBy: none
+		sourceColumn: source_kri
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OSRL_source = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "WITH osrl_data AS (#(lf)  SELECT#(lf)    group_id,#(lf)    numerator,#(lf)    denominator,#(lf)    metric,#(lf)    score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    country,#(lf)    level,#(lf)    kri,#(lf)    SITE_NUMBER,#(lf)    LOAD_TIMESTAMP,#(lf)    'OSRL' AS source_kri#(lf)  FROM "&pSchemaName&"."&"osrl_scores#(lf)),#(lf)#(lf)-- GSM - DOR #(lf)dor_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'DOR' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'DOR_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_dor#(lf)),#(lf)#(lf)-- GSM - SCR #(lf)scr_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'SCR' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'SCR_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_scr#(lf)),#(lf)#(lf)-- GSM - AER #(lf)aer_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'AER' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'AER_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_aer#(lf)),#(lf)#(lf)-- GSM - DTH #(lf)dth_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'DTH' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'DTH_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_dth#(lf)),#(lf)#(lf)-- GSM - lbdour#(lf)lbdour_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'LBDOUR' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'LBDOUR_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_lbdour#(lf)),#(lf)#(lf)-- GSM - lbmv#(lf)lbmv_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'LBMV' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'LBMV_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_lbmv#(lf)),#(lf)#(lf)-- GSM - SIM#(lf)sim_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'SIM' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'SIM_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_sim#(lf)),#(lf)#(lf)-- GSM - VSDO#(lf)vsdo_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'VSDO' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'VSDO_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_vsdo#(lf)),#(lf)#(lf)-- GSM - VSMV#(lf)vsmv_gsm_data AS (#(lf)  SELECT#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SPLIT_PART(group_id, ' ', 1) AS STRING)  #(lf)      ELSE CAST(group_id AS STRING)  #(lf)    END AS group_id,#(lf)    CAST(numerator AS DOUBLE) AS numerator,#(lf)    CAST(denominator AS DOUBLE) AS denominator,#(lf)    CAST(metric AS DOUBLE) AS metric,#(lf)    CAST(score AS DOUBLE) AS score,#(lf)    CONCAT(UPPER(LEFT(CAST(flag AS STRING), 1)), LOWER(SUBSTRING(CAST(flag AS STRING), 2))) AS flag,#(lf)    CAST(country AS STRING) AS country,#(lf)    CAST(level AS STRING) AS level,#(lf)    'VSMV' AS kri,#(lf)    CASE#(lf)      WHEN level = 'Site' THEN CAST(SUBSTRING(group_id, 1, 5) AS STRING)#(lf)      ELSE NULL#(lf)    END AS SITE_NUMBER,#(lf)    CAST(NULL AS TIMESTAMP) AS LOAD_TIMESTAMP,#(lf)    'VSMV_GSM' AS source_kri#(lf)  FROM "&pSchemaName&"."&"gsm_scores_vsmv#(lf)),#(lf) #(lf)-- UNION ALL with exact schema alignment#(lf)RES as (SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM osrl_data#(lf) #(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM dor_gsm_data#(lf) #(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM scr_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM aer_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM dth_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM dth_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM lbdour_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM lbmv_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM sim_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM vsdo_gsm_data#(lf)#(lf)UNION ALL#(lf) #(lf)SELECT#(lf)  group_id,#(lf)  numerator,#(lf)  denominator,#(lf)  metric,#(lf)  score,#(lf)  flag,#(lf)  country,#(lf)  level,#(lf)  kri,#(lf)  SITE_NUMBER,#(lf)  LOAD_TIMESTAMP,#(lf)  source_kri#(lf)FROM vsmv_gsm_data#(lf))#(lf) #(lf)select * from RES", null, [EnableFolding=true]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each true),
+				    #"Sorted Rows" = Table.Sort(#"Filtered Rows",{{"source_kri", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

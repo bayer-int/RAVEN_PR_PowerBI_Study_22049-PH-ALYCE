@@ -1,0 +1,125 @@
+table Measure
+	lineageTag: cea4a358-08cb-406d-9980-62b48a91a6a0
+
+	measure '# Extreme Outlier' = ```
+			
+			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Extreme Outlier"}))
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN a
+			
+			```
+		formatString: 0
+		lineageTag: de31b11a-1c45-4bfd-9d4e-5b86f45bdbe0
+
+	measure '# Majority' = ```
+			
+			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Majority"}))
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN a
+			```
+		formatString: 0
+		lineageTag: 108286f9-6b36-4d3c-abe6-092ce23fc3b4
+
+	measure '# Outlier' = ```
+			
+			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Outlier"}))
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN a
+			```
+		formatString: 0
+		lineageTag: 84c2463f-dd7d-4b25-93a0-b1b452906650
+
+	measure '# Total' = ```
+			
+			 var a = COUNT(LBDOUR[LBSTRESN])
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN a
+			```
+		formatString: 0
+		lineageTag: f928571a-de03-4b0f-a59d-c0d73b700fdc
+
+	measure '% Extreme Outlier' = ```
+			
+			var a = CALCULATE(COUNT(LBDOUR[IQR Outlier Category]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Extreme Outlier"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBDOUR[IQR Outlier Category])
+			var Res = IF(ISBLANK(den),0,((num*100)/den))
+			return Res 
+			```
+		lineageTag: 2b1322b3-9d38-41fe-95b5-a0b10587a665
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Majority' = ```
+			
+			var a = CALCULATE(COUNT(LBDOUR[IQR Outlier Category]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Majority"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBDOUR[IQR Outlier Category])
+			var Res = IF(ISBLANK(den),0,((num*100)/den))
+			return Res 
+			```
+		lineageTag: 1e4af6b3-2bf8-4584-8362-96e6320b6b34
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Outlier' = ```
+			
+			var a = CALCULATE(COUNT(LBDOUR[IQR Outlier Category]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Outlier"}))
+			var num = IF(ISBLANK(a),0,a)
+			var den=COUNT(LBDOUR[IQR Outlier Category])
+			var Res = IF(ISBLANK(den),0,((num*100)/den))
+			return Res 
+			```
+		formatString: 0.0
+		lineageTag: 56c2e928-6ba7-4872-906f-1c1f43e691f6
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[DM Subject]),NOT(ISBLANK(LBDOUR[ENRDDT])),ALL(LBDOUR))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: d55dc6f7-1f8f-46d3-9c3c-cb9d4836943e
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[DM Subject]),NOT(ISBLANK(LBDOUR[SCRFAILDT])),ALL(LBDOUR))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 06b57d15-1968-45a2-a85d-63d753f4ae43
+
+	measure '# Subjects Treatment Completed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[DM Subject]),NOT(ISBLANK(LBDOUR[ENDTRTDT])),ALL(LBDOUR))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 5f2e3bf8-0fb4-43c9-aa79-186f97b6fc9c
+
+	measure 'Row ID' = ROWNUMBER(ORDERBY('LBDOUR'[Subject],DESC))
+		formatString: 0
+		lineageTag: f3d79ad8-cc14-4e62-93ba-ae85d57d2871
+
+	measure 'Standard Unit Count' =
+			VAR A = CALCULATE(COUNT(LBDOUR[LBSTRESN]),LBDOUR[LBSTRESN]<>BLANK())
+			RETURN IF(A=0,0,A)
+		formatString: 0
+		lineageTag: e150d19f-64e6-41f5-b77e-f2842b33f208
+
+	column 'Row ID Column' = ROWNUMBER(ORDERBY('LBDOUR'[Subject],DESC))
+		formatString: 0
+		lineageTag: 082000a1-1a48-4946-af7c-41054a498ef3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

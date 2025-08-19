@@ -1,0 +1,49 @@
+/// Select Server Host Name
+expression pServerHostName = "adb-8048209078799335.15.azuredatabricks.net" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dffdfece-59a1-4f21-a079-ef9fe6c430a2
+
+	annotation PBI_ResultType = Text
+
+/// Select Study Number
+expression pStudyno = "22752" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8ce85303-c46e-4f76-8573-2c2f7f91d9f3
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+/// Select HTTPPath
+expression pHTTPPath = "/sql/1.0/warehouses/c2c15f5ba78e7126" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4a0fbd5d-faf5-4d43-a8fa-b83ca04e9a21
+
+	annotation PBI_ResultType = Text
+
+/// Select Catalog Name
+expression pCatalog = "catalog_alyce_pr_dev_silver" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 31cf817d-7520-4e64-9abb-a111e5c83603
+
+	annotation PBI_ResultType = Text
+
+/// Select Schema Name
+expression pSchemaName = "gold_csmm_testdata_template" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9ff8a0de-1ea8-4196-8412-10d7e924ef28
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression GSM =
+		let
+		    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath , [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "select gsm.*, concat(gsm.group_id,concat(' ',concat('- ',gsm.country))) as Site,
+		 case when flag='High' then 1
+		        when Flag='Medium' then 2
+		        when flag='Low' then 3
+		        end as Flagsort from "&pSchemaName&"."&"gsm_scores_vsmv gsm", null, [EnableFolding=true])
+		in
+		    Source
+	lineageTag: 9bdbb420-21a7-4c6c-9615-1c3b91564a0a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

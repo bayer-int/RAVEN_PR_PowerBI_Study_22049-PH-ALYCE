@@ -1,0 +1,422 @@
+table CM
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	measure '#Subjects with CM' = ```
+			
+			 var a = CALCULATE(DISTINCTCOUNT(CM[Subject]),KEEPFILTERS(CM[Subject]<> BLANK()))
+			RETURN IF(ISBLANK(a),0,a)
+			```
+		formatString: 0
+		lineageTag: fc85d037-5b8a-4e99-a560-51f1f100f814
+
+	measure '#Subjects without CM' =
+			
+			var a = calculate(DISTINCTCOUNT(CM[DM Subject]),KEEPFILTERS(CM[Reported Name of Drug] = BLANK()))
+			 RETURN IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: f0a076b5-3027-49bd-88ec-f72d04b7d950
+
+	measure 'Title CM Indication #' =
+			
+			var a = "Concomitant Medication by Primary Indication - Overall[#]"
+			var b = "Concomitant Medication by Primary Indication - Across Countries[#]"
+			var c = "Concomitant Medication by Primary Indication - Across Sites[#]"
+			var d = SELECTEDVALUE('Navigation'[Navigation2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c)))
+			return e
+		lineageTag: 7364df8d-97f3-48de-a9b7-630218f52a0c
+
+	measure 'Title CM Indication %' =
+			
+			var a = "Concomitant Medication by Primary Indication - Overall[%]"
+			var b = "Concomitant Medication by Primary Indication - Across Countries[%]"
+			var c = "Concomitant Medication by Primary Indication - Across Sites[%]"
+			var d = SELECTEDVALUE('Navigation'[Navigation2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c)))
+			return e
+		lineageTag: d730de96-7daa-4a67-8fd6-3935455ab656
+
+	measure 'Title CM Distribution %' =
+			
+			var a = "Summary of Concomitant Medication - Overall[%]"
+			var b = "Summary of Concomitant Medication - Across Countries[%]"
+			var c = "Summary of Concomitant Medication - Across Sites[%]"
+			var d = SELECTEDVALUE(Parameter[Parameter2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c)))
+			return e
+		lineageTag: f3433153-056c-42a0-aa98-a8ff7303b707
+
+	measure 'Title CM Distribution #' =
+			
+			var a = "Summary of Concomitant Medication - Overall[#]"
+			var b = "Summary of Concomitant Medication - Across Countries[#]"
+			var c = "Summary of Concomitant Medication - Across Sites[#]"
+			var d = SELECTEDVALUE(Parameter[Parameter2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c)))
+			return e
+		lineageTag: 6eec1a6a-1357-4c43-87d6-ed77e99bede9
+
+	measure '#Subjects in DM' =
+			
+			var a = calculate(DISTINCTCOUNT(CM[DM Subject]))
+			RETURN IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 60031f9f-c76c-437f-8abc-c9dff04e0103
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(CM[DM Subject]),CM[SCRFAILDT]<>BLANK(),ALL(CM))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: db529010-1232-4a2f-823f-bff8cfc15bf2
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('CM'[DM Subject]),CM[ENRDDT]<>BLANK(),ALL(CM))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 7dd4cec8-9ce9-44c8-bdb7-624f90d4b493
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('CM'[DM Subject]),CM[ENDTRTDT]<>BLANK(),ALL(CM))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 65dbe720-158a-4477-a299-2050504e7025
+
+	measure 'CM Volume' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('CM'[AllCMSubject]),KEEPFILTERS(CM[AllCMSubject]<>BLANK()))
+			var b = DIVIDE(a,(DISTINCTCOUNT(CM[DM Subject])))
+			return ROUND(b,1)
+		lineageTag: e67a3add-234a-435f-bc44-e8b6aa3d0b01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All CM' = CALCULATE(DISTINCTCOUNT('CM'[AllCMSubject]),KEEPFILTERS(CM[AllCMSubject]<>BLANK()))
+		formatString: 0
+		lineageTag: d8f8a49b-0b9e-4bb0-868c-86ea008d39e2
+
+	measure 'Title CM Distribution Volume' =
+			
+			var a = "Concomitant Medication Volume - Overall"
+			var b = "Concomitant Medication Volume - Across Countries"
+			var c = "Concomitant Medication  - Across Sites"
+			var d = SELECTEDVALUE(Parameter[Parameter2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c)))
+			return e
+		lineageTag: 756a4445-b312-4fb4-a1ce-7829efd1cf93
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 63ede137-fbc8-405b-9b6e-ec07733f0be8
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ff89d297-7249-41f5-87e8-7faf9b3d7d5e
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dose
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 02ac5258-b89f-495f-ae85-8983d29d2c0f
+		summarizeBy: none
+		sourceColumn: Dose
+
+		annotation SummarizationSetBy = User
+
+	column Unit
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 487b79a7-fe57-4967-a095-f37106928ef2
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bc5aecd5-94b4-4495-87d2-76d8970d91ec
+		summarizeBy: none
+		sourceColumn: Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Route
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f1dc74de-3593-43af-ac9d-85fdc21ebc1f
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6b8d5943-aab1-4371-b136-f3660c191390
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b246149c-97ae-485a-a88f-201f1d59c5a4
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ffd0d1b8-0a2a-43f5-9783-a87bb1dc601e
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 44ddb57e-8f1f-4b1b-b5ea-3e1fcb2418b5
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: d35dc70f-7599-433a-b20a-6ddbee050f02
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 0306064c-98fb-4e5a-9d9d-8502125277d3
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: c5e11e24-2883-4cbd-a3be-709c7f97565f
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column pkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cc8bae45-c518-4be3-8bc3-cb609e72037f
+		summarizeBy: none
+		sourceColumn: pkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllCMSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cccc00c1-e0ab-4ea2-97e3-8653bf6e6b9f
+		summarizeBy: none
+		sourceColumn: AllCMSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9b040a9f-1ff9-43c8-85da-0b1684f2ed25
+		summarizeBy: none
+		sourceColumn: DM Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9d6fbf7d-ccc7-4960-bee1-b345f8f02e31
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e9c9f84a-ac75-4655-a4f4-a390588597a9
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 034ea765-482e-43a2-9d63-2dfdce64953d
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 66f1e2ba-fcff-47ae-b476-53712b441015
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CM Number'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d450e06b-514d-44c5-8cc3-034619483e3e
+		summarizeBy: none
+		sourceColumn: CM Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domain Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fcbc98e7-68ab-48c7-92ae-cb3f52a01efa
+		summarizeBy: none
+		sourceColumn: Domain Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category for Medication'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c031048a-eda4-4ea1-86de-bdda7619e672
+		summarizeBy: none
+		sourceColumn: Category for Medication
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reported Name of Drug'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fe24aad2-9682-4c67-a3df-49a01589f629
+		summarizeBy: none
+		sourceColumn: Reported Name of Drug
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date of Medication'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f2640173-fa00-4e6f-9611-590a6839d4ca
+		summarizeBy: none
+		sourceColumn: Start Date of Medication
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date of Medication'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e02002a2-1cee-4fa7-8d31-72626eb96d32
+		summarizeBy: none
+		sourceColumn: End Date of Medication
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standardized Medication Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8fcff580-9e2a-4224-8c45-00de9dfd6ebe
+		summarizeBy: none
+		sourceColumn: Standardized Medication Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Indication'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 08d9b3e6-2b36-4432-9b26-18e1dcb50401
+		summarizeBy: none
+		sourceColumn: Main Indication
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Associated Event Treatment of AE or Treatment of CM'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 463ff0cf-8a31-454e-9e5c-cc918c39db41
+		summarizeBy: none
+		sourceColumn: Associated Event Treatment of AE or Treatment of CM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject with CM?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4b204b14-164d-48f5-a8ab-f97ea3d8b6b7
+		summarizeBy: none
+		sourceColumn: Subject with CM?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 86d7ff5e-7725-47d8-aeb0-c27aa82075f6
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CM = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: CM #(lf)Purpose: The purpose of this code is to fetch data from cm,dm  to present in CM dashboard. #(lf)Programmer: Harsh Patidar (EHNHU) #(lf)Version: 0.1 #(lf)Date: 04Jan2024 #(lf)Notes: We are using WITH clause(CTE) for 2 tables.#(lf)--------------------------------------------------------------*/#(lf)/*Below code to fetch extra DM records present in CM table along with CM records*/#(lf)with CM as (#(lf)#(tab)select  #(lf)#(tab)#(tab)STUDYID as `Study`,#(lf)#(tab)#(tab)SUBJECTNAME as `DM Subject`, /* all subjects equal to DM table*/#(lf)#(tab)#(tab)Case when CMTRT is not null and DOMAIN_SOURCE='CM' then SUBJECTNAME end AS `Subject`, /*Only provide CM subjects*/#(lf)#(tab)#(tab)initcap(Country) as `Country`,#(lf)#(tab)#(tab)initcap(SiteName) as `Site`,#(lf)#(tab)#(tab)concat(initcap(SiteName),'-',initcap(Country)) as `SiteCountry`,#(lf)#(tab)#(tab)SUBJECT_STATUS as `Subject Status`,#(lf)#(tab)#(tab)SCRFAILDT as `SCRFAILDT`, /* for info page card visuals*/#(lf)#(tab)#(tab)ENRDDT as `ENRDDT` , /* for info page card visuals*/#(lf)#(tab)#(tab)ENDTRTDT as `ENDTRTDT`, /* for info page card visuals*/#(lf)#(tab)#(tab)ARM as `Arm`,#(lf)#(tab)#(tab)ACTARM as `Actual Arm`,ARM as `Reason Arm is Null`,#(lf)#(tab)#(tab)SUBJECT_LOCKED as `Subject Locked`,#(lf)#(tab)#(tab)EDC_FORMlink as `EDC Form Link`,#(lf)#(tab)#(tab)CMSPID as `CM Number`, /* used in Listing page*/#(lf)#(tab)#(tab)pkey as pkey,#(lf)#(tab)#(tab)DOMAIN_SOURCE as `Domain Source`,#(lf)#(tab)#(tab)initcap(case when CMCAT is NULL then 'Not Entered' else CMCAT end) as `Category for Medication` ,#(lf)#(tab)#(tab)double(CMDOSE) As `Dose` ,#(lf)#(tab)#(tab)CMDOSU As `Unit` ,#(lf)#(tab)#(tab)CMDOSFRQ As `Frequency` ,#(lf)#(tab)#(tab)CMROUTE As `Route` ,#(lf)#(tab)#(tab)initcap(CMTRT) As `Reported Name of Drug` ,#(lf)#(tab)#(tab)substr(CMST_IMPUTE,1,10) as `Start Date of Medication` ,#(lf)#(tab)#(tab)substr(CMEN_IMPUTE,1,10) As `End Date of Medication` ,#(lf)#(tab)#(tab)initcap(CMDECOD) As `Standardized Medication Name` ,#(lf)#(tab)#(tab)initcap(Case when CMINDC='' then 'Not Entered'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)when (case when position(':',CMINDC) !=0 then SUBSTR(CMINDC,1,position(':',CMINDC)-1) else CMINDC end) is null then 'Not Entered' #(lf)#(tab)#(tab)#(tab)#(tab)#(tab)else (case when position(':',CMINDC) !=0 then SUBSTR(CMINDC,1,position(':',CMINDC)-1) else CMINDC end) end) as `Main Indication`, /* to fetch substring values*/#(lf)#(tab)#(tab)TRIM(SUBSTR(CMINDC,position(':',CMINDC)+1)) as `Associated Event Treatment of AE or Treatment of CM` /* to fetch substring values*/#(lf)#(tab)from "&pSchemaName&"."&"v_csmm_cm#(lf)#(tab) ) /*CM end here*/#(lf)#(lf)/* Main query starts here*/#(lf)Select *,#(lf)Case when `Reported Name of Drug` is Not NULL then 'Yes'#(lf)#(tab)#(tab)when `Reported Name of Drug` is NULL then 'No' end as `Subject with CM?`,#(lf)CASE WHEN `Reported Name of Drug` IS NOT NULL THEN CONCAT(`DM Subject`, ""-"", `CM Number`)#(lf)  END AS AllCMSubject /* for CM volume calculation*/#(lf)FROM CM#(lf)/* Main query end here*/", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

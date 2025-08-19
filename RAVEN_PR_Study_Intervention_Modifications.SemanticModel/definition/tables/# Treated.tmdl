@@ -1,0 +1,42 @@
+table '# Treated'
+	lineageTag: 98210b37-44aa-4694-a5fe-27907096d7bb
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 707ac578-3573-4580-8da0-6a534d1a8875
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e84c0698-f24d-4dda-8830-3d2f67a1da60
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column ECCAT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a71a758e-e35d-47a9-87f1-c82b6ad54814
+		summarizeBy: none
+		sourceColumn: ECCAT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '# Treated' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: Study Intervention Modifications #(lf)Purpose: The purpose of this code is to fetch data from v_csmm_ec to show the # of Subjects Treated Card in Study Intervention Modifications dashboard. #(lf)Programmer: Sonika Garg (EFKQB) #(lf)Version: 0.1 #(lf)Date: 29Jul2024 #(lf)Notes: We are using WITH clause #(lf)--------------------------------------------------------------*/#(lf)WITH EC AS (#(lf)#(tab)SELECT#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(lf)#(tab)#(tab)STUDYID Study#(tab)#(tab),#(lf)#(tab)#(tab)ECCAT#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC)#(lf)SELECT * FROM EC #(lf)WHERE UPPER(ECCAT) NOT IN ('STUDY DRUG EXPOSURE, INDIVIDUAL DOSE', 'STUDY INTERVENTION, INDIVIDUAL DOSE')", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

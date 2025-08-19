@@ -576,16 +576,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.485
 			          }
-			        },
-			        {
-			          "Epoch": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -2515,26 +2505,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.757
 			          }
-			        },
-			        {
-			          "Subject Disposition Status Category": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Subject Disposition Status": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -3028,16 +2998,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.714
 			          }
-			        },
-			        {
-			          "Possible Issues/Warnings Category": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -3410,7 +3370,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Measure",
-			          "ConceptualProperty": "# Subjects"
+			          "ConceptualProperty": "# Participants"
 			        }
 			      },
 			      "State": "Generated",
@@ -4385,10 +4345,71 @@ cultureInfo en-US
 			          "ConceptualProperty": "EDC Form Link"
 			        }
 			      },
+			      "State": "Generated"
+			    },
+			    "dsr.scrfaildt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DSR",
+			          "ConceptualProperty": "SCRFAILDT"
+			        }
+			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "EDC Form Link": {
+			          "Screen Failure Date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vis_flow.source": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vis Flow",
+			          "ConceptualProperty": "source"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "From": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "From Epoch": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vis_flow.destination": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vis Flow",
+			          "ConceptualProperty": "destination"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "To": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

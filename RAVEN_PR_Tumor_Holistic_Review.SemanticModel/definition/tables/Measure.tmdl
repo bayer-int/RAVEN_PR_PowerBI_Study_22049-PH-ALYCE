@@ -22,6 +22,14 @@ table Measure
 		formatString: 0
 		lineageTag: c22f0e78-0c29-45fc-9ce4-089ecf2a41ea
 
+	measure '# of Errors' = COUNT(Thor[Error Category])
+		formatString: 0
+		lineageTag: 83d3fb75-6755-447f-935b-a5957c9e23f7
+
+	measure '# of Subjects' = DISTINCTCOUNTNOBLANK(Thor[Subject])
+		formatString: 0
+		lineageTag: bd1f7f88-fe64-4b4a-858d-cbb8afbc8ca1
+
 	column Column
 		formatString: 0
 		lineageTag: 4ff0b547-0d98-4363-b586-21e98836d6a2

@@ -1,0 +1,619 @@
+table DA
+	lineageTag: 46cc4175-b36b-472a-b1cd-d41580dda5d6
+
+	measure '# Dynamic Title Graph' =
+			
+			VAR C = IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {0}),"# Subjects Per Categorization - Overall",IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {1}),"# Subjects Per Categorization - Across Countries",IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {2}),"# Subjects Per Categorization - Across Sites",IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {3}),"# Subjects Per Categorization - Across Visits"))))
+			RETURN C
+		lineageTag: c9f15ac9-4cb3-4dce-9f6d-ccf22adc2c1a
+
+	measure '% Dynamic Title Graph' =
+			
+			VAR C = IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {0}),"% Subjects Per Categorization - Overall",IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {1}),"% Subjects Per Categorization - Across Countries",IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {2}),"% Subjects Per Categorization - Across Sites",IF((SELECTEDVALUE(Navigation[Navigation Order]) IN {3}),"% Subjects Per Categorization - Across Visits"))))
+			RETURN C
+		lineageTag: 12d6c611-383e-4434-8b4c-12b09d9e97f2
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DA'[Subject]),NOT(ISBLANK(DA[SCRFAILDT])),ALL(DA))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 24f1ae69-4432-49fe-b45e-9e529b3f8ee8
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DA'[Subject]),NOT(ISBLANK(DA[ENRDDT])),ALL(DA))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: fc913cda-f8f7-4863-9517-a1c2f8609d0b
+
+	measure '# Subjects Treatment Completed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DA'[Subject]),NOT(ISBLANK(DA[ENDTRTDT])),ALL(DA))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: a5bd10c8-2610-4343-85bb-172941669a60
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f18a9cb2-e8ac-4885-9e40-957ee67f0c8e
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f8275853-666a-402e-b22a-e03f440fba7b
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site_ID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 23dac1fd-8cc9-43f8-8ff8-2ebf5bcbe95a
+		summarizeBy: none
+		sourceColumn: Site_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3501da63-86d1-4c6b-b998-d3be04c51e12
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0cdd5059-6300-4d24-908f-4464824fbc25
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8bb0619d-8df6-4762-aea3-c1c16e994ce1
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: af5b267e-a329-4932-9f46-c0a5742d63a4
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 1c26a1e5-6699-4009-9ac7-8d6dea54b041
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domain Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 557f967d-17a3-4199-a5ac-d3b02ae5a971
+		summarizeBy: none
+		sourceColumn: Domain Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 1b366d71-928a-40c6-b668-67605e0f2500
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: ce18bd3a-7247-4ef9-87f4-3c80f160109c
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 28769a30-0d42-4d88-b9a5-786e3dbb21df
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dispensing Visit Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: df7eb5b0-238b-4c91-aedf-22f7b0aab2d5
+		summarizeBy: none
+		sourceColumn: Dispensing Visit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dispense Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 64269b30-2335-469e-8a41-d4219a4bef62
+		summarizeBy: none
+		sourceColumn: Dispense Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Return Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 0895fbca-37fb-40a5-b00b-3ce441fe9a74
+		summarizeBy: none
+		sourceColumn: Return Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Warning
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8104959e-edad-4cc0-958e-b75ea2a3125f
+		summarizeBy: none
+		sourceColumn: Warning
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categorization Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 252e4396-6a71-46de-836e-2c03e459b632
+		summarizeBy: none
+		sourceColumn: Categorization Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall Categorization Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7b743e33-8b38-4e6e-9dc3-69fe483ededf
+		summarizeBy: none
+		sourceColumn: Overall Categorization Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b4e11ca5-66d4-40b8-8105-71ea76f79e3e
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2c4e6c4a-26e7-4963-8648-e75f506a5d81
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SDTM Basic Violation'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1662b02e-0fc8-4450-a71b-3a2fa09f17ba
+		summarizeBy: none
+		sourceColumn: SDTM Basic Violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Level Compliance %'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: a075136b-e51f-4827-a6eb-651f9158ff13
+		summarizeBy: none
+		sourceColumn: Visit Level Compliance %
+
+		annotation SummarizationSetBy = User
+
+	column 'Treatment Period Compliance %'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: ade1b2d4-b677-44cc-8687-3a5f60bd038a
+		summarizeBy: none
+		sourceColumn: Treatment Period Compliance %
+
+		annotation SummarizationSetBy = User
+
+	column 'Visit Level Categorization'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b439d8ad-5cd1-4bf9-8945-0c5f8710e3a5
+		summarizeBy: none
+		sourceColumn: Visit Level Categorization
+		sortByColumn: 'Categorization Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Treatment Period Categorization'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6ed724c5-2d01-41b6-92a9-5152d80b4c33
+		summarizeBy: none
+		sourceColumn: Treatment Period Categorization
+		sortByColumn: 'Overall Categorization Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column '# of Drug units Dispensed'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 4359a62e-c829-4f8c-94e9-4d64ff2a0e77
+		summarizeBy: none
+		sourceColumn: # of Drug units Dispensed
+
+		annotation SummarizationSetBy = User
+
+	column '# of Drug units Returned'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 67261f69-ba79-4516-85c7-53cd01c4dcd5
+		summarizeBy: none
+		sourceColumn: # of Drug units Returned
+
+		annotation SummarizationSetBy = User
+
+	column '# of Drug units Lost'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 2c506881-03fd-4c14-8c00-a291a0d5cc82
+		summarizeBy: none
+		sourceColumn: # of Drug units Lost
+
+		annotation SummarizationSetBy = User
+
+	column 'Return Date - Dispense Date'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 68e5360a-8ace-4e0f-8f97-5c41a869c4d3
+		summarizeBy: none
+		sourceColumn: Return Date - Dispense Date
+
+		annotation SummarizationSetBy = User
+
+	column '# of Drug units that were expected to be taken'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: aa974146-c4fc-4f69-88b5-dbc7e7d4c342
+		summarizeBy: none
+		sourceColumn: # of Drug units that were expected to be taken
+
+		annotation SummarizationSetBy = User
+
+	column '# of Drug units that were actually taken'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 04d9d84f-b32a-4f12-a585-83cec5c8a166
+		summarizeBy: none
+		sourceColumn: # of Drug units that were actually taken
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall # of Drug units Dispensed'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 1b045372-3653-4748-8c98-637d45902b73
+		summarizeBy: none
+		sourceColumn: Overall # of Drug units Dispensed
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall # of Drug units Returned'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: af4c1a62-4b7b-4e9d-a9bc-4dc1dd1fc0c7
+		summarizeBy: none
+		sourceColumn: Overall # of Drug units Returned
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall # of Drug units Lost'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: a191b6ea-1ec4-475c-8c85-0ee579ce27b9
+		summarizeBy: none
+		sourceColumn: Overall # of Drug units Lost
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall # of Drug units that were actually taken'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: e19c460e-3735-43b6-925a-7ecd5b53384f
+		summarizeBy: none
+		sourceColumn: Overall # of Drug units that were actually taken
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall # of Drug units that were expected to be taken'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2a8d0521-8f1e-4a99-935a-e72007828fc4
+		summarizeBy: none
+		sourceColumn: Overall # of Drug units that were expected to be taken
+
+		annotation SummarizationSetBy = User
+
+	column 'Overall Return Date - Dispense Date'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 46a8bd7c-f1c2-4677-974e-433eddf5486f
+		summarizeBy: none
+		sourceColumn: Overall Return Date - Dispense Date
+
+		annotation SummarizationSetBy = User
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eb650caa-d3e6-4a87-8310-a61a6984a9c8
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DA = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
+				WITH 
+				EC AS (
+				  -- To get the Amount of Tablets that should be taken per day
+				  SELECT
+				    DISTINCT STUDYID,
+				    ECDOSE * ECDOSFRQ AS EXPECTED_AMT_PER_DAY
+				  FROM
+				    (
+				      select
+				        distinct STUDYID,
+				        ECDOSE,
+				        CASE
+				          WHEN ECDOSFRQ = 'QD' THEN 1
+				          WHEN ECDOSFRQ = 'BID' THEN 2
+				          WHEN ECDOSFRQ = 'TID' THEN 3
+				          WHEN ECDOSFRQ = 'QID' THEN 4
+				          ELSE NULL
+				        END AS ECDOSFRQ
+				      from
+				        "&pSchemaName&"."&"v_csmm_ec
+				      WHERE
+				        ECCAT = 'STUDY INTERVENTION'
+				        --and ECDOSMOD IS null 
+				        and ECDOSFRQ is not null and ECDOSE is not null
+				    )
+				),
+				DA AS 
+				(
+				 SELECT *,
+				      ROUND((OVERALL_AMT_TAKEN / OVERALL_AMT_EXP) * 100,0) AS OVERALL_COMPLIANCE1,
+				      ROUND((OVERALL_AMT_TAKEN / OVERALL_AMT_EXP) * 100,1) AS OVERALL_COMPLIANCE,
+				      ROUND((AMT_TAKEN / AMT_EXP) * 100, 1) AS COMPLIANCE,
+				      ROUND((AMT_TAKEN / AMT_EXP) * 100, 0) AS COMPLIANCE1,
+				      CASE
+				        -- WHEN ROW_NO > 1
+				        -- AND DISPAMT_DATE IS NOT NULL
+				        -- AND RE_DATE IS NULL THEN 'Dispense without former return'
+				        WHEN RETAMT_DATE < DISPAMT_DATE THEN 'Warning: Return date is before dispense date'
+				        WHEN RE_DATE < RETAMT_DATE THEN 'Warning: Return date is after next dispense date'
+				      end as ERROR_MESSAGE
+				    FROM 
+				      (
+				        SELECT *,
+				          DIFF * EXPECTED_AMT_PER_DAY AS AMT_EXP,
+				          (DISPAMT - (RETAMT + LOSTAMT)) AS AMT_TAKEN,
+				          OVERALL_DIFF * EXPECTED_AMT_PER_DAY AS OVERALL_AMT_EXP,
+				          (OVERALL_DISPAMT - (OVERALL_RETAMT + OVERALL_LOSTAMT)) AS OVERALL_AMT_TAKEN,
+				          LEAD(DISPAMT_DATE) OVER (PARTITION BY SUBJECTNAME ORDER BY DISPAMT_DATE) AS RE_DATE,
+				          ROW_NUMBER() OVER (PARTITION BY SUBJECTNAME ORDER BY SUBJECTNAME,DISPAMT_DATE) AS ROW_NO
+				        FROM
+				          (
+				            SELECT *, DATEDIFF(RETAMT_DATE,DISPAMT_DATE) AS DIFF,
+				            DATEDIFF(MAX_RETAMT_DATE,MIN_DISPAMT_DATE) AS OVERALL_DIFF FROM
+				            (
+				           SELECT
+				              DISTINCT STUDYID,
+				              SUBJECTNAME,
+				              SUM(DISPAMT) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS DISPAMT,
+				              SUM(RETAMT) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS RETAMT,
+				              SUM(LOSTAMT) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS LOSTAMT,
+				              SUM(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN DISPAMT END) OVER (PARTITION BY SUBJECTNAME) AS OVERALL_DISPAMT,
+				              SUM(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN RETAMT END) OVER (PARTITION BY SUBJECTNAME) AS OVERALL_RETAMT,
+				              SUM(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN LOSTAMT END) OVER (PARTITION BY SUBJECTNAME) AS OVERALL_LOSTAMT,
+				              DISPAMT_DATE,
+				              MAX(RETAMT_DATE) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS RETAMT_DATE,
+				              MIN(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN DISPAMT_DATE END) OVER (PARTITION BY SUBJECTNAME) AS MIN_DISPAMT_DATE,
+				              MAX(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN RETAMT_DATE END) OVER (PARTITION BY SUBJECTNAME) AS MAX_RETAMT_DATE
+				            FROM
+				              (
+				                --Pivoting the column DATESTCD and DA_IMPUTE to get separate columns
+				                SELECT
+				                  DISTINCT STUDYID,
+				                  SUBJECTNAME,
+				                  DASPID,
+				                  SUM(CASE WHEN DATESTCD = 'DISPAMT' THEN DASTRESN END) AS DISPAMT,
+				                  SUM(CASE WHEN DATESTCD = 'RETAMT' THEN DASTRESN END) AS RETAMT,
+				                  SUM(CASE WHEN DATESTCD = 'LOSTAMT' THEN DASTRESN END) AS LOSTAMT,
+				                  MAX(CASE WHEN DATESTCD = 'DISPAMT' THEN DA_IMPUTE END)AS DISPAMT_DATE,
+				                  MAX(CASE WHEN DATESTCD = 'RETAMT' THEN DA_IMPUTE END) AS RETAMT_DATE
+				                FROM
+				                  "&pSchemaName&"."&"v_csmm_da
+				                WHERE
+				                  DOMAIN_SOURCE = 'DA'
+				                GROUP BY 
+				                  STUDYID,
+				                  SUBJECTNAME,
+				                  DASPID
+				              )
+				          )
+				           ) DA
+				          LEFT JOIN EC ON DA.STUDYID = EC.STUDYID
+				      )
+				),
+				SITE_INFOS as (
+				  select
+				    distinct STUDYID as `Study`,
+				    SUBJECTNAME as `Subject`,
+				    Country as `Country`,
+				    initcap(SiteName) as Site_ID,
+				    concat(initcap(SiteName), ' - ', initcap(Country)) as `Site`,
+				    SUBJECT_STATUS as `Subject Status`,
+				    ARM as `Arm`,
+				    ARMNRS as `Reason Arm is Null`,
+				    ACTARM as `Actual Arm`,
+				    EDC_FORMlink as `EDC Form Link`,
+				    SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,
+				    SUBJECT_LOCKED as `Subject Locked`,
+				    DOMAIN_SOURCE as `Domain Source`,
+				    SCRFAILDT,
+				    ENRDDT,
+				    ENDTRTDT
+				  from
+				    "&pSchemaName&"."&"v_csmm_da
+				),
+				SV AS (
+				  SELECT
+				    *
+				  FROM
+				    (
+				      SELECT
+				        SUBJECTNAME,
+				        VISIT,
+				        SVST_IMPUTE,
+				        ROW_NUMBER() OVER (PARTITION BY SUBJECTNAME,SVST_IMPUTE ORDER BY VISITNUM
+				        ) AS ROW_NO
+				      FROM
+				        "&pSchemaName&"."&"v_csmm_sv
+				      WHERE
+				        DOMAIN_SOURCE = 'SV'
+				        AND SVST_IMPUTE IS NOT NULL
+				    )
+				  WHERE
+				    ROW_NO = 1 /*To avoid getting two Visitnames for same Visit Date*/
+				)
+				
+				SELECT
+				  SITE_INFOS.*,
+				  SV.VISIT AS `Dispensing Visit Name`,
+				  DISPAMT_DATE AS `Dispense Date`,
+				  RETAMT_DATE AS `Return Date`,
+				  DISPAMT AS `# of Drug units Dispensed`,
+				  RETAMT AS `# of Drug units Returned`,
+				  LOSTAMT AS `# of Drug units Lost`,
+				  DIFF AS `Return Date - Dispense Date`,
+				  AMT_EXP AS `# of Drug units that were expected to be taken`,
+				  AMT_TAKEN AS `# of Drug units that were actually taken`,
+				  COMPLIANCE AS `Visit Level Compliance %`,
+				  ERROR_MESSAGE AS `Warning`,
+				  OVERALL_DISPAMT AS `Overall # of Drug units Dispensed`,
+				  OVERALL_RETAMT AS `Overall # of Drug units Returned`,
+				  OVERALL_LOSTAMT AS `Overall # of Drug units Lost`,
+				  OVERALL_DIFF AS `Overall Return Date - Dispense Date`,
+				  OVERALL_AMT_TAKEN AS `Overall # of Drug units that were actually taken`,
+				  OVERALL_AMT_EXP AS `Overall # of Drug units that were expected to be taken`,
+				  OVERALL_COMPLIANCE as `Treatment Period Compliance %`,
+				  CASE
+				    WHEN COMPLIANCE1 < 80 THEN '<80 %'
+				    WHEN COMPLIANCE1 BETWEEN 80
+				    AND 100 THEN '80-100 %'
+				    WHEN COMPLIANCE1 BETWEEN 101
+				    AND 120 THEN '101-120 %'
+				    WHEN COMPLIANCE1 > 120 THEN '>120 %'
+				  END AS `Visit Level Categorization`,
+				  CASE
+				    WHEN OVERALL_COMPLIANCE1 < 80 THEN '<80 %'
+				    WHEN OVERALL_COMPLIANCE1 BETWEEN 80
+				    AND 100 THEN '80-100 %'
+				    WHEN OVERALL_COMPLIANCE1 BETWEEN 101
+				    AND 120 THEN '101-120 %'
+				    WHEN OVERALL_COMPLIANCE1 > 120 THEN '>120 %'
+				  END AS `Treatment Period Categorization`,
+				  CASE
+				    WHEN COMPLIANCE1 IS NULL THEN NULL
+				    WHEN COMPLIANCE1 < 80 THEN 1
+				    WHEN COMPLIANCE1 BETWEEN 80
+				    AND 100 THEN 2
+				    WHEN COMPLIANCE1 BETWEEN 101
+				    AND 120 THEN 3
+				    WHEN COMPLIANCE1 > 120 THEN 4
+				  END AS `Categorization Number`,
+				  CASE
+				    WHEN OVERALL_COMPLIANCE1 IS NULL THEN NULL
+				    WHEN OVERALL_COMPLIANCE1 < 80 THEN 1
+				    WHEN OVERALL_COMPLIANCE1 BETWEEN 80
+				    AND 100 THEN 2
+				    WHEN OVERALL_COMPLIANCE1 BETWEEN 101
+				    AND 120 THEN 3
+				    WHEN OVERALL_COMPLIANCE1 > 120 THEN 4
+				  END AS `Overall Categorization Number`
+				FROM SITE_INFOS
+				LEFT OUTER JOIN DA 
+				ON SITE_INFOS.`Subject` = DA.SUBJECTNAME
+				LEFT OUTER JOIN SV
+				ON DA.SUBJECTNAME = SV.SUBJECTNAME AND DA.DISPAMT_DATE = SV.SVST_IMPUTE
+				ORDER BY `Subject`,`Dispense Date`
+				", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

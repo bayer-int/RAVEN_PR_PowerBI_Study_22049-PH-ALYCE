@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "25e18aea3aebe709b2e0",
   "position": {
     "x": 0,
@@ -7,7 +7,7 @@
     "z": 2000,
     "height": 311.75975146703485,
     "width": 1280.4418363824645,
-    "tabOrder": 2000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "barChart",
@@ -30,37 +30,6 @@
               "nativeQueryRef": "Overall",
               "active": true,
               "displayName": "Overall"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Visit"
-                }
-              },
-              "queryRef": "LBDOUR.Visit",
-              "nativeQueryRef": "Visit1",
-              "active": false,
-              "displayName": "Visit"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Subject"
-                }
-              },
-              "queryRef": "LBDOUR.Subject",
-              "nativeQueryRef": "Subject",
-              "active": false
             }
           ],
           "fieldParameters": [
@@ -94,24 +63,7 @@
                 }
               },
               "queryRef": "LBDOUR.IQR Outlier Category",
-              "nativeQueryRef": "IQR Outlier Category",
-              "displayName": "IQR Outlier Category"
-            }
-          ],
-          "fieldParameters": [
-            {
-              "parameterExpr": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IQR Outlier/UL-LL Outlier"
-                    }
-                  },
-                  "Property": "Parameter"
-                }
-              },
-              "index": 0,
-              "length": 1
+              "nativeQueryRef": "IQR Outlier Category"
             }
           ]
         },
@@ -682,6 +634,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -732,6 +685,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       }
     ],

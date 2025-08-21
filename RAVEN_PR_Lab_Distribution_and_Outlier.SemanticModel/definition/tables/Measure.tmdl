@@ -75,21 +75,21 @@ table Measure
 
 	measure '# Subjects Enrolled' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[DM Subject]),NOT(ISBLANK(LBDOUR[ENRDDT])),ALL(LBDOUR))
+			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[Subject]),NOT(ISBLANK(LBDOUR[ENRDDT])),ALL(LBDOUR))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: d55dc6f7-1f8f-46d3-9c3c-cb9d4836943e
 
 	measure '# Subjects Screen Failed' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[DM Subject]),NOT(ISBLANK(LBDOUR[SCRFAILDT])),ALL(LBDOUR))
+			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[Subject]),NOT(ISBLANK(LBDOUR[SCRFAILDT])),ALL(LBDOUR))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: 06b57d15-1968-45a2-a85d-63d753f4ae43
 
 	measure '# Subjects Treatment Completed' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[DM Subject]),NOT(ISBLANK(LBDOUR[ENDTRTDT])),ALL(LBDOUR))
+			var a = CALCULATE(DISTINCTCOUNT('LBDOUR'[Subject]),NOT(ISBLANK(LBDOUR[ENDTRTDT])),ALL(LBDOUR))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: 5f2e3bf8-0fb4-43c9-aa79-186f97b6fc9c

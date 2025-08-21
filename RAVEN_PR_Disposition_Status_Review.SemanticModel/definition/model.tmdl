@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["OEF","Refresh Date","pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Measure","Env","pReportVersion"]
+annotation PBI_QueryOrder = ["OEF","Refresh Date","pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Measure","Env","pReportVersion","DSR","Vis Flow","pReportV"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -19,9 +19,9 @@ ref table OEF
 ref table 'Refresh Date'
 ref table Measure
 ref table Env
-ref table pReportVersion
 ref table DSR
 ref table 'Vis Flow'
+ref table pReportVersion
 
 ref cultureInfo en-US
 

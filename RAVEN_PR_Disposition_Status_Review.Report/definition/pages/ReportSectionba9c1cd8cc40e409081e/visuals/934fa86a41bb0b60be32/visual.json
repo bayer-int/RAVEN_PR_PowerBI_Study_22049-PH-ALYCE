@@ -1,0 +1,1648 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "934fa86a41bb0b60be32",
+  "position": {
+    "x": 1.6192283364958888,
+    "y": 187.2738772928526,
+    "z": 12001,
+    "height": 532.7261227071474,
+    "width": 1277.5711574952561,
+    "tabOrder": 12001
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Disposition Status Review (DSR)",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "This report displays the unique count of subjects who are currently in each study-specific epoch and how many have discontinued from the same. The report also contains a set of defined warnings for possible data inconsistencies and provides summary information about the affected patients.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "User stories:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "As a RAVEN user I want to see how many subjects are currently proceeding in each study epoch and how many have discontinued from each of it to understand the overall status of study conduct progress. I want to see how many subjects have data inconsistencies according to pre-defined warning logics to be able to follow-up on data issue resolution. With this, I want to address possible Pinnacle 21 findings and achieve high data quality and integrity.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Disclaimer - Please note following information:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Absence of warnings is a good indicator. However, this might not indicate absence of issues that are not covered by the defined logics.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Warning is not an issue. Depending on data constellation or specific unresolvable circumstances some warnings might be acceptable.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "This dashboard is applicable for studies with most common epochs (pre-screening, screening, treatment, AFU and LTFU). It might work incorrectly in studies with additional study specific epochs.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Definition(s) :",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The report displays the recent status, which applies to the time point indicated by the data refresh timestamp. For this report Navigation Slicer to switch between Overall, Country and Site is not required. Subject status filter is not required, ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "Switch to # and % bookmarks are not required. Report will display the Subject Disposition Status only when particular category has data otherwise that category will be hidden. For Possible Issues/Warnings Category, not null values alone are displayed by default.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Restriction(s):",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "  To check \"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "Missing entry on study drug or missing entry on end of treatment\" warning we have kept 35 days as static value for the same and checking if Latest \"end date\" on \"Study Drug Exposure\" is more than 35 days ago and \"End date of treatment period\" at \"End of Treatment\" is blank",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Calculation(s): ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A.  `Recent Participant Disposition Status`:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "case when `Informed Consent Date` is not null and `Screening Completed?`='No' then 'A. Screening Failure'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Informed Consent Date` is not null and `Screening Completed?` is null then 'B. In Screening'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Screening Completed?`='Yes' and `After Screening Continue to?`='None' then 'C. Screening passed but not treated'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Treatment Date` is null and Upper(`After Screening Continue to?`)='TREATMENT' then 'D. In Treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`After Treatment Continue to?`)='NONE' then 'E. Discontinued at Treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Active Follow-up Date` is null and upper(`After Treatment Continue to?`)='ACTIVE FOLLOW-UP' then 'F. In Active Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`After Active Follow-up Continue to?`)='NONE' then 'G. Discontinued at Active Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Long-term Follow-up Date` is null and (upper(`After Treatment Continue to?`)='LONG-TERM FOLLOW-UP'  or upper(`After Active Follow-up Continue to?`)='LONG-TERM FOLLOW-UP') then 'H. In Long-term Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`After Long-term Follow-up Continue to?`)='NONE' then 'I. Discontinued at Long-term Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Long-term Follow-up Date` is not null then 'J. Long-term Follow-up completed' else 'K. Subject without any Disposition Status' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "B. `Possible Warnings`:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`Screening Completed?`)='YES' and `Start Date of Drug Exposure` is null then 'Participant expected in treatment but study drug information not provided'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Informed Consent Date` is null and `Additional Informed Consent Date` is null then 'Participant entered in RAVE but date of IC not provided'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Screening Continue to?`)='NONE' and  `Start Date of Drug Exposure` is not null then 'Participant not expected in treatment  but  study drug information provided'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Screening Continue to?`)='NONE' and `Date of Last Visit` is null then 'Participant discontinued study at screening, but last visit date is missing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Treatment Continue to?`)='NONE' and `Date of Last Visit` is null then 'Participant discontinued study at treatment, but last visit date is missing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Active Follow-up Continue to?`)='NONE' and `Date of Last Visit` is null then 'Participant discontinued study at AFU, but last visit date is missing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Long-Term Follow-up Survival Date` is not null and `Date of Last Visit` is null then 'Survival assessment in LTFU provided but last visit date is missing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Screening Impute Date`>`Impute Date of Last Visit` and upper(`Reason for discontinuation in Screening`) not in ('DEATH','LOST TO FOLLOW-UP') then 'Last visit date not consistent with End date of Screening'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Treatment Impute Date`>`Impute Date of Last Visit` and upper(`Reason for discontinuation in Treatment`) not in ('DEATH','LOST TO FOLLOW-UP') then 'Last visit date not consistent with End date of Treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Active Follow-up Impute Date`>`Impute Date of Last Visit` and upper(`Reason for discontinuation in Active Follow-up`) not in ('DEATH','LOST TO FOLLOW-UP') then 'Last visit date not consistent with End date of Active Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Days since Last Drug Exposure`>35 and `End of Treatment Date` is null then 'Missing entry on study drug or missing entry on end of treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Screening Continue to?`)='NONE' AND `End of Treatment Date` is not null then 'Participant not expected to enter any study part post screening but end of Treatment completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Screening Continue to?`)='NONE' AND `End of Active Follow-up Date` is not null then 'Participant not expected to enter any study part post screening but end of AFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Screening Continue to?`)='NONE' AND `End of Long-term Follow-up Date` is not null then 'Participant not expected to enter any study part post screening but end of LTFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Treatment Continue to?`)='NONE' AND `End of Active Follow-up Date` is not null then 'Participant not expected to enter any study part post treatment but end of AFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Treatment Continue to?`)='NONE' AND `End of Long-term Follow-up Date` is not null then 'Participant not expected to enter any study part post treatment but end of LTFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`After Active Follow-up Continue to?`)='NONE' AND `End of Long-term Follow-up Date` is not null then 'Participant not expected to enter LTFU but end of LTFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`Reason for discontinuation in Treatment`)='DEATH' and `End of Active Follow-up Date` is not null then 'Participant died during Treatment but end of AFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`Reason for discontinuation in Treatment`)='DEATH' and `End of Long-term Follow-up Date` is not null then 'Participant died during Treatment but end of LTFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`Reason for discontinuation in Active Follow-up`)='DEATH' and `End of Long-term Follow-up Date` is not null then 'Participant died during AFU but end of LTFU completed'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Active Follow-up Continue to?`)='LONG-TERM FOLLOW-UP' and `End of Long-term Follow-up Date` is null AND `Long-Term Follow-up Survival Date` IS NULL  then 'Participant expected in LTFU but no survival status provided yet'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`After Treatment Continue to?`)='ACTIVE FOLLOW-UP' and `End of Active Follow-up Date` is null AND `Long-Term Follow-up Survival Date` is not NULL  then 'Participant is expected to provide End of AFU but End of AFU is blank and survival status is provided' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`After Treatment Continue to?`)='ACTIVE FOLLOW-UP' and `End of Active Follow-up Date` is null AND `End of Long-term Follow-up Date` is not NULL  then 'Participant is expected to provide End of AFU but End of AFU is blank and End of LTFU is provided' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Screening Continue to?`)='TREATMENT' and `Start Date of Drug Exposure` is null and `Latest End Date of Drug Exposure` is null then Participant completed Screening and is expected to start treatment but study drug information not provided'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Pre Screening Continue to?`)='NONE' and `End of Screening Date` is not null then 'Participant not expected in Screening but  screening procedure started'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Pre Screening Continue to?`)='SCREENING' and `End of Screening Date` is null then 'Participant expected in Screening but screening procedure did not start'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`Screening Completed?`)='YES' and `After Screening Continue to?` is null then 'Participant completed Screening but unknown if will continue to treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Reason for discontinuation in Treatment` is not null and `After Treatment Continue to?` is null then 'Participant completed Treatment but unknown if will continue to any further study part'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Reason for discontinuation in Active Follow-up` is not null and `After Active Follow-up Continue to?` is null then 'Participant completed AFU but unknown if will continue to LTFU'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`Pre Screening Completed?`)='YES' and Upper(`After Pre Screening Continue to?`)='NONE' then 'Participant completed pre-screening but does not continue to further parts, please check is this pre-screening failure due to subject/investigator decision etc.'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`Screening Completed?`)='YES' and Upper(`After Screening Continue to?`)='NONE' then 'Participant completed screening but does not continue to further parts, please check is this screening failure due to subject/investigator decision etc. '",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when Upper(`After Pre Screening Continue to?`)='NONE' and `Informed Consent Date` is not null then 'Participant discontinued at pre-screening but IC for Screening provided'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`Subject Status`) = \"SCREEN FAILURE\" and `Reason for Discontinuation at Screening` is null then ''Participant included in Screen Failures but Reason for Discontinuation at Screening not provided\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`Reason for Discontinuation at Screening´) = \"DEATH\" and `Date of Death` is null then \"Date of Death is missing\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`Reason for Discontinuation at Treatment´) = \"DEATH\" and `Date of Death` is null then \"Date of Death is missing\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`Reason for Discontinuation at Active Follow-up´) = \"DEATH\" and `Date of Death` is null then \"Date of Death is missing\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`Reason for Discontinuation at Long-term Follow-up´) = \"DEATH\" and `Date of Death` is null then \"Date of Death is missing\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`Long-term Follow-up Survival Status ´) = \"DEATH\" and `Date of Death` is null then \"Date of Death is missing\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when (UPPER(`Reason for Discontinuation in Screening`) is not null and `Reason for Discontinuation in Screening` is not blank) or (UPPER(`Reason for Discontinuation in Treatment`) is not null and `Reason for Discontinuation in Treatment` is not blank) or (UPPER(`Reason for Discontinuation in Active Follow-up`) is not null and `Reason for Discontinuation in Active Follow-up` is not blank) or (UPPER(`Reason for Discontinuation in Long-term Follow-up`) is not null and `Reason for Discontinuation in Long-term Follow-up` is not blank) and ((UPPER(`Reason for Discontinuation in Screening`) is not null and UPPER(`Reason for Discontinuation in Treatment`) is not null and UPPER(`Reason for Discontinuation in Screening`) = UPPER(`Reason for Discontinuation in Treatment`)) or (UPPER(`Reason for Discontinuation in Screening`) is not null and UPPER(`Reason for Discontinuation in Active Follow-up`) is not null and UPPER(`Reason for Discontinuation in Screening`) = UPPER(`Reason for Discontinuation in Active Follow-up`)) or (UPPER(`Reason for Discontinuation in Screening`) is not null and UPPER(`Reason for Discontinuation in Long-term Follow-up`) is not null and UPPER(`Reason for Discontinuation in Screening`) = UPPER(`Reason for Discontinuation in Long-term Follow-up`)) or (UPPER(`Reason for Discontinuation in Treatment`) is not null and UPPER(`Reason for Discontinuation in Active Follow-up`) is not null and  UPPER(`Reason for Discontinuation in Treatment`) = UPPER(`Reason for Discontinuation in Active Follow-up`)) or(UPPER(`Reason for Discontinuation in Treatment`) is not null and UPPER(`Reason for Discontinuation in Long-term Follow-up`) is not null and UPPER(`Reason for Discontinuation in Treatment`) = UPPER(`Reason for Discontinuation in Long-term Follow-up`)) or (UPPER(`Reason for Discontinuation in Active Follow-up`) is not null and UPPER(`Reason for Discontinuation in Long-term Follow-up`) is not null and UPPER(`Reason for Discontinuation in Active Follow-up`) = UPPER(`Reason for Discontinuation in Long-term Follow-up`)) then \"The same reason for discontinuation is provided in at least two epochs",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when 'Informed Consent Date' is Null and 'End of Screening Date' is not Null then \"Informed Consent Date is blank but End of Screening Date is provided\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when 'Enrolled Date' is greater than 'Earliest Start Drug Exposure' then \"Earliest Start Drug Exposure is reported earlier than Enrolled Date\"",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "C.  `Status in Epoch`:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "case when `Informed Consent Date` is not null and `Screening Completed?`='No' then 'Screen Failure'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Informed Consent Date` is not null and `Screening Completed?` is null then 'Ongoing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Screening Completed?`='Yes' and `After Screening Continue to?`='None' then 'Discontinued'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Treatment Date` is null and Upper(`After Screening Continue to?`)='TREATMENT' then 'Ongoing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`After Treatment Continue to?`)='NONE' then 'Discontinued'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Active Follow-up Date` is null and upper(`After Treatment Continue to?`)='ACTIVE FOLLOW-UP' then 'Ongoing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`After Active Follow-up Continue to?`)='NONE' then 'Discontinued'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Long-term Follow-up Date` is null and (upper(`After Treatment Continue to?`)='LONG-TERM FOLLOW-UP'  or upper(`After Active Follow-up Continue to?`)='LONG-TERM FOLLOW-UP') then 'Ongoing'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`After Long-term Follow-up Continue to?`)='NONE' then 'Discontinued'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Long-term Follow-up Date` is not null then 'Discontinued' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "else 'Not Available' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "D.  `Main Epoch`:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "case when `Informed Consent Date` is not null and `Screening Completed?`='No' then '1. Screening'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Informed Consent Date` is not null and `Screening Completed?` is null then '1. Screening'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `Screening Completed?`='Yes' and `After Screening Continue to?`='None' then '1. Screening'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Treatment Date` is null and Upper(`After Screening Continue to?`)='TREATMENT' then '2. Treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`After Treatment Continue to?`)='NONE' then '2. Treatment'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Active Follow-up Date` is null and upper(`After Treatment Continue to?`)='ACTIVE FOLLOW-UP' then '3. Active Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when upper(`After Active Follow-up Continue to?`)='NONE' then '3. Active Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Long-term Follow-up Date` is null and (upper(`After Treatment Continue to?`)='LONG-TERM FOLLOW-UP'  or upper(`After Active Follow-up Continue to?`)='LONG-TERM FOLLOW-UP') then '4. Long-term Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when UPPER(`After Long-term Follow-up Continue to?`)='NONE' then '4. Long-term Follow-up'",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "when `End of Long-term Follow-up Date` is not null then '4. Long-term Follow-up' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "else 'Not Available' ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "E. Participant Flow calculations",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "IRT",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Calculates the total count of records from the DSR dataset",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Main Informed Consent not provided",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Computes the count of records not included in  DSR dataset by subtracting the count of  DSR dataset from the total count of System Sub Dataset",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Informed Consent",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in  DSR dataset where INFORMED_CONSENT_DATE is not null.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Unplausible Data",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in  DSR dataset where INFORMED_CONSENT_DATE is null.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Screening",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where SCRFAILDT is not null.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Discontinuation",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where AFTER_SCREENING_CONTINUE_TO is null.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Treatment",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where AFTER_SCREENING_CONTINUE_TO equals 'TREATMENT'.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "AFU (Active Follow-Up)",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where AFTER_TREATMENT_CONTINUE_TO equals 'ACTIVE FOLLOW-UP'.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "LTFU (Long-Term Follow-Up)",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where AFTER_TREATMENT_CONTINUE_TO equals 'LONG-TERM FOLLOW-UP'.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "AFU to LTFU",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where AFTER_ACTIVE_FOLLOW_UP_CONTINUE_TO equals 'LONG-TERM FOLLOW-UP'.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "AFU to Discontinuation",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where AFTER_ACTIVE_FOLLOW_UP_CONTINUE_TO is null and END_OF_ACTIVE_FOLLOW_UP_DATE is not null.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "LTFU to Discontinuation",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ": Counts the number of records in “Informed Consent” where END_OF_LONG_TERM_FOLLOW_UP_DATE is not null.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "        ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

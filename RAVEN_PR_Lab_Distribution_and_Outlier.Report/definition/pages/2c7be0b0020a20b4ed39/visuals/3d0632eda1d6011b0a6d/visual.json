@@ -1,13 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "3d0632eda1d6011b0a6d",
   "position": {
     "x": 0,
     "y": 129.53826691967109,
     "z": 1000,
     "height": 591.01834282099935,
-    "width": 1280.8096141682479,
-    "tabOrder": 1000
+    "width": 1280.8096141682479
   },
   "visual": {
     "visualType": "tableEx",
@@ -23,12 +22,11 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "DM Study"
+                  "Property": "Study"
                 }
               },
-              "queryRef": "LBDOUR.DM Study",
-              "nativeQueryRef": "Study",
-              "displayName": "Study"
+              "queryRef": "LBDOUR.Study",
+              "nativeQueryRef": "Study"
             },
             {
               "field": {
@@ -66,12 +64,11 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "DM Subject"
+                  "Property": "Subject"
                 }
               },
-              "queryRef": "LBDOUR.DM Subject",
-              "nativeQueryRef": "Subject",
-              "displayName": "Subject"
+              "queryRef": "LBDOUR.Subject",
+              "nativeQueryRef": "Subject"
             },
             {
               "field": {
@@ -456,20 +453,6 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "UL LL Outlier Category"
-                }
-              },
-              "queryRef": "LBDOUR.UL LL Outlier Category",
-              "nativeQueryRef": "UL LL Outlier Category"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
                   "Property": "Clinically Significant, Collected"
                 }
               },
@@ -605,23 +588,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "LBDOUR"
-                  }
-                },
-                "Property": "DM Subject"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -736,20 +702,6 @@
           },
           "selector": {
             "metadata": "LBDOUR.EDC-specific test name"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "179.73391467614366D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "LBDOUR.UL LL Outlier Category"
           }
         }
       ],
@@ -1219,7 +1171,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -1252,7 +1203,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -1304,24 +1254,8 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "2cccb6af784aa4d8c5a0",
-        "ordinal": 26,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "DM Study"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "e54189443be289c09fd8",
-        "ordinal": 27,
+        "ordinal": 26,
         "field": {
           "Column": {
             "Expression": {
@@ -1336,24 +1270,8 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "b8ee8cfc6928ca7635f3",
-        "ordinal": 28,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "DM Subject"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "2361c6428554ca718315",
-        "ordinal": 29,
+        "ordinal": 27,
         "field": {
           "Column": {
             "Expression": {
@@ -1369,7 +1287,7 @@
       },
       {
         "name": "c58af9a886d9d8dc56f9",
-        "ordinal": 30,
+        "ordinal": 28,
         "field": {
           "Column": {
             "Expression": {
@@ -1385,7 +1303,7 @@
       },
       {
         "name": "9fd851c5006e0c9e191a",
-        "ordinal": 31,
+        "ordinal": 29,
         "field": {
           "Column": {
             "Expression": {
@@ -1401,7 +1319,7 @@
       },
       {
         "name": "0359d30818428d23b034",
-        "ordinal": 32,
+        "ordinal": 30,
         "field": {
           "Column": {
             "Expression": {
@@ -1417,7 +1335,7 @@
       },
       {
         "name": "a465ea5f230b0d684d2d",
-        "ordinal": 33,
+        "ordinal": 31,
         "field": {
           "Column": {
             "Expression": {
@@ -1433,7 +1351,7 @@
       },
       {
         "name": "2c6197927cb3ba7eca83",
-        "ordinal": 34,
+        "ordinal": 32,
         "field": {
           "Column": {
             "Expression": {
@@ -1449,7 +1367,7 @@
       },
       {
         "name": "6d4abaa3647f4286e671",
-        "ordinal": 35,
+        "ordinal": 33,
         "field": {
           "Column": {
             "Expression": {
@@ -1465,7 +1383,7 @@
       },
       {
         "name": "841284003998047a6222",
-        "ordinal": 36,
+        "ordinal": 34,
         "field": {
           "Column": {
             "Expression": {
@@ -1481,7 +1399,7 @@
       },
       {
         "name": "8147baa760402c7dd75d",
-        "ordinal": 37,
+        "ordinal": 35,
         "field": {
           "Column": {
             "Expression": {
@@ -1497,7 +1415,7 @@
       },
       {
         "name": "28f3757fdc26ec4c07ed",
-        "ordinal": 38,
+        "ordinal": 36,
         "field": {
           "Column": {
             "Expression": {
@@ -1513,7 +1431,7 @@
       },
       {
         "name": "3242ce50a67cdba45d88",
-        "ordinal": 39,
+        "ordinal": 37,
         "field": {
           "Column": {
             "Expression": {
@@ -1525,11 +1443,12 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "f8505c32be6a9aed0710",
-        "ordinal": 40,
+        "ordinal": 38,
         "field": {
           "Column": {
             "Expression": {
@@ -1545,7 +1464,7 @@
       },
       {
         "name": "b0efc3413031762467b2",
-        "ordinal": 41,
+        "ordinal": 39,
         "field": {
           "Column": {
             "Expression": {
@@ -1561,7 +1480,7 @@
       },
       {
         "name": "9af72ba2143c00b4e6aa",
-        "ordinal": 42,
+        "ordinal": 40,
         "field": {
           "Column": {
             "Expression": {

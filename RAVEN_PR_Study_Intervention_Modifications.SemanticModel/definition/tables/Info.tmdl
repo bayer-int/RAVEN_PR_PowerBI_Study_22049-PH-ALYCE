@@ -1,9 +1,10 @@
 table Info
-	lineageTag: 515d0b84-f7b7-48e4-8fbb-b0796575a61d
+	lineageTag: 46c08236-5693-4e63-962b-f665c014f0da
 
 	column Subject
 		dataType: string
-		lineageTag: 0fa6daf8-7d9d-4bd0-b20b-f06a7fabe7e5
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2889f972-758c-4777-818f-9f214ce88500
 		summarizeBy: none
 		sourceColumn: Subject
 
@@ -12,7 +13,8 @@ table Info
 	column SCRFAILDT
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 4531ea2c-bcad-48b0-a8a9-bbce9428150d
+		sourceProviderType: date
+		lineageTag: 4fd84916-1e6b-4d25-a9e3-7b4f50394c11
 		summarizeBy: none
 		sourceColumn: SCRFAILDT
 
@@ -23,7 +25,8 @@ table Info
 	column ENRDDT
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 1db11176-6490-4b9e-80c6-bae86d23f64c
+		sourceProviderType: date
+		lineageTag: 661c2a57-c836-4ee0-bad6-c195f69896d3
 		summarizeBy: none
 		sourceColumn: ENRDDT
 
@@ -34,7 +37,8 @@ table Info
 	column ENDTRTDT
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: cb1541e0-da30-486d-affd-52c6c9458ac8
+		sourceProviderType: date
+		lineageTag: 869f2e06-23da-4d34-8ef1-4ea9eee3d877
 		summarizeBy: none
 		sourceColumn: ENDTRTDT
 
@@ -43,7 +47,7 @@ table Info
 		annotation UnderlyingDateTimeDataType = Date
 
 	partition Info = m
-		mode: import
+		mode: directQuery
 		source =
 				let
 				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "--Info Page Cards #(lf)#(lf)WITH INFO AS (#(lf)#(tab)SELECT#(tab)#(tab)#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(tab)#(tab)#(lf)#(tab)SCRFAILDT,#(lf)#(tab)ENRDDT,#(lf)#(tab)ENDTRTDT#(tab)#(tab)#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC#(lf)#(tab))#(lf)SELECT * FROM INFO", null, [EnableFolding=true])

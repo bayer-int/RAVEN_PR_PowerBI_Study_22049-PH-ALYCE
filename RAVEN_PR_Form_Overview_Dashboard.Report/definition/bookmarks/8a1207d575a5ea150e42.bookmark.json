@@ -6,7 +6,7 @@
     "targetVisualNames": []
   },
   "explorationState": {
-    "version": "1.11",
+    "version": "1.40",
     "activeSection": "9d476246576be30ce29c",
     "filters": {
       "byExpr": [
@@ -420,6 +420,536 @@
     "sections": {
       "9d476246576be30ce29c": {
         "visualContainers": {
+          "0a22d5794e911a19ab35": {
+            "filters": {
+              "byName": {
+                "9caab4d8a76da681e5fe": {
+                  "name": "9caab4d8a76da681e5fe",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "01bb7941f87a5217cdd2": {
+                  "name": "01bb7941f87a5217cdd2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD_Measure"
+                        }
+                      },
+                      "Property": "% Forms"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "e4875e8671395bb35c45": {
+                  "name": "e4875e8671395bb35c45",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Event"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "cd334a598c1e19581083": {
+                  "name": "cd334a598c1e19581083",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Form"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "5eac0c2328050c8999c8": {
+                  "name": "5eac0c2328050c8999c8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Event to FIRST Form Submit (Days) Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d753a35899766665ec24": {
+                  "name": "d753a35899766665ec24",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Event to LAST Form Submit (Days) Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "f773584769e3d0a9b136": {
+                  "name": "f773584769e3d0a9b136",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Number of Times Form was Submitted"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "c0346651a1095ecbc7d6": {
+                  "name": "c0346651a1095ecbc7d6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Intentionally Left Blank"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "913297c0120bcc3185c8": {
+                  "name": "913297c0120bcc3185c8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Reason for Intentionally Left Blank"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "433dccedc380d3b6b099": {
+                  "name": "433dccedc380d3b6b099",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "SiteCountry"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD_Measure"
+                        }
+                      },
+                      "Property": "# Forms"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  }
+                ],
+                "Series": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD"
+                        }
+                      },
+                      "Property": "Form Status"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD_Measure"
+                        }
+                      },
+                      "Property": "# Forms"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Series": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Color By"
+                          }
+                        },
+                        "Property": "Color By"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Y": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Calculation"
+                          }
+                        },
+                        "Property": "Calculation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1,
+                    "sortDirection": 2
+                  }
+                ]
+              }
+            }
+          },
+          "14111f3ac81677950d8a": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Calculation",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "Calculation Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''FOD_Measure''[# Forms]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calculation"
+                        }
+                      },
+                      "Property": "Calculation"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Calculation"
+                              }
+                            },
+                            "Property": "Calculation Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''FOD_Measure''[# Forms]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "# Forms"
+                }
+              ]
+            }
+          },
+          "1fe7fe1bceebdd4fb8c8": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Color By",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "Color By Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''FOD''[Form Status]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Color By"
+                        }
+                      },
+                      "Property": "Color By"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Color By"
+                              }
+                            },
+                            "Property": "Color By Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''FOD''[Form Status]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Form Status"
+                }
+              ]
+            }
+          },
+          "28cc121420314d988697": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
           "389658a4057bc3bdeb65": {
             "singleVisual": {
               "visualType": "actionButton",
@@ -429,12 +959,6 @@
           "4c0cbec7d670e3e316eb": {
             "singleVisual": {
               "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "28cc121420314d988697": {
-            "singleVisual": {
-              "visualType": "image",
               "objects": {}
             }
           },
@@ -646,6 +1170,28 @@
                       "Property": "Study"
                     }
                   }
+                ],
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD_Measure"
+                        }
+                      },
+                      "Property": "# Forms"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FOD_Measure"
+                        }
+                      },
+                      "Property": "% Forms"
+                    }
+                  }
                 ]
               },
               "parameters": {
@@ -682,129 +1228,6 @@
                   }
                 ]
               }
-            }
-          },
-          "1fe7fe1bceebdd4fb8c8": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "general": [
-                    {
-                      "properties": {
-                        "filter": {
-                          "filter": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "c",
-                                "Entity": "Color By",
-                                "Type": 0
-                              }
-                            ],
-                            "Where": [
-                              {
-                                "Condition": {
-                                  "In": {
-                                    "Expressions": [
-                                      {
-                                        "Column": {
-                                          "Expression": {
-                                            "SourceRef": {
-                                              "Source": "c"
-                                            }
-                                          },
-                                          "Property": "Color By Fields"
-                                        }
-                                      }
-                                    ],
-                                    "Values": [
-                                      [
-                                        {
-                                          "Literal": {
-                                            "Value": "'''FOD''[Form Status]'"
-                                          }
-                                        }
-                                      ]
-                                    ]
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "selection": [
-                    {
-                      "properties": {
-                        "strictSingleSelect": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "true"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Color By"
-                        }
-                      },
-                      "Property": "Color By"
-                    }
-                  }
-                ]
-              },
-              "cachedFilterDisplayItems": [
-                {
-                  "id": {
-                    "scopeId": {
-                      "Comparison": {
-                        "ComparisonKind": 0,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "Color By"
-                              }
-                            },
-                            "Property": "Color By Fields"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'''FOD''[Form Status]'"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "displayName": "Form Status"
-                }
-              ]
             }
           },
           "7d90b30d0841f2cbe5fb": {
@@ -930,409 +1353,24 @@
               ]
             }
           },
-          "14111f3ac81677950d8a": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "general": [
-                    {
-                      "properties": {
-                        "filter": {
-                          "filter": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "c",
-                                "Entity": "Calculation",
-                                "Type": 0
-                              }
-                            ],
-                            "Where": [
-                              {
-                                "Condition": {
-                                  "In": {
-                                    "Expressions": [
-                                      {
-                                        "Column": {
-                                          "Expression": {
-                                            "SourceRef": {
-                                              "Source": "c"
-                                            }
-                                          },
-                                          "Property": "Calculation Fields"
-                                        }
-                                      }
-                                    ],
-                                    "Values": [
-                                      [
-                                        {
-                                          "Literal": {
-                                            "Value": "'''FOD_Measure''[# Forms]'"
-                                          }
-                                        }
-                                      ]
-                                    ]
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "selection": [
-                    {
-                      "properties": {
-                        "strictSingleSelect": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "true"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calculation"
-                        }
-                      },
-                      "Property": "Calculation"
-                    }
-                  }
-                ]
-              },
-              "cachedFilterDisplayItems": [
-                {
-                  "id": {
-                    "scopeId": {
-                      "Comparison": {
-                        "ComparisonKind": 0,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "Calculation"
-                              }
-                            },
-                            "Property": "Calculation Fields"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'''FOD_Measure''[# Forms]'"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "displayName": "# Forms"
-                }
-              ]
-            }
-          },
-          "0a22d5794e911a19ab35": {
-            "filters": {
-              "byName": {
-                "9caab4d8a76da681e5fe": {
-                  "name": "9caab4d8a76da681e5fe",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Country"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "01bb7941f87a5217cdd2": {
-                  "name": "01bb7941f87a5217cdd2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD_Measure"
-                        }
-                      },
-                      "Property": "% Forms"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "e4875e8671395bb35c45": {
-                  "name": "e4875e8671395bb35c45",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Event"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "cd334a598c1e19581083": {
-                  "name": "cd334a598c1e19581083",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Form"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "5eac0c2328050c8999c8": {
-                  "name": "5eac0c2328050c8999c8",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Event to FIRST Form Submit (Days) Category"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "d753a35899766665ec24": {
-                  "name": "d753a35899766665ec24",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Event to LAST Form Submit (Days) Category"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "f773584769e3d0a9b136": {
-                  "name": "f773584769e3d0a9b136",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Number of Times Form was Submitted"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "c0346651a1095ecbc7d6": {
-                  "name": "c0346651a1095ecbc7d6",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Intentionally Left Blank"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "913297c0120bcc3185c8": {
-                  "name": "913297c0120bcc3185c8",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Reason for Intentionally Left Blank"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "433dccedc380d3b6b099": {
-                  "name": "433dccedc380d3b6b099",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "SiteCountry"
-                    }
-                  },
-                  "howCreated": 1
-                }
-              }
-            },
-            "singleVisual": {
-              "visualType": "barChart",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD_Measure"
-                        }
-                      },
-                      "Property": "# Forms"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Study"
-                    }
-                  }
-                ]
-              },
-              "projections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Study"
-                    }
-                  }
-                ],
-                "Y": [
-                  {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD_Measure"
-                        }
-                      },
-                      "Property": "# Forms"
-                    }
-                  }
-                ],
-                "Series": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FOD"
-                        }
-                      },
-                      "Property": "Form Status"
-                    }
-                  }
-                ]
-              },
-              "parameters": {
-                "Category": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Navigation"
-                          }
-                        },
-                        "Property": "Navigation"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ],
-                "Y": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Calculation"
-                          }
-                        },
-                        "Property": "Calculation"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ],
-                "Series": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Color By"
-                          }
-                        },
-                        "Property": "Color By"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ]
-              }
-            }
-          },
           "96df73a175790949658e": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "fd16fc098748a01d010e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b0000e007ac37674e611": {
+            "singleVisual": {
+              "visualType": "shape",
               "objects": {}
             }
           }

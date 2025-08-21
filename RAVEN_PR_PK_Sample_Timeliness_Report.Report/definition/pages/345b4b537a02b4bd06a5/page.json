@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "345b4b537a02b4bd06a5",
   "displayName": "Listing",
   "displayOption": "FitToPage",
@@ -8,8 +8,110 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "37634b38be106e5037d1",
+        "name": "ca4caa064c39106a6d00",
         "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "denominator_country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "e922ee66628e42b00188",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "denominator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "c3b1afe0007755099025",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "Site Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "0113907bc0370e50b453",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "Country Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "ca68369c89beb7702439",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "numerator_country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d297759bdb5c0489e093",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "numerator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "37634b38be106e5037d1",
+        "ordinal": 6,
         "field": {
           "Column": {
             "Expression": {
@@ -26,7 +128,7 @@
       },
       {
         "name": "2a331a1f16e5829cac1d",
-        "ordinal": 1,
+        "ordinal": 7,
         "field": {
           "Column": {
             "Expression": {
@@ -43,7 +145,7 @@
       },
       {
         "name": "970344d89860b99e30bd",
-        "ordinal": 2,
+        "ordinal": 8,
         "field": {
           "Column": {
             "Expression": {
@@ -60,7 +162,7 @@
       },
       {
         "name": "3ed14d80b1151da9e9d6",
-        "ordinal": 3,
+        "ordinal": 9,
         "field": {
           "Column": {
             "Expression": {
@@ -77,7 +179,7 @@
       },
       {
         "name": "172715d79d01500d7aa5",
-        "ordinal": 4,
+        "ordinal": 10,
         "field": {
           "Column": {
             "Expression": {
@@ -94,7 +196,7 @@
       },
       {
         "name": "Filtera74bab87909a10a58bd1",
-        "ordinal": 5,
+        "ordinal": 11,
         "field": {
           "Column": {
             "Expression": {
@@ -111,7 +213,7 @@
       },
       {
         "name": "Filter8e2d7076e19a110367cb",
-        "ordinal": 6,
+        "ordinal": 12,
         "field": {
           "Column": {
             "Expression": {
@@ -128,7 +230,7 @@
       },
       {
         "name": "Filter15de108387010334b4d5",
-        "ordinal": 7,
+        "ordinal": 13,
         "field": {
           "Column": {
             "Expression": {
@@ -145,7 +247,7 @@
       },
       {
         "name": "Filterb31d70b79d41d19ecaa1",
-        "ordinal": 8,
+        "ordinal": 14,
         "field": {
           "Column": {
             "Expression": {
@@ -162,7 +264,7 @@
       },
       {
         "name": "Filter56804bdceb84eb429936",
-        "ordinal": 9,
+        "ordinal": 15,
         "field": {
           "Column": {
             "Expression": {
@@ -179,7 +281,7 @@
       },
       {
         "name": "Filter6e52bec968a0839070a3",
-        "ordinal": 10,
+        "ordinal": 16,
         "field": {
           "Column": {
             "Expression": {
@@ -352,6 +454,102 @@
               }
             },
             "Property": "Relative Time Difference (%)"
+          }
+        }
+      },
+      {
+        "name": "dfdb72942a8864b1ccb8",
+        "boundFilter": "d297759bdb5c0489e093",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "numerator"
+          }
+        }
+      },
+      {
+        "name": "c8abaa767ba9e3800676",
+        "boundFilter": "ca68369c89beb7702439",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "numerator_country"
+          }
+        }
+      },
+      {
+        "name": "e37370a6ea1770022537",
+        "boundFilter": "0113907bc0370e50b453",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "Country Risk Level"
+          }
+        }
+      },
+      {
+        "name": "c0f42f4d57558579d5c7",
+        "boundFilter": "c3b1afe0007755099025",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "Site Risk Level"
+          }
+        }
+      },
+      {
+        "name": "253bf221a526e307c030",
+        "boundFilter": "e922ee66628e42b00188",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "denominator"
+          }
+        }
+      },
+      {
+        "name": "c8d4e7cb6dbd292c1438",
+        "boundFilter": "ca4caa064c39106a6d00",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "denominator_country"
           }
         }
       }

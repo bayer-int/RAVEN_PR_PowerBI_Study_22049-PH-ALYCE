@@ -6,11 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["#Scr Completed","# Treated","pServerHostName","pStudyno","pHTTPPath","pCatalog","Domain Refresh Date All","pSchemaName","Domain Refresh Date","EC","Env","Inconsistency","Info","pReportVersion"]
+annotation PBI_QueryOrder = ["#Scr Completed","# Treated","pServerHostName","pStudyno","pHTTPPath","pCatalog","Domain Refresh Date All","pSchemaName","Domain Refresh Date","EC-old","Env","Inconsistency-old","Info-old","pReportVersion","EC","Inconsistency","Info"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBIDesktopVersion = 2.140.1577.0 (25.02)+00af0910c5ca19a229c472b0dfc17a2c488f6b0a
+annotation PBIDesktopVersion = 2.145.1457.0 (25.07)+6e87ffa743c5aa106a85a0b5e383d76d522045ba
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -20,12 +20,12 @@ ref table '#Scr Completed'
 ref table '# Treated'
 ref table 'Domain Refresh Date'
 ref table 'Domain Refresh Date All'
-ref table EC
 ref table Env
-ref table Info
-ref table Inconsistency
 ref table Parameter
 ref table pReportVersion
+ref table EC
+ref table Inconsistency
+ref table Info
 
 ref cultureInfo en-US
 

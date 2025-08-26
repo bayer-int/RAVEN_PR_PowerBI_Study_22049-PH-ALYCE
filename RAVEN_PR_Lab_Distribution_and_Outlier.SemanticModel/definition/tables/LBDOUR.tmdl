@@ -639,26 +639,6 @@ table LBDOUR
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Avg Upper Limit'
-		dataType: double
-		formatString: 0.0
-		sourceProviderType: decimal(21, 12)
-		lineageTag: 0b91a382-77a4-4b7d-b3c8-f3a4338c9da7
-		summarizeBy: none
-		sourceColumn: Avg Upper Limit
-
-		annotation SummarizationSetBy = User
-
-	column 'Avg Lower Limit'
-		dataType: double
-		formatString: 0.0
-		sourceProviderType: decimal(21, 12)
-		lineageTag: 4ce5818c-bc0c-478e-a2ea-3ca19bcb38eb
-		summarizeBy: none
-		sourceColumn: Avg Lower Limit
-
-		annotation SummarizationSetBy = User
-
 	column 'Reason Arm is Null'
 		dataType: string
 		sourceProviderType: nvarchar(65535)
@@ -809,8 +789,6 @@ table LBDOUR
 				        LBSTNRHI,
 				        LBCLSIG_DECODE as `Clinically Significant, Collected`,
 				        LBTOXGR AS `Standard Toxicity Grade`,
-				        LBSTNRHI_AVG as `Avg Upper Limit`,
-				        LBSTNRLO_AVG as `Avg Lower Limit`,
 				        Q1,
 				        Q3,
 				        Q1 -(Q3 - Q1) * 5 as `IQR * 5`,

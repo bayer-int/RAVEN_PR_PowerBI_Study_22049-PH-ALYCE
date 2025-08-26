@@ -7,7 +7,7 @@
     "z": 8000,
     "height": 352.99177735610374,
     "width": 832.28336495888686,
-    "tabOrder": 7000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -126,12 +126,11 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "LBSTRESN"
+                  "Property": "Results in Std Format_Derived (No Qualifiers)"
                 }
               },
-              "queryRef": "LBDOUR.LBSTRESN",
-              "nativeQueryRef": "Result in Standard Unit",
-              "displayName": "Result in Standard Unit"
+              "queryRef": "LBDOUR.Results in Std Format_Derived (No Qualifiers)",
+              "nativeQueryRef": "Results in Std Format_Derived (No Qualifiers)"
             }
           ]
         }
@@ -159,6 +158,13 @@
               }
             },
             "invertAxis": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -234,7 +240,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'IQR * 5'"
+                  "Value": "'5 IQR'"
                 }
               }
             },
@@ -333,7 +339,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'IQR * 5'"
+                  "Value": "'5 IQR'"
                 }
               }
             },
@@ -402,6 +408,19 @@
           },
           "selector": {
             "id": "3"
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "-15L"
+                }
+              }
+            }
           }
         }
       ]
@@ -493,6 +512,7 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -508,7 +528,6 @@
           }
         },
         "type": "Advanced",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -532,7 +551,7 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "d11d23650938e4d686cb",
+        "name": "17ace66c825598a34394",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -542,14 +561,48 @@
                     "Entity": "LBDOUR"
                   }
                 },
-                "Property": "UL LL Outlier Category"
+                "Property": "Clinically Significant, Collected"
               }
             },
             "Function": 3
           }
         },
         "type": "Advanced",
-        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "8b32c3b0ae60a854c71b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "Subject"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "3ea7c4cba6709773c733",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Results in Std Format_Derived (No Qualifiers)"
+          }
+        },
+        "type": "Advanced",
         "isHiddenInViewMode": true
       }
     ]

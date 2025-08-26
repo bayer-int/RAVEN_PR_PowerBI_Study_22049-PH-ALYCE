@@ -104,13 +104,6 @@ table Measure
 		formatString: 0
 		lineageTag: e150d19f-64e6-41f5-b77e-f2842b33f208
 
-	column 'Row ID Column' = ROWNUMBER(ORDERBY('LBDOUR'[Subject],DESC))
-		formatString: 0
-		lineageTag: 082000a1-1a48-4946-af7c-41054a498ef3
-		summarizeBy: sum
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Measure = m
 		mode: import
 		source =

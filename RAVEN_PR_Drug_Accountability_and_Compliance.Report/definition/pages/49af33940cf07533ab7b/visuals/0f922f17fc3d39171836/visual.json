@@ -6,8 +6,7 @@
     "y": 393,
     "z": 1000,
     "height": 327,
-    "width": 1277,
-    "tabOrder": 1000
+    "width": 1277
   },
   "visual": {
     "visualType": "tableEx",
@@ -243,6 +242,19 @@
               }
             },
             "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DA"
+                  }
+                },
+                "Property": "Dispense Date"
+              }
+            },
+            "direction": "Ascending"
           }
         ]
       }
@@ -289,6 +301,90 @@
           },
           "selector": {
             "metadata": "DA.Visit Level Categorization"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "133.5766943756525D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units that were expected to be taken"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "131.37501958958893D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units that were actually taken"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88.48373451143247D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Return Date - Dispense Date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.54545522226556D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units Dispensed"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.05965442188958D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units Returned"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.82954704113371D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units Lost"
           }
         }
       ],
@@ -540,7 +636,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Visit Level Compliance'"
+                  "Value": "'Visit Level Compliance Details'"
                 }
               }
             },

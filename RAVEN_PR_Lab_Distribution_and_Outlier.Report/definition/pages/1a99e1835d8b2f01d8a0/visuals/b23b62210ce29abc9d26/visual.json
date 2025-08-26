@@ -7,7 +7,7 @@
     "z": 7000,
     "height": 215.35736875395321,
     "width": 1280.8096141682479,
-    "tabOrder": 6000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "tableEx",
@@ -318,6 +318,20 @@
               "queryRef": "LBDOUR.LBSTRESC",
               "nativeQueryRef": "Character Result/Finding in Std Format",
               "displayName": "Character Result/Finding in Std Format"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "Results in Std Format_Derived (No Qualifiers)"
+                }
+              },
+              "queryRef": "LBDOUR.Results in Std Format_Derived (No Qualifiers)",
+              "nativeQueryRef": "Results in Std Format_Derived (No Qualifiers)1"
             },
             {
               "field": {
@@ -670,7 +684,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "115.46554380825793D"
+                  "Value": "138.08844482886354D"
                 }
               }
             }
@@ -733,6 +747,20 @@
           },
           "selector": {
             "metadata": "LBDOUR.Completion Status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123.57949597465816D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LBDOUR.Results in Std Format_Derived (No Qualifiers)"
           }
         }
       ],
@@ -1321,24 +1349,8 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "cf4743cb56278940ad10",
-        "ordinal": 30,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "UL LL Outlier Category"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "e46b498657392648d070",
+        "ordinal": 30,
         "field": {
           "Column": {
             "Expression": {
@@ -1354,6 +1366,7 @@
       },
       {
         "name": "ba85ebb76dc6919445ed",
+        "ordinal": 31,
         "field": {
           "Column": {
             "Expression": {
@@ -1362,6 +1375,22 @@
               }
             },
             "Property": "Avg Upper Limit"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b6747ab85813c1361e39",
+        "ordinal": 32,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Results in Std Format_Derived (No Qualifiers)"
           }
         },
         "type": "Advanced",

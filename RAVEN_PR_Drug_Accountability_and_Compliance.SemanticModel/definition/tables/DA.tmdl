@@ -226,15 +226,6 @@ table DA
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'SDTM Basic Violation'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: 1662b02e-0fc8-4450-a71b-3a2fa09f17ba
-		summarizeBy: none
-		sourceColumn: SDTM Basic Violation
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Visit Level Compliance %'
 		dataType: double
 		formatString: 0.0
@@ -402,7 +393,8 @@ table DA
 	column 'EDC Form Link'
 		dataType: string
 		sourceProviderType: nvarchar(65535)
-		lineageTag: eb650caa-d3e6-4a87-8310-a61a6984a9c8
+		lineageTag: 84fe505a-912c-4973-bb0f-1e7ca88b1db9
+		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: EDC Form Link
 
@@ -434,9 +426,9 @@ table DA
 				      from
 				        "&pSchemaName&"."&"v_csmm_ec
 				      WHERE
-				        ECCAT = 'STUDY INTERVENTION'
-				        --and ECDOSMOD IS null 
-				        and ECDOSFRQ is not null and ECDOSE is not null
+				        ECCAT = 'STUDY INTERVENTION' 
+				        --and ECDOSMOD IS null /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
+				        and ECDOSFRQ is not null and ECDOSE is not null 
 				    )
 				),
 				DA AS 
@@ -487,20 +479,19 @@ table DA
 				                  DISTINCT STUDYID,
 				                  SUBJECTNAME,
 				                  DASPID,
-				                  SUM(CASE WHEN DATESTCD = 'DISPAMT' THEN DASTRESN END) AS DISPAMT,
-				                  SUM(CASE WHEN DATESTCD = 'RETAMT' THEN DASTRESN END) AS RETAMT,
-				                  SUM(CASE WHEN DATESTCD = 'LOSTAMT' THEN DASTRESN END) AS LOSTAMT,
-				                  MAX(CASE WHEN DATESTCD = 'DISPAMT' THEN DA_IMPUTE END)AS DISPAMT_DATE,
-				                  MAX(CASE WHEN DATESTCD = 'RETAMT' THEN DA_IMPUTE END) AS RETAMT_DATE
+				                  --PARTC_DATE,  /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
+				                  SUM(CASE WHEN UPPER(DATESTCD) = 'DISPAMT' THEN DASTRESN END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS DISPAMT,
+				                  SUM(CASE WHEN UPPER(DATESTCD) = 'RETAMT' THEN DASTRESN END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS RETAMT,
+				                  SUM(CASE WHEN UPPER(DATESTCD) = 'LOSTAMT' THEN DASTRESN END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS LOSTAMT,
+				                  MAX(CASE WHEN UPPER(DATESTCD) = 'DISPAMT' THEN DA_IMPUTE END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS DISPAMT_DATE,
+				                  MAX(CASE WHEN UPPER(DATESTCD) = 'RETAMT' THEN DA_IMPUTE END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS RETAMT_DATE
 				                FROM
 				                  "&pSchemaName&"."&"v_csmm_da
 				                WHERE
-				                  DOMAIN_SOURCE = 'DA'
-				                GROUP BY 
-				                  STUDYID,
-				                  SUBJECTNAME,
-				                  DASPID
+				                  DOMAIN_SOURCE = 'DA' AND SDTM_BASIC_VIOLATION IS NULL
+				                  --AND PARTC_DATE IS NOT NULL /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
 				              )
+				            --WHERE DISPAMT_DATE >= PARTC_DATE  /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
 				          )
 				           ) DA
 				          LEFT JOIN EC ON DA.STUDYID = EC.STUDYID
@@ -518,14 +509,16 @@ table DA
 				    ARMNRS as `Reason Arm is Null`,
 				    ACTARM as `Actual Arm`,
 				    EDC_FORMlink as `EDC Form Link`,
-				    SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,
 				    SUBJECT_LOCKED as `Subject Locked`,
 				    DOMAIN_SOURCE as `Domain Source`,
+				    --PARTC_DATE,
 				    SCRFAILDT,
 				    ENRDDT,
 				    ENDTRTDT
 				  from
 				    "&pSchemaName&"."&"v_csmm_da
+				    WHERE SDTM_BASIC_VIOLATION IS NULL 
+				    --AND DATESTCD = 'DISPAMT' AND DA_IMPUTE >= PARTC_DATE  /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
 				),
 				SV AS (
 				  SELECT

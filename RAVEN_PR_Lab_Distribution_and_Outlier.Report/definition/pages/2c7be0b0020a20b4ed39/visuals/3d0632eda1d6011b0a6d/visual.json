@@ -6,7 +6,8 @@
     "y": 129.53826691967109,
     "z": 1000,
     "height": 591.01834282099935,
-    "width": 1280.8096141682479
+    "width": 1280.8096141682479,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "tableEx",
@@ -341,6 +342,20 @@
                       "Entity": "LBDOUR"
                     }
                   },
+                  "Property": "Results in Std Format_Derived (No Qualifiers)"
+                }
+              },
+              "queryRef": "LBDOUR.Results in Std Format_Derived (No Qualifiers)",
+              "nativeQueryRef": "Results in Std Format_Derived (No Qualifiers)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
                   "Property": "Planned Time Point Name"
                 }
               },
@@ -588,6 +603,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "Subject"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -702,6 +734,34 @@
           },
           "selector": {
             "metadata": "LBDOUR.EDC-specific test name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102.72156836662248D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LBDOUR.LBSTRESC"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.12211109541843D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LBDOUR.Results in Std Format_Derived (No Qualifiers)"
           }
         }
       ],
@@ -1492,6 +1552,21 @@
           }
         },
         "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "687327f43ac367c13208",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Results in Std Format_Derived (No Qualifiers)"
+          }
+        },
+        "type": "Advanced",
         "isHiddenInViewMode": true
       }
     ],

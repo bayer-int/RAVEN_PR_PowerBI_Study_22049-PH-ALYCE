@@ -1,9 +1,10 @@
 table Inconsistency
-	lineageTag: edd201cf-396d-4402-a73e-890d10a728cf
+	lineageTag: f8425120-0374-49d7-83d6-16d9598f8427
 
 	column Subject
 		dataType: string
-		lineageTag: ed927f2e-3804-4621-9402-56b8abb7af2d
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 80302737-5cf9-494b-93c9-273d711112e8
 		summarizeBy: none
 		sourceColumn: Subject
 
@@ -11,7 +12,8 @@ table Inconsistency
 
 	column Study
 		dataType: string
-		lineageTag: 1ab481b3-d11f-4626-9372-7059b80b0d5e
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bbc02d09-cc66-4b0b-8a42-9ae6a29f2553
 		summarizeBy: none
 		sourceColumn: Study
 
@@ -19,7 +21,8 @@ table Inconsistency
 
 	column Country
 		dataType: string
-		lineageTag: c5228b61-5841-4bc4-8d66-d4d0f87988bd
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 58fbca07-a5ea-494c-ba08-6f9a6d557589
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -27,7 +30,8 @@ table Inconsistency
 
 	column Site
 		dataType: string
-		lineageTag: c20781be-d1af-4b1a-8d42-e96c9f008009
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3d33be6e-63c6-4b4f-a166-a905e6366b26
 		summarizeBy: none
 		sourceColumn: Site
 
@@ -35,7 +39,8 @@ table Inconsistency
 
 	column SiteCountry
 		dataType: string
-		lineageTag: fa98bdfc-5fae-4609-b03f-edd30c49883e
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 80b2f381-9d26-490c-b292-fa626c1654d2
 		summarizeBy: none
 		sourceColumn: SiteCountry
 
@@ -43,7 +48,8 @@ table Inconsistency
 
 	column 'Scheduled  time point'
 		dataType: string
-		lineageTag: 5108f104-ab42-4021-ab7e-3ddd4474f8c0
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6d30e7f3-cddf-447f-aa15-84b336ba33cf
 		summarizeBy: none
 		sourceColumn: Scheduled  time point
 
@@ -52,23 +58,35 @@ table Inconsistency
 	column 'Scheduled Dose'
 		dataType: int64
 		formatString: 0
-		lineageTag: 073c1643-867b-446d-8a67-482f6cb6099b
-		summarizeBy: none
+		sourceProviderType: int
+		lineageTag: d53d3691-1796-44b9-97d4-137f8c1761a1
+		summarizeBy: sum
 		sourceColumn: Scheduled Dose
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column 'Scheduled Dose Unit'
 		dataType: string
-		lineageTag: 6e56f042-4df9-4de5-ad83-48c54e6653f3
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 44a21759-f1b5-4b12-90b2-337372594cfc
 		summarizeBy: none
 		sourceColumn: Scheduled Dose Unit
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Scheduled Dose and Unit'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b459ce4b-11f4-463e-a8a0-14a1ce4f75c7
+		summarizeBy: none
+		sourceColumn: Scheduled Dose and Unit
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Scheduled Frequency'
 		dataType: string
-		lineageTag: 87690bda-f486-41b3-95f3-1e39354faa22
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 970ea0cd-1952-4e07-b141-0b29202a1557
 		summarizeBy: none
 		sourceColumn: Scheduled Frequency
 
@@ -76,33 +94,28 @@ table Inconsistency
 
 	column 'Scheduled Treatment Start Date'
 		dataType: dateTime
-		formatString: mm/dd/yyyy
-		lineageTag: 7c96cea1-f055-4eb5-ae1d-7958cbffe0b5
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 2dea17a2-af16-4a56-84d6-4d58862766ce
 		summarizeBy: none
 		sourceColumn: Scheduled Treatment Start Date
 
-		changedProperty = DataType
-
 		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
-		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column 'Scheduled Treatment End Date'
 		dataType: dateTime
-		formatString: mm/dd/yyyy
-		lineageTag: 3f11ede0-9438-4e5c-8f63-ae6eda06203f
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: d0e8729d-6b1d-47b8-90e9-402c5abe152a
 		summarizeBy: none
 		sourceColumn: Scheduled Treatment End Date
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isDateTimeCustom":true}
-
 	column 'Scheduled Visit'
 		dataType: string
-		lineageTag: 5939488c-a6fe-4c4f-9422-4bb17f892c59
+		sourceProviderType: nvarchar(65535)
+		lineageTag: deef7b2a-be8f-4338-8edd-0dcfa6b7a5bd
 		summarizeBy: none
 		sourceColumn: Scheduled Visit
 
@@ -110,17 +123,19 @@ table Inconsistency
 
 	column 'Scheduled Visit Number'
 		dataType: double
-		lineageTag: 6b9fbf08-718c-4973-9753-da6d89df9996
-		summarizeBy: none
+		sourceProviderType: double
+		lineageTag: 87803c71-618a-4235-a35c-7971e7688245
+		summarizeBy: sum
 		sourceColumn: Scheduled Visit Number
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Scheduled Mood'
 		dataType: string
-		lineageTag: 1cc2763f-7167-40e1-9796-555256037d90
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 63f8c20c-65be-4e80-92fb-5daec75e7e4d
 		summarizeBy: none
 		sourceColumn: Scheduled Mood
 
@@ -128,7 +143,8 @@ table Inconsistency
 
 	column 'Scheduled DOSMOD'
 		dataType: string
-		lineageTag: d7be0576-bb8f-4669-bcf7-09d2274ab214
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a04d3105-8bde-4940-8e26-40d97a0ed6e8
 		summarizeBy: none
 		sourceColumn: Scheduled DOSMOD
 
@@ -136,7 +152,8 @@ table Inconsistency
 
 	column 'Performed time point'
 		dataType: string
-		lineageTag: 98ef98f8-e847-4ae0-a214-ce92c3421ae9
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d49708ff-fecb-41b1-b62b-c9b9b4562e51
 		summarizeBy: none
 		sourceColumn: Performed time point
 
@@ -145,23 +162,35 @@ table Inconsistency
 	column 'Performed Dose'
 		dataType: int64
 		formatString: 0
-		lineageTag: 241aec5a-62fb-433f-9a42-d8acf4ddd848
-		summarizeBy: none
+		sourceProviderType: int
+		lineageTag: da7af217-a241-4c72-b47e-3923d5a03d5b
+		summarizeBy: sum
 		sourceColumn: Performed Dose
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column 'Performed Dose Unit'
 		dataType: string
-		lineageTag: 9a5c5410-5dd8-41b8-b207-7e8942f9cecb
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fe806cf9-f2b9-4263-825e-4a518f6ee487
 		summarizeBy: none
 		sourceColumn: Performed Dose Unit
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Performed Dose and Unit'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 714e6e29-2a23-4548-a860-09b5988c9d20
+		summarizeBy: none
+		sourceColumn: Performed Dose and Unit
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Performed Frequency'
 		dataType: string
-		lineageTag: 9dfeda27-6169-4206-9d18-dce565b92fc8
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3f1e9b74-5edc-41fa-bfe7-57ab7bd8968e
 		summarizeBy: none
 		sourceColumn: Performed Frequency
 
@@ -170,7 +199,8 @@ table Inconsistency
 	column 'Performed Treatment Start Date'
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: d2cb1da2-b2e5-4d99-b67d-cad39cf0a719
+		sourceProviderType: datetime2
+		lineageTag: 88e5cd29-580c-4ce7-8257-1bd076d2ed3a
 		summarizeBy: none
 		sourceColumn: Performed Treatment Start Date
 
@@ -179,7 +209,8 @@ table Inconsistency
 	column 'Performed Treatment End Date'
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: db5f7029-16a6-4185-a3be-ad4828974a68
+		sourceProviderType: datetime2
+		lineageTag: 6bd27cc9-f1a2-4e9a-a1b1-af853281571c
 		summarizeBy: none
 		sourceColumn: Performed Treatment End Date
 
@@ -187,7 +218,8 @@ table Inconsistency
 
 	column 'Performed Visit'
 		dataType: string
-		lineageTag: bfafb7c7-a8a5-4307-8075-f6e086c775aa
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6262b598-8d4b-4252-87b5-c9aaa85fa2e7
 		summarizeBy: none
 		sourceColumn: Performed Visit
 
@@ -195,17 +227,19 @@ table Inconsistency
 
 	column 'Performed Visit Number'
 		dataType: double
-		lineageTag: c9d3bba0-55be-4179-acd7-a20702a6720b
-		summarizeBy: none
+		sourceProviderType: double
+		lineageTag: d225f874-ee21-442c-b9f5-1a695343d62c
+		summarizeBy: sum
 		sourceColumn: Performed Visit Number
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Performed Mood'
 		dataType: string
-		lineageTag: fa9bea56-884b-489a-a909-e7c873739b0a
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bd0b97ec-ce50-496a-9246-48c8ab39dda5
 		summarizeBy: none
 		sourceColumn: Performed Mood
 
@@ -213,7 +247,8 @@ table Inconsistency
 
 	column 'Performed DOSMOD'
 		dataType: string
-		lineageTag: c7af1ece-db39-4b31-840e-effcd3b80ce6
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 42ce59fa-8657-470b-a17e-dac330c1622d
 		summarizeBy: none
 		sourceColumn: Performed DOSMOD
 
@@ -221,30 +256,15 @@ table Inconsistency
 
 	column Message
 		dataType: string
-		lineageTag: 7968762e-4caf-4108-a45a-8d1a869e70b6
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5ec1332e-0572-4410-ad6a-ba24f9f5417f
 		summarizeBy: none
 		sourceColumn: Message
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Scheduled Dose and Unit'
-		dataType: string
-		lineageTag: f89d4f99-f96f-425e-ab80-566240b8039c
-		summarizeBy: none
-		sourceColumn: Scheduled Dose and Unit
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Performed Dose and Unit'
-		dataType: string
-		lineageTag: 474ca197-2cf6-48e9-901f-c55460981528
-		summarizeBy: none
-		sourceColumn: Performed Dose and Unit
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Inconsistency = m
-		mode: import
+		mode: directQuery
 		source =
 				let
 				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery=null]){[Name=pCatalog,Kind="Database"]}[Data], "--SIM Dose Modification Inconsistencies Page Query#(lf)#(lf)/*--------------------------------------------------------------#(lf)Report Name: Study Intervention Modifications #(lf)Purpose: The purpose of this code is to fetch data from v_csmm_ec to present in Study Intervention Modifications dashboard on Dose Modification Inconsistencies page#(lf)Programmer: Sonika Garg (EFKQB) #(lf)Version: 0.1 #(lf)Date: 15Apr2025#(lf)Notes: We are using WITH clause #(lf)--------------------------------------------------------------*/#(lf)WITH EC AS (#(lf)#(tab)SELECT#(tab)#(tab)#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(lf)#(tab)#(tab)STUDYID Study,#(lf)#(tab)#(tab)COUNTRY Country,#(lf)#(tab)#(tab)SITENAME Site,#(lf)#(tab)#(tab)CONCAT(INITCAP(SITENAME),'-',INITCAP(COUNTRY)) as SiteCountry,#(lf)#(tab)#(tab)ECTPT,#(tab)#(tab)#(lf)        ECDOSE,#(lf)#(tab)#(tab)ECDOSU,#(lf)#(tab)#(tab)CONCAT(EC.ECDOSE,'-',EC.ECDOSU) ECDOSEUNIT,#(lf)#(tab)#(tab)ECDOSFRQ ECDOSFRQ,#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)ECST_IMPUTE ECST_IMPUTE,#(lf)#(tab)#(tab)ECEN_IMPUTE ECEN_IMPUTE,   #(tab)#(tab)#(lf)#(tab)#(tab)VISIT VISIT,#(lf)#(tab)#(tab)VISITNUM VISITNUM,#(lf)        ECMOOD,#(lf)#(tab)#(tab)ECDOSMOD#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC#(lf)#(tab)WHERE UPPER(ECCAT) IN ('STUDY DRUG EXPOSURE', 'STUDY INTERVENTION')#(lf)#(tab)AND  UPPER(ECMOOD)='SCHEDULED'#(lf)#(tab)AND SCRFLNY is null),#(lf)EC1 AS (#(lf)#(tab)SELECT#(tab)#(tab)#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(lf)#(tab)#(tab)STUDYID Study,#(lf)#(tab)#(tab)COUNTRY Country,#(lf)#(tab)#(tab)SITENAME Site,#(lf)#(tab)#(tab)CONCAT(INITCAP(SITENAME),'-',INITCAP(COUNTRY)) as SiteCountry,#(lf)#(tab)#(tab)ECTPT,#(tab)#(tab)#(lf)        ECDOSE,#(lf)#(tab)#(tab)ECDOSU,#(lf)#(tab)#(tab)CONCAT(EC.ECDOSE,'-',EC.ECDOSU) ECDOSEUNIT,#(lf)#(tab)#(tab)ECDOSFRQ ECDOSFRQ,#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)ECST_IMPUTE ECST_IMPUTE,#(lf)#(tab)#(tab)ECEN_IMPUTE ECEN_IMPUTE,   #(tab)#(tab)#(lf)#(tab)#(tab)VISIT VISIT,#(lf)#(tab)#(tab)VISITNUM VISITNUM,#(lf)        ECMOOD,#(lf)#(tab)#(tab)ECDOSMOD#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC#(lf)#(tab)WHERE UPPER(ECCAT) IN ('STUDY DRUG EXPOSURE', 'STUDY INTERVENTION')#(lf)#(tab)AND  UPPER(ECMOOD)='PERFORMED'#(lf)#(tab)AND SCRFLNY is null)#(tab)#(lf)-- Main Query Starts from here#(tab)#(tab)#(tab)#(lf)SELECT #(lf)        EC.Subject,#(lf)#(tab)#(tab)EC.Study,#(lf)#(tab)#(tab)EC.Country,#(lf)#(tab)#(tab)EC.Site,#(lf)#(tab)#(tab)EC.SiteCountry,#(lf)#(tab)#(tab)EC.ECTPT `Scheduled  time point`,#(tab)#(tab)#(lf)        EC.ECDOSE `Scheduled Dose`,#(lf)#(tab)#(tab)EC.ECDOSU `Scheduled Dose Unit`,#(lf)#(tab)#(tab)EC.ECDOSEUNIT `Scheduled Dose and Unit`,#(lf)#(tab)#(tab)EC.ECDOSFRQ `Scheduled Frequency`,#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)EC.ECST_IMPUTE `Scheduled Treatment Start Date`,#(lf)#(tab)#(tab)EC.ECEN_IMPUTE `Scheduled Treatment End Date`,   #(tab)#(tab)#(lf)#(tab)#(tab)EC.VISIT `Scheduled Visit`,#(lf)#(tab)#(tab)EC.VISITNUM `Scheduled Visit Number`,#(lf)        EC.ECMOOD `Scheduled Mood`,#(lf)        EC.ECDOSMOD `Scheduled DOSMOD`,#(lf)#(tab)#(tab)EC1.ECTPT `Performed time point`,#(tab)#(tab)#(lf)        EC1.ECDOSE `Performed Dose`,#(lf)#(tab)#(tab)EC1.ECDOSU `Performed Dose Unit`,#(lf)#(tab)#(tab)EC1.ECDOSEUNIT `Performed Dose and Unit`,#(lf)#(tab)#(tab)EC1.ECDOSFRQ `Performed Frequency`,#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)EC1.ECST_IMPUTE `Performed Treatment Start Date`,#(lf)#(tab)#(tab)EC1.ECEN_IMPUTE `Performed Treatment End Date`,   #(tab)#(tab)#(lf)#(tab)#(tab)EC1.VISIT `Performed Visit`,#(lf)#(tab)#(tab)EC1.VISITNUM `Performed Visit Number`,#(lf)        EC1.ECMOOD `Performed Mood`,#(lf)#(tab)#(tab)#(tab)#(tab)EC1.ECDOSMOD `Performed DOSMOD`,#(lf)#(tab)#(tab)case #(lf)#(tab)#(tab)when EC.ECDOSEUNIT = EC1.ECDOSEUNIT AND EC.ECDOSFRQ = EC1.ECDOSFRQ and UPPER(EC.ECDOSMOD) != 'NONE' and UPPER(EC1.ECDOSMOD) != 'NONE' then #(lf)#(tab)#(tab)     'Dose Modification is not None but Scheduled Dose and Frequency are equal to Performed Dose and Frequency'#(lf)#(tab)#(tab)when EC.ECDOSEUNIT != EC1.ECDOSEUNIT AND UPPER(EC.ECDOSMOD) = 'NONE' and UPPER(EC1.ECDOSMOD)='NONE' then#(lf)#(tab)#(tab)     'Dose Modification is None but Scheduled and Performed Dose are different'#(lf)#(tab)#(tab)when EC.ECDOSFRQ != EC1.ECDOSFRQ AND UPPER(EC.ECDOSMOD) = 'NONE' and UPPER(EC1.ECDOSMOD)='NONE' then#(lf)#(tab)#(tab)     'Dose Modification is None but Scheduled and Performed Frequency are different'#(lf)#(tab)#(tab)when EC.ECDOSE IS NULL or EC1.ECDOSE IS NULL then #(lf)             'Dose is missing'#(lf)        when (EC.ECDOSFRQ is NULL AND UPPER(EC.ECDOSMOD) != 'DRUG INTERRUPTED') OR (EC1.ECDOSFRQ IS NULL AND UPPER(EC1.ECDOSMOD) != 'DRUG INTERRUPTED') then#(lf)             'Frequency is missing'#(lf)        else 'Other'#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)end as Message#(lf)FROM EC JOIN EC1#(lf)ON EC.Subject = EC1.Subject#(lf)AND EC.Visit = EC1.VISIT#(lf)#(lf)AND EC.ECST_IMPUTE=EC1.ECST_IMPUTE", null, [EnableFolding=true])

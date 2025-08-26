@@ -34,6 +34,30 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "OSRL_source"
+                        }
+                      },
+                      "Property": "flag"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(OSRL_source.flag)",
+              "nativeQueryRef": "Risk",
+              "displayName": "Risk"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {

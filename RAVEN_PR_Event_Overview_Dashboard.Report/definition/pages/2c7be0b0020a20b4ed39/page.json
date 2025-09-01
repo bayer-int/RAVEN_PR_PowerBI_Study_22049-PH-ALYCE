@@ -1,0 +1,243 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "2c7be0b0020a20b4ed39",
+  "displayName": "Listing",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "424130ff1e334e23b820",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b0b407d29e9dd3e5f771",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Site"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "282505061e6373745512",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "7c592598ad98e8f5b21a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Event"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "f4f07f44a3379e085ea6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "SiteCountry"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "4e94cd289207671b015a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Event Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "dc604fea142037bde986",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Scheduled Window Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "97027eb054c19e25adfa",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "ca6b8e94dd28ce270b38",
+        "boundFilter": "424130ff1e334e23b820",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Country"
+          }
+        }
+      },
+      {
+        "name": "25f0a93762c7a9a21835",
+        "boundFilter": "b0b407d29e9dd3e5f771",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Site"
+          }
+        }
+      },
+      {
+        "name": "7a89dc65c2c8be228239",
+        "boundFilter": "282505061e6373745512",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Subject"
+          }
+        }
+      },
+      {
+        "name": "783a3621e8e363cb744b",
+        "boundFilter": "7c592598ad98e8f5b21a",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Event"
+          }
+        }
+      },
+      {
+        "name": "8a94f941567a83708476",
+        "boundFilter": "f4f07f44a3379e085ea6",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "SiteCountry"
+          }
+        }
+      },
+      {
+        "name": "b1058d421e5767b0cee3",
+        "boundFilter": "4e94cd289207671b015a",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Event Status"
+          }
+        }
+      },
+      {
+        "name": "2df8ec98a86782c54108",
+        "boundFilter": "dc604fea142037bde986",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "EOD"
+              }
+            },
+            "Property": "Scheduled Window Status"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "185L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

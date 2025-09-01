@@ -1,21 +1,9 @@
 table LBDOUR
 	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
 
-	measure 'Dynamic Title Analysis #' =
-			
-			VAR C = IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {0}),"# Results in Standard Unit per IQR Outlier Category",IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {1}),"# Results in Standard Unit per UL LL Outlier Category"))
-			RETURN C
-		lineageTag: 7cc49325-a3ea-4b34-80b6-88e4a9a6ec36
-
-	measure 'Dynamic Title Analysis %' =
-			
-			VAR C = IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {0}),"% Results in Standard Unit per IQR Outlier Category",IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {1}),"% Results in Standard Unit per UL LL Outlier Category"))
-			RETURN C
-		lineageTag: 1d70a569-a85f-4cb8-b749-ea52a1bd0a27
-
 	column lborres
 		dataType: double
-		formatString: 0
+		formatString: 0.0
 		sourceProviderType: nvarchar(65535)
 		lineageTag: 90f7b0db-341d-4943-830f-e70ab5d50be7
 		summarizeBy: none
@@ -24,8 +12,6 @@ table LBDOUR
 		changedProperty = DataType
 
 		annotation SummarizationSetBy = User
-
-		annotation PBI_FormatHint = {"isDecimal":true}
 
 	column lborresu
 		dataType: string
@@ -57,14 +43,13 @@ table LBDOUR
 
 	column LBSTNRLO
 		dataType: double
+		formatString: 0.0
 		sourceProviderType: decimal(17, 8)
 		lineageTag: 0bdbd90a-eabb-4d56-9818-3af66ed3b655
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: LBSTNRLO
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation SummarizationSetBy = User
 
 	column LBSTNRHI
 		dataType: string
@@ -80,24 +65,24 @@ table LBDOUR
 		formatString: 0.0
 		sourceProviderType: nvarchar(65535)
 		lineageTag: 03e3d485-066e-4555-9a2b-383699a10ec7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: LBORNRLO
 
 		changedProperty = DataType
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column LBORNRHI
 		dataType: double
 		formatString: 0.0
 		sourceProviderType: nvarchar(65535)
 		lineageTag: a0e7df05-9fd2-4e37-85ae-57c9f6cdb9fc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: LBORNRHI
 
 		changedProperty = DataType
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column LBSTRESC
 		dataType: string
@@ -194,10 +179,10 @@ table LBDOUR
 		formatString: 0
 		sourceProviderType: double
 		lineageTag: e4a16ff4-96ea-4d6b-a647-ebe0a13bce77
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Visit Number
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Visit
 		dataType: string
@@ -231,10 +216,10 @@ table LBDOUR
 		formatString: 0
 		sourceProviderType: int
 		lineageTag: 37574275-c625-43fb-900b-4e0fda272ca8
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Study Day of Start of H.E.
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Completion Status'
 		dataType: string
@@ -395,10 +380,10 @@ table LBDOUR
 		dataType: int64
 		sourceProviderType: int
 		lineageTag: 59c3e433-22c2-4fef-aa9b-e53c8e4fa737
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Site Total Extreme Outliers
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -406,10 +391,10 @@ table LBDOUR
 		dataType: int64
 		sourceProviderType: int
 		lineageTag: 3cd8aabd-4ad4-4f5d-8e13-6c290aae1d14
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Country Total Extreme Outliers
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -549,10 +534,10 @@ table LBDOUR
 		formatString: 0
 		sourceProviderType: int
 		lineageTag: 1e1536b8-4300-433e-b331-85516fa6293a
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: Row ID
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Reported Test Type'
 		dataType: string
@@ -563,21 +548,14 @@ table LBDOUR
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Row ID Column2'
-		type: calculated
-		lineageTag: 80a79bf8-741c-4e4d-a96a-396429f8b393
-		summarizeBy: sum
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Site Metric'
 		dataType: double
 		sourceProviderType: double
 		lineageTag: c2b82fbf-cfbd-410f-9a19-be55918b29e1
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Site Metric
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -585,10 +563,10 @@ table LBDOUR
 		dataType: double
 		sourceProviderType: double
 		lineageTag: cede862a-a959-4dfc-8009-eb96129b9c79
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Country Metric
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -606,30 +584,30 @@ table LBDOUR
 		formatString: 0
 		sourceProviderType: int
 		lineageTag: 5a42b6af-3845-49b6-a483-1a5b2642098b
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: FLAG_SORT_site
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column FLAG_SORT_country
 		dataType: int64
 		formatString: 0
 		sourceProviderType: int
 		lineageTag: dbab9e12-36fc-4c5d-925b-9c02a2355a1a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: FLAG_SORT_country
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column IQR_OUTLIER_ORDER
 		dataType: int64
 		formatString: 0
 		sourceProviderType: int
 		lineageTag: 426352d1-1b23-4f1b-b6a0-db66ef5e0922
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: IQR_OUTLIER_ORDER
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Clinically Significant, Collected'
 		dataType: string
@@ -660,28 +638,6 @@ table LBDOUR
 		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
-
-	column 'Avg Upper Limit'
-		dataType: double
-		sourceProviderType: decimal(21, 12)
-		lineageTag: 0b91a382-77a4-4b7d-b3c8-f3a4338c9da7
-		summarizeBy: sum
-		sourceColumn: Avg Upper Limit
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'Avg Lower Limit'
-		dataType: double
-		sourceProviderType: decimal(21, 12)
-		lineageTag: 4ce5818c-bc0c-478e-a2ea-3ca19bcb38eb
-		summarizeBy: sum
-		sourceColumn: Avg Lower Limit
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Reason Arm is Null'
 		dataType: string
@@ -745,25 +701,6 @@ table LBDOUR
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'UL LL Outlier Category'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: d1d8d13a-7095-449a-a077-843cb09f886d
-		summarizeBy: none
-		sourceColumn: UL LL Outlier Category
-
-		annotation SummarizationSetBy = Automatic
-
-	column LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER
-		dataType: int64
-		formatString: 0
-		sourceProviderType: int
-		lineageTag: c6917602-8790-47f6-8849-7a8c8e1fb234
-		summarizeBy: sum
-		sourceColumn: LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER
-
-		annotation SummarizationSetBy = Automatic
-
 	column SiteName
 		dataType: string
 		sourceProviderType: nvarchar(65535)
@@ -773,16 +710,15 @@ table LBDOUR
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Derived LBSTRESC'
+	column 'Results in Std Format_Derived (No Qualifiers)'
 		dataType: double
+		formatString: 0.0
 		sourceProviderType: double
-		lineageTag: 487b0895-1aaf-4ec6-8ef3-f5238761b535
+		lineageTag: a9bbf773-f59d-4cc5-baef-e3c49723ab78
 		summarizeBy: none
-		sourceColumn: Derived LBSTRESC
+		sourceColumn: Results in Std Format_Derived (No Qualifiers)
 
 		annotation SummarizationSetBy = User
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition LBDOUR = m
 		mode: directQuery
@@ -853,15 +789,11 @@ table LBDOUR
 				        LBSTNRHI,
 				        LBCLSIG_DECODE as `Clinically Significant, Collected`,
 				        LBTOXGR AS `Standard Toxicity Grade`,
-				        LBSTNRHI_AVG as `Avg Upper Limit`,
-				        LBSTNRLO_AVG as `Avg Lower Limit`,
-				        lb.LBSTNRHILO_AVG_OUTLIER_CATEGORY as `UL LL Outlier Category`,
-				        lb.LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER,
 				        Q1,
 				        Q3,
 				        Q1 -(Q3 - Q1) * 5 as `IQR * 5`,
 				        Q3 +(Q3 - Q1) * 5 AS `IQR * 5 Upper`,
-				        AVAL AS `Derived LBSTRESC`
+				        lb.LBSTRES_D AS `Results in Std Format_Derived (No Qualifiers)`
 				      from
 				        "&pSchemaName&"."&"v_csmm_lb lb
 				    ) lb

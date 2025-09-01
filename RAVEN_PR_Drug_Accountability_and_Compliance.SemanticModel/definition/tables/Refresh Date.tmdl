@@ -12,7 +12,7 @@ table 'Refresh Date'
 
 	column 'Latest FORM Update date'
 		dataType: dateTime
-		formatString: General Date
+		formatString: yyyy-mm-dd hh:nn:ss
 		sourceProviderType: datetime2
 		lineageTag: 191ded9b-1d06-42b4-9190-38831fc58bf3
 		summarizeBy: none
@@ -20,15 +20,19 @@ table 'Refresh Date'
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	column 'Latest Full Data Refresh Timestamp'
 		dataType: dateTime
-		formatString: General Date
+		formatString: yyyy-mm-dd hh:nn:ss
 		sourceProviderType: datetime2
 		lineageTag: df89a0f8-8d94-4cd0-8a4c-a96f5a035241
 		summarizeBy: none
 		sourceColumn: Latest Full Data Refresh Timestamp
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	partition 'Refresh Date' = m
 		mode: directQuery

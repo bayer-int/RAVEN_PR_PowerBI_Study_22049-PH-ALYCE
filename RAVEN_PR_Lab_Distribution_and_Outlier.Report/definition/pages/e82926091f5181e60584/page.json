@@ -8,56 +8,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "d7d1a577b6c324eb2b92",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "Derived LBSTRESC"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "l",
-              "Entity": "LBDOUR",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 0,
-                  "Left": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "l"
-                        }
-                      },
-                      "Property": "Derived LBSTRESC"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "null"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "cc78e9da5757b4041890",
         "field": {
           "Column": {
@@ -101,6 +51,56 @@
                           "Value": "null"
                         }
                       }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "836498e46dd4bb500da8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Results in Std Format_Derived (No Qualifiers)"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "l",
+              "Entity": "LBDOUR",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "l"
+                        }
+                      },
+                      "Property": "Results in Std Format_Derived (No Qualifiers)"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "null"
                     }
                   }
                 }

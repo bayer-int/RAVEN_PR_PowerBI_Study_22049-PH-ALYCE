@@ -6,7 +6,8 @@
     "y": 129.53826691967109,
     "z": 1000,
     "height": 591.01834282099935,
-    "width": 1280.8096141682479
+    "width": 1280.8096141682479,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "tableEx",
@@ -298,40 +299,27 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "Avg Lower Limit"
-                }
-              },
-              "queryRef": "Sum(LBDOUR.Avg Lower Limit)",
-              "nativeQueryRef": "Avg Lower Limit"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Avg Upper Limit"
-                }
-              },
-              "queryRef": "Sum(LBDOUR.Avg Upper Limit)",
-              "nativeQueryRef": "Avg Upper Limit"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
                   "Property": "LBSTRESC"
                 }
               },
               "queryRef": "LBDOUR.LBSTRESC",
               "nativeQueryRef": "Character Result/Finding in Std Format",
               "displayName": "Character Result/Finding in Std Format"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "Results in Std Format_Derived (No Qualifiers)"
+                }
+              },
+              "queryRef": "LBDOUR.Results in Std Format_Derived (No Qualifiers)",
+              "nativeQueryRef": "Result in Standard Unit (Qualifier removed)",
+              "displayName": "Result in Standard Unit (Qualifier removed)"
             },
             {
               "field": {
@@ -588,6 +576,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "Subject"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -702,6 +707,34 @@
           },
           "selector": {
             "metadata": "LBDOUR.EDC-specific test name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102.72156836662248D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LBDOUR.LBSTRESC"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.12211109541843D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LBDOUR.Results in Std Format_Derived (No Qualifiers)"
           }
         }
       ],
@@ -1447,40 +1480,8 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "f8505c32be6a9aed0710",
-        "ordinal": 38,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "Avg Lower Limit"
-          }
-        },
-        "type": "Advanced",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "b0efc3413031762467b2",
-        "ordinal": 39,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "Avg Upper Limit"
-          }
-        },
-        "type": "Advanced",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "9af72ba2143c00b4e6aa",
-        "ordinal": 40,
+        "ordinal": 38,
         "field": {
           "Column": {
             "Expression": {
@@ -1492,6 +1493,22 @@
           }
         },
         "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "687327f43ac367c13208",
+        "ordinal": 39,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Results in Std Format_Derived (No Qualifiers)"
+          }
+        },
+        "type": "Advanced",
         "isHiddenInViewMode": true
       }
     ],

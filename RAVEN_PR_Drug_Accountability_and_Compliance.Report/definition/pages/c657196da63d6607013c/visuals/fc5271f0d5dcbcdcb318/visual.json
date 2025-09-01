@@ -6,7 +6,8 @@
     "y": 97.153700189753323,
     "z": 0,
     "height": 621.78368121442122,
-    "width": 1275.9519291587603
+    "width": 1275.9519291587603,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -70,20 +71,6 @@
               },
               "queryRef": "DA.Subject",
               "nativeQueryRef": "Subject"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DA"
-                    }
-                  },
-                  "Property": "Domain Source"
-                }
-              },
-              "queryRef": "DA.Domain Source",
-              "nativeQueryRef": "Domain Source"
             },
             {
               "field": {
@@ -247,6 +234,34 @@
                       "Entity": "DA"
                     }
                   },
+                  "Property": "Treatment Period Compliance %"
+                }
+              },
+              "queryRef": "DA.Treatment Period Compliance %",
+              "nativeQueryRef": "Treatment Period Compliance %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DA"
+                    }
+                  },
+                  "Property": "Treatment Period Categorization"
+                }
+              },
+              "queryRef": "DA.Treatment Period Categorization",
+              "nativeQueryRef": "Treatment Period Categorization"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DA"
+                    }
+                  },
                   "Property": "Warning"
                 }
               },
@@ -331,6 +346,20 @@
                       "Entity": "DA"
                     }
                   },
+                  "Property": "Domain Source"
+                }
+              },
+              "queryRef": "DA.Domain Source",
+              "nativeQueryRef": "Domain Source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DA"
+                    }
+                  },
                   "Property": "EDC Form Link"
                 }
               },
@@ -354,6 +383,19 @@
               }
             },
             "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DA"
+                  }
+                },
+                "Property": "Dispense Date"
+              }
+            },
+            "direction": "Ascending"
           }
         ]
       }
@@ -372,6 +414,146 @@
           },
           "selector": {
             "metadata": "DA.Dispensing Visit Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.54544278294301D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units Dispensed"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.6022609163202D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units Returned"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.80113821465599D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units Lost"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.9479857031492D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Return Date - Dispense Date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136.60507527827508D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units that were expected to be taken"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "119.261386787696D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.# of Drug units that were actually taken"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "97.201687144241D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Visit Level Compliance %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "93.65910146383894D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Visit Level Categorization"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.37496862292284D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Treatment Period Compliance %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.8607769935719D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Treatment Period Categorization"
           }
         }
       ],
@@ -416,6 +598,34 @@
           },
           "selector": {
             "metadata": "DA.Subject Locked"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Visit Level Categorization"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DA.Treatment Period Categorization"
           }
         }
       ],
@@ -599,6 +809,176 @@
               }
             ],
             "metadata": "DA.Visit Level Categorization"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "DA"
+                                        }
+                                      },
+                                      "Property": "Treatment Period Categorization"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'>120 %'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#C51B7D'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "DA"
+                                        }
+                                      },
+                                      "Property": "Treatment Period Categorization"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'101-120 %'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#4D9221'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "DA"
+                                        }
+                                      },
+                                      "Property": "Treatment Period Categorization"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'80-100 %'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#4D9221'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "DA"
+                                        }
+                                      },
+                                      "Property": "Treatment Period Categorization"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'<80 %'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#C51B7D'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "DA.Treatment Period Categorization"
           }
         }
       ],
@@ -1124,6 +1504,36 @@
               }
             },
             "Property": "EDC Form Link"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "4b92230c40e56b908879",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DA"
+              }
+            },
+            "Property": "Treatment Period Compliance %"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "8546eb56c9e0410d585d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DA"
+              }
+            },
+            "Property": "Treatment Period Categorization"
           }
         },
         "type": "Categorical",

@@ -3,9 +3,7 @@
   "displayName": "Clear All",
   "name": "41f6aa1b7e4d8953d35a",
   "options": {
-    "targetVisualNames": [
-      "a495928a6fa417ac3a35"
-    ]
+    "targetVisualNames": []
   },
   "explorationState": {
     "version": "1.11",
@@ -416,11 +414,84 @@
             }
           },
           "howCreated": 1
+        },
+        {
+          "name": "4476ec3923dc0859c6ec",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Site Number"
+            }
+          },
+          "howCreated": 1
         }
       ]
     },
     "sections": {
       "9d476246576be30ce29c": {
+        "filters": {
+          "byName": {
+            "873b209995ce7dd9609f": {
+              "name": "873b209995ce7dd9609f",
+              "type": "Categorical",
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "q",
+                    "Entity": "QoR",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "q"
+                                }
+                              },
+                              "Property": "Domain Source"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QoR"
+                    }
+                  },
+                  "Property": "Domain Source"
+                }
+              },
+              "howCreated": 1
+            }
+          }
+        },
         "visualContainers": {
           "fe8e674f261a12261fd0": {
             "singleVisual": {
@@ -1656,7 +1727,24 @@
                   },
                   "howCreated": 1
                 }
-              }
+              },
+              "byExpr": [
+                {
+                  "name": "86952c20d6955d7612be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -1697,6 +1785,16 @@
                         }
                       },
                       "Property": "Study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
                     }
                   }
                 ],
@@ -3697,7 +3795,24 @@
                   },
                   "howCreated": 1
                 }
-              }
+              },
+              "byExpr": [
+                {
+                  "name": "f5dd516a2206ef3e0b39",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -3726,6 +3841,16 @@
                         }
                       },
                       "Property": "Study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
                     }
                   }
                 ],
@@ -3943,7 +4068,24 @@
                   },
                   "howCreated": 1
                 }
-              }
+              },
+              "byExpr": [
+                {
+                  "name": "98ad6a489e017194e4d8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -3984,6 +4126,16 @@
                         }
                       },
                       "Property": "Study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
                     }
                   }
                 ],
@@ -4213,7 +4365,24 @@
                   },
                   "howCreated": 1
                 }
-              }
+              },
+              "byExpr": [
+                {
+                  "name": "83a096a574314b31cf4a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -4254,6 +4423,16 @@
                         }
                       },
                       "Property": "Study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
                     }
                   }
                 ],
@@ -4762,7 +4941,24 @@
                   },
                   "howCreated": 1
                 }
-              }
+              },
+              "byExpr": [
+                {
+                  "name": "85091f21e4627e8fc9e4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -4803,6 +4999,16 @@
                         }
                       },
                       "Property": "Study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
                     }
                   }
                 ],
@@ -5413,7 +5619,24 @@
                   },
                   "howCreated": 1
                 }
-              }
+              },
+              "byExpr": [
+                {
+                  "name": "54e84b7aca7f78234e26",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -5457,6 +5680,16 @@
                         }
                       },
                       "Property": "Study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Subject Name"
                     }
                   }
                 ],
@@ -5514,7 +5747,7 @@
               "expanded": {
                 "expr": {
                   "Literal": {
-                    "Value": "false"
+                    "Value": "true"
                   }
                 }
               }

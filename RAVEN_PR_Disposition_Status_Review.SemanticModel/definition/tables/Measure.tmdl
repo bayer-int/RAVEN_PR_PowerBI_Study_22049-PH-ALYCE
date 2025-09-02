@@ -11,7 +11,7 @@ table Measure
 
 	measure '# Subjects Screen Failed' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('OEF'[Subject]),NOT(ISBLANK(OEF[SCRFAILDT])),ALL(OEF))
+			var a = CALCULATE(DISTINCTCOUNT('DSR'[Subject]),NOT(ISBLANK(DSR[SCRFAILDT])),ALL(DSR))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: 6f28e775-efe9-41ad-9d87-2e01979f6ad3
@@ -61,6 +61,13 @@ table Measure
 			RETURN IF(ISBLANK(a), 0, a)
 		formatString: 0
 		lineageTag: e84bdc5b-af79-4265-97b6-e60d89cff5f3
+
+	measure IRT_Participants =
+			var a = DISTINCTCOUNT(DSR[IRT Subject Name])
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: a7056a46-2cfb-464d-adf7-40b28dcfd5c8
 
 	partition Measure = m
 		mode: import

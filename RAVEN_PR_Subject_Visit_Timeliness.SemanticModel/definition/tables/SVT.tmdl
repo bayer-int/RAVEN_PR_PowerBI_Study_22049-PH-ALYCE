@@ -1,0 +1,523 @@
+table SVT
+	lineageTag: 2fdea759-3383-4544-81ec-e00fb165a7df
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ce5f90d0-26b1-4372-973c-b960d6ff7e50
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e0f01252-c74b-4bcd-b5b6-aa599efca853
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f97eea81-dc20-4aa4-a962-82e6d823d7bc
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 8b984316-299a-4486-a5d9-7670957460b7
+		summarizeBy: none
+		sourceColumn: Visit Number
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column 'Visit Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: aa21f299-8347-4771-abbe-9bfa64ebd329
+		summarizeBy: none
+		sourceColumn: Visit Name
+		sortByColumn: 'Visit Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Date'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a80b9e89-3d25-4137-b57a-5372f02062a1
+		summarizeBy: none
+		sourceColumn: Visit Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Day of Visit Relative to Baseline'
+		dataType: int64
+		sourceProviderType: double
+		lineageTag: f77a829f-0d16-46c0-adb0-060449a56bce
+		summarizeBy: none
+		sourceColumn: Actual Day of Visit Relative to Baseline
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Occurence of Planned Visit'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7e13eba5-d03c-4172-a996-b9ba6abc7e35
+		summarizeBy: none
+		sourceColumn: Occurence of Planned Visit
+		sortByColumn: svoccur_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Visit Did Not Occur'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 40cfb345-1a60-44d9-aa17-703a549c058f
+		summarizeBy: none
+		sourceColumn: Reason Visit Did Not Occur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SDTM Basic Violation'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fa33991a-2c36-46cf-b0ec-c3bbff5f30d5
+		summarizeBy: none
+		sourceColumn: SDTM Basic Violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Day of Visit'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4c985855-5b7a-4620-8f1c-48b62a7753b8
+		summarizeBy: none
+		sourceColumn: Planned Day of Visit
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column 'Visit Start Rule'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d8bdf927-ffc3-462b-879c-1c683fc10072
+		summarizeBy: none
+		sourceColumn: Visit Start Rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit End Rule'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9ea24a02-45bb-4aa9-adb8-43b6a696e2b2
+		summarizeBy: none
+		sourceColumn: Visit End Rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Last Visit'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7bb885ca-20c1-4da6-906e-d209d3666225
+		summarizeBy: none
+		sourceColumn: Date of Last Visit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Deviation between Planned and Actual Day of Visit (Days)'
+		dataType: int64
+		sourceProviderType: double
+		lineageTag: c088b613-9aa7-4081-8032-aed92569092d
+		summarizeBy: none
+		sourceColumn: Deviation between Planned and Actual Day of Visit (Days)
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0f9265e3-a3ec-45d4-9091-9c1cecc8356f
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: de0b95b5-b822-4599-a0f2-f75556f77bfa
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eb9b09fd-7aec-4357-9b43-b28bd430ff6a
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 460e15a4-d161-4c57-84a8-1b49124214e1
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0bfb4e38-bf3d-4152-b1c4-9d8976fac2f7
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1a93f2b4-1b9c-47c3-9c06-1f519135944c
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 412f1638-6b75-4fbc-bac8-36468fd7f885
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f2e8e6c0-947b-468c-9513-7b444e96e759
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 2002f33c-40ac-4f5b-bfcb-3dad371e4df7
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 7c4d29f3-e296-40ee-a232-e569ce764a43
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 49fbb10d-9322-4bd9-8584-394bf309f85f
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 4be9daf1-2381-4c35-8aa3-54d8f3f20b62
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bin_sort
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 769071b2-0493-41b0-ae9d-5b3fd813e60d
+		summarizeBy: none
+		sourceColumn: Bin_sort
+
+		annotation SummarizationSetBy = User
+
+	column VISITDY
+		dataType: int64
+		sourceProviderType: int
+		lineageTag: 37ea4e78-bfa9-408e-9cf6-ef7d68eb7805
+		summarizeBy: none
+		sourceColumn: VISITDY
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column svoccur_sort
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a079ae5d-448d-4a4b-ab27-552d30f77a5f
+		summarizeBy: none
+		sourceColumn: svoccur_sort
+
+		annotation SummarizationSetBy = User
+
+	column 'Upper Visit Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f1b24ba6-7f50-46b1-835e-5ea0d9a34c2a
+		summarizeBy: none
+		sourceColumn: Upper Visit Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Deviation Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bc9fb353-022b-4d10-a58a-09e2b380c986
+		summarizeBy: none
+		sourceColumn: Time Deviation Category
+		sortByColumn: Bin_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Performed Question'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d4eb70a9-a175-4d93-ac43-7e957a884b1b
+		summarizeBy: none
+		sourceColumn: Visit Performed Question
+		sortByColumn: svoccur_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Performed?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e64a1a38-64e4-4a50-9c30-01ef5726ae13
+		summarizeBy: none
+		sourceColumn: Visit Performed?
+		sortByColumn: svoccur_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domain Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: afa97829-184d-4589-9df3-4457eba3e7ad
+		summarizeBy: none
+		sourceColumn: Domain Source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SVT = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
+				  /*--------------------------------------------------------------Report Name: Subject Visit Timeliness Purpose: The purpose of this code is to fetch data from v_csmm_sv and v_csmm_tv to present in subject visit timeliness dashboard. Programmer: Sonika Garg (EFKQB) Version: 0.1 Date: 22Jul2025Notes: We are using WITH clause --------------------------------------------------------------*/
+				WITH SV AS (
+				  SELECT
+				    STUDYID as `Study`,
+				    DOMAIN as `Domain`,
+				    SUBJECTNAME as `Subject`,
+				    Country,
+				    Sitename,
+				    VISITNUM,
+				    VISIT,
+				    SVSTDTC,
+				    SVSTDY,
+				    SVOCCUR,
+				    SVREASOC,
+				    SDTM_BASIC_VIOLATION,
+				    edc_formlink,
+				    arm,
+				    actarm,
+				    armnrs,
+				    subject_status,
+				    SUBJECT_LOCKED,
+				    SCRFAILDT,
+				    ENRDDT,
+				    ENDTRTDT,
+					DOMAIN_SOURCE
+					FROM "&pSchemaName&"."& " v_csmm_sv sv
+				),
+				TV AS(
+				  SELECT
+				    STUDYID as `Study`,
+				    DOMAIN as `Domain`,
+				    VISITNUM,
+				    VISIT,
+				    VISITDY,
+				    TVSTRL,
+				    TVENRL
+				    FROM "&pSchemaName&"."& " v_csmm_tv tv
+				),
+				DS AS(
+				  SELECT
+				    STUDYID as `Study`,
+				    subjectname as `Subject`,
+				    DSSTDTC
+				  FROM "&pSchemaName&"."& " v_csmm_ds ds
+				  WHERE UPPER(DSDECOD) = 'DATE OF LAST VISIT'
+				)
+				SELECT
+				  Study,
+				  Domain,
+				  Subject,
+				  Country,
+				  Site,
+				  CONCAT(INITCAP(Site), '-', INITCAP(COUNTRY)) as SiteCountry,
+				  `EDC Form Link`,
+				  `Arm`,
+				  `Actual Arm`,
+				  `Reason Arm is Null`,
+				  `Subject Status`,
+				  `Subject Locked`,
+				  SCRFAILDT,
+				  ENRDDT,
+				  ENDTRTDT,
+				  `Visit Number`,
+				  `Visit Name`,
+				  `Upper Visit Name`,
+				  `Visit Date`,
+				  `Actual Day of Visit Relative to Baseline`,
+				  `Occurence of Planned Visit`,
+				  `Reason Visit Did Not Occur`,
+				  `SDTM Basic Violation`,
+				  `Domain Source`,
+				  VISITDY,
+				  `Planned Day of Visit`,
+				  `Visit Start Rule`,
+				  `Visit End Rule`,
+				  `Date of Last Visit`,
+				  diff as `Deviation between Planned and Actual Day of Visit (Days)`,
+				  case
+				    when diff = 0 then '0 days'
+				    when diff >= 1 and diff <= 2 then '1-2 days'
+				    when diff >= 3 and diff <= 4 then '3-4 days'
+				    when diff >= 5 and diff <= 6 then '5-6 days'
+				    when diff >= 7 and diff <= 10 then '7-10 days'
+				    when diff >= 11 and diff <= 14 then '11-14 days'
+				    when diff >= 15 and diff <= 21 then '15-21 days'
+				    when diff >= 22 and diff <= 28 then '22-28 days'
+				    when diff > 28 then '>28 days'
+				  end as `Time Deviation Category`,
+				  case
+				    when diff = 0 then 1
+					when diff >= 1 and diff <= 2 then 2
+					when diff >= 3 and diff <= 4 then 3
+					when diff >= 5 and diff <= 6 then 4
+					when diff >= 7 and diff <= 10 then 5
+				    when diff >= 11 and diff <= 14 then 6
+				    when diff >= 15 and diff <= 21 then 7
+				    when diff >= 22 and diff <= 28 then 8
+					when diff > 28 then 9
+					end as Bin_sort,
+					case
+				      when `Occurence of Planned Visit` = 'Y' then 1
+					  when `Occurence of Planned Visit` = 'N' then 2
+					end as svoccur_sort,
+					case 
+					   when `Occurence of Planned Visit` = 'Y' then 'Visit performed? = Yes'
+					   when `Occurence of Planned Visit` = 'N' then 'Visit performed? = No'
+					end as `Visit Performed Question`,
+					case 
+					   when `Occurence of Planned Visit` = 'Y' then 'Yes'
+					   when `Occurence of Planned Visit` = 'N' then 'No'
+					end as `Visit Performed?`
+					  FROM(
+				        SELECT
+				          SV.Study,
+				          SV.Domain,
+				          SV.Subject,
+				          SV.Country,
+				          SV.Sitename as `Site`,
+				          CONCAT(INITCAP(SV.SITENAME), '-', INITCAP(SV.COUNTRY)) as SiteCountry,
+				          SV.edc_formlink as `EDC Form Link`,
+				          SV.arm as `Arm`,
+				          SV.actarm as `Actual Arm`,
+				          SV.armnrs as `Reason Arm is Null`,
+				          SV.subject_status as `Subject Status`,
+				          SV.SUBJECT_LOCKED as `Subject Locked`,
+				          SV.SCRFAILDT,
+				          SV.ENRDDT,
+				          SV.ENDTRTDT,
+				          SV.VISITNUM as `Visit Number`,
+				          SV.VISIT as `Visit Name`,
+				          UPPER(SV.VISIT) as `Upper Visit Name`,
+				          SV.SVSTDTC as `Visit Date`,
+				          SV.SVSTDY as `Actual Day of Visit Relative to Baseline`,
+				          SV.SVOCCUR as `Occurence of Planned Visit`,
+				          SV.SVREASOC as `Reason Visit Did Not Occur`,
+				          SV.SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,
+						  SV.DOMAIN_SOURCE `Domain Source`,
+				          TV.VISITDY,
+						  CASE
+				            WHEN TV.VISITDY IS NULL THEN 'Visit not Scheduled'
+				            WHEN UPPER(TV.VISITDY) = 'UNSCHEDULED' THEN 'Unscheduled Visit'
+				            ELSE TV.VISITDY			
+							END AS `Planned Day of Visit`,
+				            TV.TVSTRL as `Visit Start Rule`,
+				            TV.TVENRL as `Visit End Rule`,
+				            DS.DSSTDTC as `Date of Last Visit`,
+				            ABS((TV.VISITDY - SVSTDY)) as diff
+				            FROM
+				              SV LEFT JOIN TV 
+							  ON SV.Study = TV.Study AND SV.visitnum = TV.visitnum 
+							  LEFT JOIN DS 
+							  ON SV.Study = DS.Study AND SV.Subject = DS.Subject
+				          )
+				    ", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

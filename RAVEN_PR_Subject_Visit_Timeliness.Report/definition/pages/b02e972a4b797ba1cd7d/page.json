@@ -1,0 +1,244 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "b02e972a4b797ba1cd7d",
+  "displayName": "Listing",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b02f1dd6aca886e77935",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Study"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "59c17003a9b9d9100822",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b7370a382ff10e5d895d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Site"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "fa8e3ac9f00eb3e1a117",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "SiteCountry"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "6d4eb7cbd0378129e459",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "868ab50291c245056def",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a3605a852334f3dc33fc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Number"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "2b24bca758a103bc5310",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "54bb219c1921c60ac292",
+        "boundFilter": "b02f1dd6aca886e77935",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Study"
+          }
+        }
+      },
+      {
+        "name": "ef8ba917c322fb7adecc",
+        "boundFilter": "59c17003a9b9d9100822",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Country"
+          }
+        }
+      },
+      {
+        "name": "ce5a6253885627bbe229",
+        "boundFilter": "b7370a382ff10e5d895d",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Site"
+          }
+        }
+      },
+      {
+        "name": "097232757607a2e8f267",
+        "boundFilter": "fa8e3ac9f00eb3e1a117",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "SiteCountry"
+          }
+        }
+      },
+      {
+        "name": "d7f5f8813049fb1fd3e4",
+        "boundFilter": "6d4eb7cbd0378129e459",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Subject"
+          }
+        }
+      },
+      {
+        "name": "efe69c780f8d2f7fa2cf",
+        "boundFilter": "868ab50291c245056def",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Name"
+          }
+        }
+      },
+      {
+        "name": "5d22537c916010ad9ad0",
+        "boundFilter": "a3605a852334f3dc33fc",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Number"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "225L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

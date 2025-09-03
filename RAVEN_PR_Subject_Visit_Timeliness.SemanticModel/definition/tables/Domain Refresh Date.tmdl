@@ -1,0 +1,27 @@
+table 'Domain Refresh Date'
+	lineageTag: 5bd1f79a-2526-404a-96ad-fdf0d18d15d7
+
+	column form_lastmodifieddate
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: e3be8115-d1a0-4270-a545-bcc700c50b2e
+		summarizeBy: none
+		sourceColumn: form_lastmodifieddate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Domain Refresh Date' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName,pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "select max(form_lastmodifieddate) form_lastmodifieddate from "&pSchemaName&"."& "v_datarefresh_ts where domain IN ('SV','TV')", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

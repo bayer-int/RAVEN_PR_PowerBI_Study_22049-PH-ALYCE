@@ -1,0 +1,223 @@
+table Latest_OSRL
+	lineageTag: 1eeef182-9fe4-4311-a138-732bba11efee
+
+	measure '# High_OSRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_OSRL),
+			        FILTER(
+			            Latest_OSRL,
+			         Latest_OSRL[flag] = "High" && Latest_OSRL[kri] = "  OSRL" && Latest_OSRL[level] = "Site"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 64ecdf9e-2fd0-4c79-81d2-a757dd3b5d28
+
+	measure '# Medium_OSRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_OSRL),
+			        FILTER(
+			            Latest_OSRL,
+			         Latest_OSRL[flag] = "Medium" && Latest_OSRL[kri] = "  OSRL" && Latest_OSRL[level] = "Site"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 2393b136-3e89-489f-b546-0bb581f0298a
+
+	measure '# Low_OSRL' =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_OSRL),
+			        FILTER(
+			            Latest_OSRL,
+			         Latest_OSRL[flag] = "Low" && Latest_OSRL[kri] = "  OSRL" && Latest_OSRL[level] = "Site"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 5568c1b9-2426-482b-ae76-56df86d5a8e1
+
+	measure Sites =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Latest_OSRL),
+			        FILTER(
+			            Latest_OSRL,
+			         Latest_OSRL[kri] = "  OSRL" && Latest_OSRL[level] = "Site"
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 48c74fcb-5d4c-4ca1-b861-71cd1f3a7387
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5618de6f-0f84-4c42-8ac8-2576b6a89de4
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 77dc962a-6896-4f34-84e1-72527d64b26e
+		summarizeBy: sum
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column denominator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 07e47356-a14a-4433-9299-1a2f18f0ff3f
+		summarizeBy: sum
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 77266453-128d-400d-8229-08d7410cf4dc
+		summarizeBy: sum
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 20ae2880-a660-4b76-8d72-3e4c75a6ea04
+		summarizeBy: sum
+		sourceColumn: score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d8af8d2b-e491-4b7d-a089-c7c25c117e27
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0987585d-b687-4a9f-8ff6-e0f2bfb9f6ee
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e9958cc8-3ef2-4729-8643-826850e13e32
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column kri
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4e98107e-4ee3-42e9-ae1e-7bf8a9f26436
+		summarizeBy: none
+		sourceColumn: kri
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 100757f3-4918-4777-bdc1-243027694ab1
+		summarizeBy: none
+		sourceColumn: SITE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOAD_TIMESTAMP
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: e5246348-977c-4b55-bd5a-5ac87e99716e
+		summarizeBy: none
+		sourceColumn: LOAD_TIMESTAMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_kri
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 778964ba-e5ea-4335-b29d-adadd84f8680
+		summarizeBy: none
+		sourceColumn: source_kri
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_score
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6707cd28-e520-45c0-a186-1148575ace90
+		summarizeBy: sum
+		sourceColumn: Last_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Random_value
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c35f9160-c8e4-4731-8eb2-5cc3264d7e8c
+		summarizeBy: sum
+		sourceColumn: Random_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Color
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bff4ee8a-12cc-475c-aead-fd842dac3d2b
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Latest_OSRL = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT #(lf)    *,#(lf)    ROUND(RAND(), 2) AS Random_value  #(lf)FROM "&pSchemaName&"."&"v_kri_merged"&"#(lf)WHERE Last_score=1" , null, [EnableFolding=true]),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([group_id] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

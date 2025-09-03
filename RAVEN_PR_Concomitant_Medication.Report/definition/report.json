@@ -1,13 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.1.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "CY24SU02",
-      "reportVersionAtImport": "5.51",
+      "name": "CY24SU10",
+      "reportVersionAtImport": "5.59",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "AccessibleCityPark",
+      "reportVersionAtImport": "5.65",
       "type": "SharedResources"
     }
   },
-  "layoutOptimization": "None",
   "filterConfig": {
     "filters": [
       {
@@ -156,7 +160,7 @@
         "howCreated": "User"
       },
       {
-        "name": "Filter60a347c83f4b4693c76c",
+        "name": "6b4329eff22353be7886",
         "ordinal": 9,
         "field": {
           "Column": {
@@ -165,15 +169,63 @@
                 "Entity": "CM"
               }
             },
-            "Property": "Category for Medication"
+            "Property": "Category"
           }
         },
         "type": "Categorical",
         "howCreated": "User"
       },
       {
-        "name": "Filterd627a3a198dcff2f7742",
+        "name": "72b3cbbb97f542428b42",
         "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Sub Category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "d408aa9a8308b58bb30b",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Start Date of Medication"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "1db0ae79dcd00d408490",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "End Date of Medication"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterd627a3a198dcff2f7742",
+        "ordinal": 13,
         "field": {
           "Column": {
             "Expression": {
@@ -189,7 +241,7 @@
       },
       {
         "name": "Filterc0334455d6cf121e8e8d",
-        "ordinal": 11,
+        "ordinal": 14,
         "field": {
           "Column": {
             "Expression": {
@@ -205,7 +257,7 @@
       },
       {
         "name": "Filterf3714055ca640ab79c8a",
-        "ordinal": 12,
+        "ordinal": 15,
         "field": {
           "Column": {
             "Expression": {
@@ -221,7 +273,7 @@
       },
       {
         "name": "Filter6719459497a75349416e",
-        "ordinal": 13,
+        "ordinal": 16,
         "field": {
           "Column": {
             "Expression": {
@@ -290,9 +342,14 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "CY24SU02",
-          "path": "BaseThemes/CY24SU02.json",
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
           "type": "BaseTheme"
+        },
+        {
+          "name": "AccessibleCityPark",
+          "path": "BuiltInThemes/AccessibleCityPark.json",
+          "type": "CustomTheme"
         }
       ]
     }

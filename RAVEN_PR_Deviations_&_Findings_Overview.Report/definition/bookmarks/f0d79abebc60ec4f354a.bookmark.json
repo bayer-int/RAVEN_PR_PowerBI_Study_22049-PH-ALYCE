@@ -1,0 +1,2232 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "QTAT",
+  "name": "f0d79abebc60ec4f354a",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "9d476246576be30ce29c",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "a98e71c9101a688413a7",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Subject Status"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "012b1c7a8576213f25d6",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Arm"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "d77b0a7fd3b808cd14b3",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Actual Arm"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "2178cc51f5d1d761a11c",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Subject Locked"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "e9b46edbc96a0c84f071",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Country"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "f1b5dc63a46fb47ba2e1",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Site Name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "05d709f855be6305a344",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Subject Name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "7046c840709527a49872",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Query Category"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "dd0b1af3984d5ee0eb0d",
+          "type": "Advanced",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "q",
+                "Entity": "QoR",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "Not": {
+                    "Expression": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "q"
+                              }
+                            },
+                            "Property": "Query Status"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Open'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Query Status"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "c1d04c224ebb490bf25c",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Query Team"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "734bf5a829bbb80ffcd3",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Query Aging"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "7e22b57e890cc0b712bb",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Caused Data Change?"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "95a418967cc4d0e62eab",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Event Name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "362724e2509626398585",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Form Name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "9e7ae4465122ac5a60d0",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Item Name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "ffae778d19f39c72ea56",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Rule Definition"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "061102f714ce7dd07c00",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Trigger ID"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "a5b31d824a7d249e6a38",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "q",
+                "Entity": "QoR",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "q"
+                            }
+                          },
+                          "Property": "QVOL Flag"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Yes'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "QVOL Flag"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "3d8e54e99e016a130d4e",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "flag_country"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "6b439e43f5f6974ff25e",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "flag"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "9d476246576be30ce29c": {
+        "visualContainers": {
+          "4c0cbec7d670e3e316eb": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "28cc121420314d988697": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "61b4491d5619b5fd78e6": {
+            "filters": {
+              "byName": {
+                "d5e279e0bb477c22b86c": {
+                  "name": "d5e279e0bb477c22b86c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "b16a4f441e883b815384": {
+                  "name": "b16a4f441e883b815384",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "9998aa72cda32e352859": {
+                  "name": "9998aa72cda32e352859",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Team"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4766ad53d2a196a11f0": {
+                  "name": "d4766ad53d2a196a11f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "dd16007073e0ec0970f0": {
+                  "name": "dd16007073e0ec0970f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Caused Data Change?"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4695cc8dde8b370b7a7": {
+                  "name": "d4695cc8dde8b370b7a7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Event Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "fe7469c1aee19a2de6b1": {
+                  "name": "fe7469c1aee19a2de6b1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Form Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "365a725820d982f91555": {
+                  "name": "365a725820d982f91555",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Item Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "51c24710d7f30b8dd8e3": {
+                  "name": "51c24710d7f30b8dd8e3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Rule Definition"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "ad4ab31c529004f721be": {
+                  "name": "ad4ab31c529004f721be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Trigger ID"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "77b26365e4e765fc45b3": {
+                  "name": "77b26365e4e765fc45b3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Status"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Columns": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Color By"
+                          }
+                        },
+                        "Property": "Color By"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "1fe7fe1bceebdd4fb8c8": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Color By",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "Color By Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''QoR''[Query Aging]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Color By"
+                        }
+                      },
+                      "Property": "Color By"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Color By"
+                              }
+                            },
+                            "Property": "Color By Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''QoR''[Query Aging]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Query Aging"
+                }
+              ]
+            }
+          },
+          "7d90b30d0841f2cbe5fb": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "n",
+                                "Entity": "Navigation",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "n"
+                                            }
+                                          },
+                                          "Property": "Navigation Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''QoR''[Site Name]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Navigation"
+                        }
+                      },
+                      "Property": "Navigation"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Navigation"
+                              }
+                            },
+                            "Property": "Navigation Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''QoR''[Site Name]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Site"
+                }
+              ]
+            }
+          },
+          "14111f3ac81677950d8a": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Calculation",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "Calculation Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''Measure''[# Queries]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calculation"
+                        }
+                      },
+                      "Property": "Calculation"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Calculation"
+                              }
+                            },
+                            "Property": "Calculation Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''Measure''[# Queries]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "# Queries"
+                }
+              ]
+            }
+          },
+          "0a22d5794e911a19ab35": {
+            "filters": {
+              "byName": {
+                "1a4b520b024fb00258c6": {
+                  "name": "1a4b520b024fb00258c6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "f9875a9143f64d04ff5c": {
+                  "name": "f9875a9143f64d04ff5c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "9caab4d8a76da681e5fe": {
+                  "name": "9caab4d8a76da681e5fe",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "cf8a7f08f23cb0af11d5": {
+                  "name": "cf8a7f08f23cb0af11d5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Status"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "3922107e3925834e502a": {
+                  "name": "3922107e3925834e502a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Team"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "a50db0c9a545e5b48418": {
+                  "name": "a50db0c9a545e5b48418",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Caused Data Change?"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "01bb7941f87a5217cdd2": {
+                  "name": "01bb7941f87a5217cdd2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "% ID"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "2e30c1ff4d382c02a94e": {
+                  "name": "2e30c1ff4d382c02a94e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Event Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "3f7735ce76d9dbae0a6a": {
+                  "name": "3f7735ce76d9dbae0a6a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Form Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "a5d2b58a5b798ed35da7": {
+                  "name": "a5d2b58a5b798ed35da7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Item Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d989bc4e21cd7e38c0b0": {
+                  "name": "d989bc4e21cd7e38c0b0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Rule Definition"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "4dcd4c3e814cc2cec553": {
+                  "name": "4dcd4c3e814cc2cec553",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Trigger ID"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# All Deviations"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# Queries"
+                    }
+                  }
+                ],
+                "Series": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Y": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Calculation"
+                          }
+                        },
+                        "Property": "Calculation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Series": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Color By"
+                          }
+                        },
+                        "Property": "Color By"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "ed5b3b4cea133a4ba7c6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "11f03db01cb0bb3d0072": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ea738ce945038cd0e950": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d21230aead294ec772c0": {
+            "filters": {
+              "byName": {
+                "d5e279e0bb477c22b86c": {
+                  "name": "d5e279e0bb477c22b86c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "b16a4f441e883b815384": {
+                  "name": "b16a4f441e883b815384",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "9998aa72cda32e352859": {
+                  "name": "9998aa72cda32e352859",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Team"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4766ad53d2a196a11f0": {
+                  "name": "d4766ad53d2a196a11f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "dd16007073e0ec0970f0": {
+                  "name": "dd16007073e0ec0970f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Caused Data Change?"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4695cc8dde8b370b7a7": {
+                  "name": "d4695cc8dde8b370b7a7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Event Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "fe7469c1aee19a2de6b1": {
+                  "name": "fe7469c1aee19a2de6b1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Form Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "365a725820d982f91555": {
+                  "name": "365a725820d982f91555",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Item Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "51c24710d7f30b8dd8e3": {
+                  "name": "51c24710d7f30b8dd8e3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Rule Definition"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "ad4ab31c529004f721be": {
+                  "name": "ad4ab31c529004f721be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Trigger ID"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "77b26365e4e765fc45b3": {
+                  "name": "77b26365e4e765fc45b3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Status"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Columns": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Color By"
+                          }
+                        },
+                        "Property": "Color By"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d1f909879b855bd9dd44": {
+            "filters": {
+              "byName": {
+                "d5e279e0bb477c22b86c": {
+                  "name": "d5e279e0bb477c22b86c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "b16a4f441e883b815384": {
+                  "name": "b16a4f441e883b815384",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "9998aa72cda32e352859": {
+                  "name": "9998aa72cda32e352859",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Team"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4766ad53d2a196a11f0": {
+                  "name": "d4766ad53d2a196a11f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "dd16007073e0ec0970f0": {
+                  "name": "dd16007073e0ec0970f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Caused Data Change?"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4695cc8dde8b370b7a7": {
+                  "name": "d4695cc8dde8b370b7a7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Event Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "fe7469c1aee19a2de6b1": {
+                  "name": "fe7469c1aee19a2de6b1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Form Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "365a725820d982f91555": {
+                  "name": "365a725820d982f91555",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Item Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "51c24710d7f30b8dd8e3": {
+                  "name": "51c24710d7f30b8dd8e3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Rule Definition"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "ad4ab31c529004f721be": {
+                  "name": "ad4ab31c529004f721be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Trigger ID"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "77b26365e4e765fc45b3": {
+                  "name": "77b26365e4e765fc45b3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Status"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Columns": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Color By"
+                          }
+                        },
+                        "Property": "Color By"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "7e3093210ecdbb0adee1": {
+            "filters": {
+              "byName": {
+                "d5e279e0bb477c22b86c": {
+                  "name": "d5e279e0bb477c22b86c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "b16a4f441e883b815384": {
+                  "name": "b16a4f441e883b815384",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "9998aa72cda32e352859": {
+                  "name": "9998aa72cda32e352859",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Team"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4766ad53d2a196a11f0": {
+                  "name": "d4766ad53d2a196a11f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "dd16007073e0ec0970f0": {
+                  "name": "dd16007073e0ec0970f0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Caused Data Change?"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d4695cc8dde8b370b7a7": {
+                  "name": "d4695cc8dde8b370b7a7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Event Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "fe7469c1aee19a2de6b1": {
+                  "name": "fe7469c1aee19a2de6b1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Form Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "365a725820d982f91555": {
+                  "name": "365a725820d982f91555",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Item Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "51c24710d7f30b8dd8e3": {
+                  "name": "51c24710d7f30b8dd8e3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Rule Definition"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "ad4ab31c529004f721be": {
+                  "name": "ad4ab31c529004f721be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Trigger ID"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "77b26365e4e765fc45b3": {
+                  "name": "77b26365e4e765fc45b3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Status"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Query Aging"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "QoR"
+                        }
+                      },
+                      "Property": "Site Name"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Columns": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Color By"
+                          }
+                        },
+                        "Property": "Color By"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ],
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,10 +4,10 @@
   "position": {
     "x": 378.35294117647061,
     "y": 79.058823529411768,
-    "z": 10001,
+    "z": 9000,
     "height": 633.41176470588232,
     "width": 893.17647058823525,
-    "tabOrder": 10001
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "sankey02300D1BE6F5427989F3DE31CCA9E0F32020",
@@ -483,14 +483,14 @@
             "nodePositions": {
               "expr": {
                 "Literal": {
-                  "Value": "'[{\"name\":\"IRT\",\"x\":\"0\",\"y\":\"0\"},{\"name\":\"Informed Consent\",\"x\":\"140\",\"y\":\"0\"},{\"name\":\"Main IC not provided\",\"x\":\"140\",\"y\":\"459\"},{\"name\":\"Screening\",\"x\":\"281\",\"y\":\"0\"},{\"name\":\"Unplausible Data\",\"x\":\"281\",\"y\":\"489\"},{\"name\":\"Treatment\",\"x\":\"421\",\"y\":\"0\"},{\"name\":\"Screen Failure\",\"x\":\"421\",\"y\":\"396\"},{\"name\":\"AFU\",\"x\":\"561\",\"y\":\"0\"},{\"name\":\"LTFU\",\"x\":\"701\",\"y\":\"0\"},{\"name\":\"Discontinuation\",\"x\":\"842\",\"y\":\"0\"}]'"
+                  "Value": "'[{\"name\":\"IRT\",\"x\":\"0\",\"y\":\"0\"},{\"name\":\"Informed Consent\",\"x\":\"140\",\"y\":\"0\"},{\"name\":\"Screening\",\"x\":\"281\",\"y\":\"0\"},{\"name\":\"Treatment\",\"x\":\"421\",\"y\":\"0\"},{\"name\":\"Screen Failure\",\"x\":\"421\",\"y\":\"413\"},{\"name\":\"AFU\",\"x\":\"561\",\"y\":\"0\"},{\"name\":\"LTFU\",\"x\":\"697\",\"y\":\"331\"},{\"name\":\"Discontinuation\",\"x\":\"794\",\"y\":\"171\"}]'"
                 }
               }
             },
             "viewportSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"height\":\"539\",\"width\":\"863\"}'"
+                  "Value": "'{\"height\":\"539.4117647058823\",\"width\":\"863.1764705882352\"}'"
                 }
               }
             }
@@ -642,7 +642,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1D91C0'"
+                      "Value": "'#0000FF'"
                     }
                   }
                 }
@@ -683,7 +683,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7FCDBB'"
+                      "Value": "'#0174BB'"
                     }
                   }
                 }
@@ -788,7 +788,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFD9'"
+                      "Value": "'#3AE5E5'"
                     }
                   }
                 }
@@ -829,7 +829,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C7E9B4'"
+                      "Value": "'#1E9EB8'"
                     }
                   }
                 }
@@ -934,7 +934,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#41B6C4'"
+                      "Value": "'#044EF2'"
                     }
                   }
                 }
@@ -975,7 +975,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#225EA8'"
+                      "Value": "'#3602EF'"
                     }
                   }
                 }
@@ -1202,53 +1202,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f30e8e8034d6050b755e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Vis Flow"
-              }
-            },
-            "Property": "source"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1613ab7d75d07172bad0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Vis Flow"
-              }
-            },
-            "Property": "destination"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5265fc41697e640695e0",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Vis Flow"
-                  }
-                },
-                "Property": "count"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "b210f46191c628aa9048",
         "field": {
           "Column": {
@@ -1320,6 +1273,53 @@
             }
           ]
         }
+      },
+      {
+        "name": "fac12d5d4ba7a946de17",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vis Flow"
+              }
+            },
+            "Property": "source"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d1f2ab1f95cc284bddb0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vis Flow"
+              }
+            },
+            "Property": "destination"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7269131094f7fdbfb17c",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Vis Flow"
+                  }
+                },
+                "Property": "count"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

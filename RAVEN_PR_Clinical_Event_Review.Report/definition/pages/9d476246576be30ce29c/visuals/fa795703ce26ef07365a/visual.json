@@ -1,0 +1,490 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "fa795703ce26ef07365a",
+  "position": {
+    "x": 0,
+    "y": 437.19165085388994,
+    "z": 0,
+    "height": 283.36495888678053,
+    "width": 1279.1903858317521
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "System Organ Class"
+                }
+              },
+              "queryRef": "CED.System Organ Class",
+              "nativeQueryRef": "System Organ Class",
+              "active": true,
+              "displayName": "System Organ Class"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "Subject"
+                }
+              },
+              "queryRef": "CED.Subject",
+              "nativeQueryRef": "Subject1",
+              "active": false
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parameter"
+                    }
+                  },
+                  "Property": "SOC/PT:"
+                }
+              },
+              "index": 0,
+              "length": 1
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "# Subjects with CE"
+                }
+              },
+              "queryRef": "CED.# Subjects with CE",
+              "nativeQueryRef": "# Subjects with CE"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CED"
+                        }
+                      },
+                      "Property": "AllCESubject"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Min(CED.AllCESubject)",
+              "nativeQueryRef": "All CE1",
+              "displayName": "All CE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "Fatal Count"
+                }
+              },
+              "queryRef": "AE.Fatal AE Count",
+              "nativeQueryRef": "Fatal",
+              "displayName": "Fatal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "CE Leading to Drug Withdrawal"
+                }
+              },
+              "queryRef": "AE.AE Leading to Drug Withdrawal",
+              "nativeQueryRef": "Leading to Drug Withdrawal",
+              "displayName": "Leading to Drug Withdrawal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "CE Ratio"
+                }
+              },
+              "queryRef": "CED.CE Ratio",
+              "nativeQueryRef": "CE Ratio",
+              "displayName": "CE Ratio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "CED"
+                      }
+                    },
+                    "Property": "AllCESubject"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "537.3368388507034D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.SystemOrganClass"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.96646731098369D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.Fatal AE Count"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "162.898539751224D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.AE Leading to Drug Withdrawal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "406.8484974767052D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AED.SystemOrganClass"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.25177239618463D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(CED.AllCESubject)"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CED"
+                    }
+                  },
+                  "Property": "Title SOC/PT table"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter1f2a194d20e80c05cd3c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "Fatal Count"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter97079f242d4bbcb32712",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "CE Leading to Drug Withdrawal"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter9dcb6acfd6b87911d307",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CED"
+                  }
+                },
+                "Property": "AllCESubject"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "2f607d091aebb19801c9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "Preferred Term"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "ecf4f54b7fb27638c23c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "0f18faabeb62b9f6a356",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CED"
+                  }
+                },
+                "Property": "Subject"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "aca82eaa2900034c4187",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "CE Ratio"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "728cef69a09bbffa8cf3",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CED"
+                  }
+                },
+                "Property": "DMSubject"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "c0610fb8793372ccf23c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "System Organ Class"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "24f6b959204d50e68aa9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "# Subjects with CE"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d325611731063e8a2e37",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CED"
+              }
+            },
+            "Property": "# Subjects without CE"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      }
+    ]
+  }
+}

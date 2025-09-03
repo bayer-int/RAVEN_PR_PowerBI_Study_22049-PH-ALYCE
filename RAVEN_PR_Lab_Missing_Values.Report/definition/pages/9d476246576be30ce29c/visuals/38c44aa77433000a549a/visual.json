@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "38c44aa77433000a549a",
   "position": {
     "x": 0,
@@ -30,22 +30,6 @@
               "nativeQueryRef": "Overall",
               "active": true,
               "displayName": "Overall"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBMV"
-                    }
-                  },
-                  "Property": "Visit"
-                }
-              },
-              "queryRef": "LBMV.Visit",
-              "nativeQueryRef": "Visit",
-              "active": false,
-              "displayName": "Visit"
             },
             {
               "field": {
@@ -146,24 +130,18 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Measure": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "LBMV"
-                      }
-                    },
-                    "Property": "Completion_Status"
+                  "SourceRef": {
+                    "Entity": "Measure"
                   }
                 },
-                "Function": 5
+                "Property": "% Total Missing"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -379,6 +357,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "9b598444b51ee7390044",
   "position": {
     "x": 0,
-    "y": 207.61461273772483,
+    "y": 186.2112586970272,
     "z": 0,
-    "height": 513.12879896153129,
-    "width": 1279.4461500422392,
-    "tabOrder": 0
+    "height": 534.34535104364329,
+    "width": 1279.1903858317521,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Concomitant Medication ",
+                    "value": "Concomitant Medication (CM)",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The purpose of this dashboard is to identify over- or under-representation of Concomitant Medication terms by Primary Indication per study overall, country and site.​",
+                    "value": "This dashboard displays a distribution of Concomitant Medication terms by Main Indication at study overall as well as country and site levels. The report also shows this distribution by ranking of the most frequently-reported medications and ratios per site.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
@@ -55,7 +55,8 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
-                      "fontSize": "14pt"
+                      "fontSize": "14pt",
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -63,25 +64,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "As a RAVEN user I want to see the distribution of ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": "Concomitant Medication",
+                    "value": "As a RAVEN user I want to see how Concomitant Medications are distributed within various indications (e.g. for treatment of Medical History, Adverse Event, Disease Under Study, etc.). I want to see this distribution at overall, country and site levels to identify country and site trends. I also want to see which medications are most frequently administered and for what type of treatment.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
                       "color": "#000000"
-                    }
-                  },
-                  {
-                    "value": " by primary indication (e.g. AE, OE, MH, Protocol defined treatment, Prophylaxis/Prevention, Other) on overall, country and site level as horizontal bar chart.",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -133,7 +120,27 @@
                     }
                   },
                   {
-                    "value": " Not Applicable​",
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The text length of medication names has been restricted to 32 characters. However, the complete name is available in the corresponding filters. ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "​",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
@@ -211,7 +218,7 @@
                     }
                   },
                   {
-                    "value": "Distinct count of subjects taking concomitant medication.",
+                    "value": "Distinct count of subjects where reported name (CMTRT) is not null.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
@@ -232,7 +239,7 @@
                     }
                   },
                   {
-                    "value": "Distinct count of subjects not taking concomitant medication.",
+                    "value": "Distinct count of subjects where reported name (CMTRT) is null.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
@@ -253,7 +260,7 @@
                     }
                   },
                   {
-                    "value": "Reported Name of Drug:",
+                    "value": "Reported Name:",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
@@ -268,18 +275,11 @@
                     }
                   },
                   {
-                    "value": "Count of ",
+                    "value": "Count of Reported Name of Drug.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
                       "color": "#000000"
-                    }
-                  },
-                  {
-                    "value": "Reported Name of Drug.",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -287,56 +287,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "% Reported Name of Drug:",
+                    "value": "# ",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": " (",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": "Count of ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
                       "fontSize": "14pt",
                       "color": "#000000"
                     }
                   },
                   {
-                    "value": "Reported Name of Drug / Total count ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": "of ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt",
-                      "color": "#000000"
-                    }
-                  },
-                  {
-                    "value": "Reported Name of Drug) *100",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "CM Volume:",
+                    "value": "Standardized Name:",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
@@ -351,18 +311,65 @@
                     }
                   },
                   {
-                    "value": "Count of ",
+                    "value": "Distinct Count of Standardized Medication Name.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
                       "color": "#000000"
                     }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ratio by Reported Name:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
                   },
                   {
-                    "value": "Reported Name of Drug/Distinct count of all Subjects.",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "# Reported Name of Drug / # Subjects.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ratio by Standardized Name:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "# Standardized Name / # Subjects.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -398,12 +405,43 @@
               {
                 "textRuns": [
                   {
-                    "value": "Dynamic options ‘Toggle for View’ is used to represent the medication name in absolute number or in percentage.​",
+                    "value": "On the CM Ranking page, the ranking is set to top-5 by default, based on count of Standardized Medication Name. Users can change the top-N in the ‘Filters’ section. To see this filter option, click on the graph title and open the filters pane. It will be visible at the top of the filter section, under ‘Filters on this visual’. ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
-                      "color": "#000000"
+                      "color": "windowtext"
                     }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "windowtext"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Please note that the graph displays a limited number of medication names. To see all top-x medication names for a given indication, select that indication from the ‘Indication’ drop-down at top of page. ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "windowtext"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
                   }
                 ]
               },

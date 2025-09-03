@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "HO_#",
+  "name": "a2f3c14e9e9ff71da876",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "66b7490728b520809a42",
+      "e80077215475f0220ac2",
+      "4904599c6d965473f953",
+      "eb50b618c484c6a33246",
+      "4264c6f0f3afedc00648",
+      "233c13096426147c4e80",
+      "6a023032eb5ebe0901b5",
+      "2236488bfde3c01a6153",
+      "1906884034007a319459",
+      "1628102951d0b619c60c",
+      "949c274b00c2d8f15752",
+      "b335857d12320a101279"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "891d234473a360a118d1",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filtercc1ecf9701704580d257",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Category for Healthcare Encounter"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter6ddf4d0a08e5c0325cee",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Main Diagnosisat Admission"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter52bd304649ecbdeba80a",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Dictionary Derived Term for HE"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtera0f19adb435a1ef1d0c9",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Scheduling Status"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter46df81b3bc243e4ed8ca",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "End Relative to Reference Time Point"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterbf2d54721c9ca1a25760",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "h",
+                "Entity": "HO",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "h"
+                            }
+                          },
+                          "Property": "Healthcare Encounter Occurrence"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Y'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Healthcare Encounter Occurrence"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter23153a126ef33b90f638",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Duration of Healthcare Encounter"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter996836a3100729bdc34a",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "Study Day of Start of HE"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterb9198a7b9f198d71e253",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "HO"
+                }
+              },
+              "Property": "SDTM Basic Violation"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "891d234473a360a118d1": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "5ed3e1cdc1a9c67a888a": {
+            "isHidden": false
+          },
+          "2614f3e97a9e1091b32d": {
+            "isHidden": false
+          },
+          "22c26c0b3b5945ca0224": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

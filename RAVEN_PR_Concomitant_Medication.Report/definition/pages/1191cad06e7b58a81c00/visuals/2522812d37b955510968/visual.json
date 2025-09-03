@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "2522812d37b955510968",
   "position": {
     "x": 0,
@@ -7,7 +7,7 @@
     "z": 0,
     "height": 608.508616115712,
     "width": 1279.37991649173,
-    "tabOrder": 0
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "tableEx",
@@ -108,11 +108,25 @@
                       "Entity": "CM"
                     }
                   },
-                  "Property": "Category for Medication"
+                  "Property": "Category"
                 }
               },
-              "queryRef": "CM.Category for Medication",
-              "nativeQueryRef": "Category for Medication"
+              "queryRef": "CM.Category",
+              "nativeQueryRef": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CM"
+                    }
+                  },
+                  "Property": "Sub Category"
+                }
+              },
+              "queryRef": "CM.Sub Category",
+              "nativeQueryRef": "Sub Category"
             },
             {
               "field": {
@@ -136,11 +150,12 @@
                       "Entity": "CM"
                     }
                   },
-                  "Property": "Standardized Medication Name"
+                  "Property": "Medname Limited"
                 }
               },
-              "queryRef": "CM.Standardized Medication Name",
-              "nativeQueryRef": "Standardized Medication Name"
+              "queryRef": "CM.Medname Limited",
+              "nativeQueryRef": "Standardized Medication Name1",
+              "displayName": "Standardized Medication Name"
             },
             {
               "field": {
@@ -178,11 +193,11 @@
                       "Entity": "CM"
                     }
                   },
-                  "Property": "Associated Event Treatment of AE or Treatment of CM"
+                  "Property": "Associated Treatment of AE or Concomitant Disease"
                 }
               },
-              "queryRef": "CM.Associated Event Treatment of AE or Treatment of CM",
-              "nativeQueryRef": "Associated Event Treatment of AE or Treatment of CM"
+              "queryRef": "CM.Associated Treatment of AE or Concomitant Disease",
+              "nativeQueryRef": "Associated Treatment of AE or Concomitant Disease"
             },
             {
               "field": {
@@ -380,20 +395,6 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "212.10805586862097D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CM.Category for Medication"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
                   "Value": "53.95383918197727D"
                 }
               }
@@ -429,34 +430,6 @@
           },
           "selector": {
             "metadata": "CM.Main Indication"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "171.54309812623285D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CM.Standardized Medication Name"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "208.7887413029728D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CM.Associated Event Treatment of AE or Treatment of CM"
           }
         }
       ],
@@ -580,21 +553,6 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "Filterd74a64b801452380095c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CM"
-              }
-            },
-            "Property": "Standardized Medication Name"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "Filter8823466f3bb0009bc169",
         "field": {
           "Column": {
@@ -607,6 +565,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -622,6 +581,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -889,6 +849,66 @@
               }
             },
             "Property": "Reason Arm is Null"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "eec696de41580deaaf9d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Category"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "e8ee015ca088e72e75d9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Sub Category"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "53135b494dd1b3016825",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Medname Limited"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "07835c140e23abc93589",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Associated Treatment of AE or Concomitant Disease"
           }
         },
         "type": "Categorical",

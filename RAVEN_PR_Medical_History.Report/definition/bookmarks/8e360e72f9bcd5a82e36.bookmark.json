@@ -1,0 +1,715 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "SOC_Acc",
+  "name": "8e360e72f9bcd5a82e36",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "75d66c5d7745bebec375",
+      "ed5b3b4cea133a4ba7c6",
+      "6107f45df1ed6b1474ed",
+      "763639a248663c7b90dc",
+      "ba423b2137fd380324e6",
+      "a1213c43ad368b40ad34"
+    ]
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "9d476246576be30ce29c",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filter538db74246f45de873d3",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SUBJECT_STATUS"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "5d39b5a3ec96177b8b80",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "ARM"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "c356e784cd786d846c87",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "ACTARM"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "14820834cb685c8569b3",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SUBJECT_LOCKED"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter48b85ef39f684b6bb35e",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "Country"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtere7d57c426093e79524c7",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "Site"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterc9797aceed757806851f",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SUBJECT"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "d8e30c6c014beb07a83a",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "DOMAIN_SOURCE"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter2404ddee7c5208c5d346",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SystemOrganClass"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter57c6afe6fafedcf613d7",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "PreferredTerm"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "1a97466059f3af0cbf5e",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "Medical_History_Event_Pre_Specified"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "8a9fac032da7b2a45d4a",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "MHOCCUR"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "5c646a53002aa02817ad",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SubjectswithMH"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "bc21f90cf53d3e298e82",
+          "type": "Advanced",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "m",
+                "Entity": "MH",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "Not": {
+                    "Expression": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "SDTM_BASIC_VIOLATION"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Y'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SDTM_BASIC_VIOLATION"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "9d476246576be30ce29c": {
+        "visualContainers": {
+          "0e81c246ec8aaebe54b9": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "ed5b3b4cea133a4ba7c6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ba423b2137fd380324e6": {
+            "filters": {
+              "byName": {
+                "Filter0f518188b1904cca6023": {
+                  "name": "Filter0f518188b1904cca6023",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "MH"
+                                }
+                              },
+                              "Property": "AllAESubject"
+                            }
+                          },
+                          "Function": 2
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "MH"
+                                    }
+                                  },
+                                  "Property": "AllAESubject"
+                                }
+                              },
+                              "Function": 2
+                            }
+                          },
+                          "Scope": []
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d59713002e413620106b": {
+                  "name": "d59713002e413620106b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "PreferredTerm"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "All MH"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "SystemOrganClass"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "SystemOrganClass"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Parameter"
+                          }
+                        },
+                        "Property": "SOC/PT:"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "7bb97ef0f95243dcc5de": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "55f81ce1b9b1cab803a3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Parameter"
+                        }
+                      },
+                      "Property": "SOC/PT:"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "p",
+                                "Entity": "Parameter",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "p"
+                                            }
+                                          },
+                                          "Property": "Parameter Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''MH''[SystemOrganClass]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Parameter"
+                        }
+                      },
+                      "Property": "SOC/PT:"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Parameter"
+                              }
+                            },
+                            "Property": "Parameter Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''MH''[SystemOrganClass]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "System Organ Class"
+                }
+              ]
+            }
+          },
+          "763639a248663c7b90dc": {
+            "filters": {
+              "byName": {
+                "Filter8087bfd66cd956b86c4f": {
+                  "name": "Filter8087bfd66cd956b86c4f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "MH"
+                            }
+                          },
+                          "Property": "SUBJECT"
+                        }
+                      },
+                      "Function": 2
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "All MH"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "SystemOrganClass"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "SystemOrganClass"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Parameter"
+                          }
+                        },
+                        "Property": "SOC/PT:"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "1dddb7bc914b122bdbbe": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "82945dd095eae1c38950": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

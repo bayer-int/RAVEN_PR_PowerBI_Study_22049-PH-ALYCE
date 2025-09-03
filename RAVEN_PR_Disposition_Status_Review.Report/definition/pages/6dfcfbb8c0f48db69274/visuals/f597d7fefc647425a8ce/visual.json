@@ -4,10 +4,10 @@
   "position": {
     "x": 11.382376717865805,
     "y": 485.30315278900565,
-    "z": 9000,
+    "z": 7000,
     "height": 226.61277283751011,
     "width": 359.06224737267581,
-    "tabOrder": 9000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -72,13 +72,18 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "Vis Flow"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Vis Flow"
+                      }
+                    },
+                    "Property": "count"
                   }
                 },
-                "Property": "destination"
+                "Function": 0
               }
             },
             "direction": "Descending"

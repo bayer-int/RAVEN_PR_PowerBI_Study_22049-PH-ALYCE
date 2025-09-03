@@ -526,20 +526,47 @@ table FOD
 
 		annotation SummarizationSetBy = User
 
+	column GUID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9c7918b0-e95d-4aca-8718-9b53ec3144e9
+		summarizeBy: none
+		sourceColumn: GUID
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FOD = m
 		mode: directQuery
 		source = ```
 				let
 				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data],"/*Below code to fetch records present in sys_form table*/
-				With FOD as (
+				With 
+				SITE_INFOS (
 				  select
 				    STUDY_NAME as `Study`,
 				    SUBJECT_NAME as `Subject`,
-				    /* all subjects equal to DM table */
 				    initcap(Country) as `Country`,
 				    initcap(SiteName) as `Site`,
 				    concat(initcap(SITENAME), '-', initcap(COUNTRY)) AS `SiteCountry`,
 				    SITE_NUMBER,
+				    SCRFAILDT as `SCRFAILDT`,
+				    ENRDDT as `ENRDDT`,
+				    ENDTRTDT as `ENDTRTDT`,
+				    SUBJECT_STATUS as `Subject Status`,
+				    ARM as `Arm`,
+				    ACTARM as `Actual Arm`,
+				    ARMNRS as `Reason Arm is Null`,
+				    SUBJECT_LOCKED as `Subject Locked`,
+				    EDC_FORMlink as `EDC Form Link`, 
+				    GUID
+				    from
+				    "&pSchemaName&"."&"v_sys_form
+				),
+				/*SITE_INFOS end here*/
+				FOD as (
+				  select
+				    STUDY_NAME as `Study`,
+				    SUBJECT_NAME as `Subject`,
 				    EVENT as `Event`,
 				    FORM as `Form`,
 				    FORM_GUID as `Form GUID`,
@@ -556,28 +583,36 @@ table FOD
 				    LOCKED as `Form Locked`,
 				    FORM_LASTMODIFIEDDATE as `Form Last Modified Date`,
 				    FORM_DATASOURCE as `Form Data Source`,
-				    SCRFAILDT as `SCRFAILDT`,
-				    ENRDDT as `ENRDDT`,
-				    ENDTRTDT as `ENDTRTDT`,
-				    SUBJECT_STATUS as `Subject Status`,
-				    ARM as `Arm`,
-				    ACTARM as `Actual Arm`,
-				    ARMNRS as `Reason Arm is Null`,
-				    SUBJECT_LOCKED as `Subject Locked`,
-				    EDC_FORMlink as `EDC Form Link`
+				    GUID
+				    
 				  from
 				    "&pSchemaName&"."&"v_sys_form
+				    Where (Upper(DOMAIN_SOURCE) != Upper('Not in DM') or DOMAIN_SOURCE is null)
 				)
 				/*FOD end here */
+				
+				
 				/* Main query start here */
 				select
-				  FOD.*,case
-				    when date_diff(
-				      MAX(osrl1.LOAD_TIMESTAMP) OVER (PARTITION BY FOD.`Study`),
-				      `Datetime form first submitted`
-				    ) < 91 then 'Yes'
-				    else 'No'
-				  end as `<91 days flag`,CASE
+				    SITE_INFOS.* ,  
+				    FOD.`Event`,
+				    FOD.`Form`,
+				    FOD.`Form GUID`,
+				    FOD.`Form Status`,
+				    FOD.`Number of Times Form was Submitted`,
+				    FOD.`Intentionally Left Blank`,
+				    FOD.`Reason for Intentionally Left Blank`,
+				    FOD.`Datetime form created`,
+				    FOD.`Event Date`,
+				    FOD.`Datetime form first submitted`,
+				    FOD.`Datetime form last submitted`,
+				    FOD.`Event to FIRST Form Submit (Days)`,
+				    FOD.`Event to LAST Form Submit (Days)`,
+				    FOD.`Form Locked`,
+				    FOD.`Form Last Modified Date`,
+				    FOD.`Form Data Source`,
+				    case  when date_diff( MAX(osrl1.LOAD_TIMESTAMP) OVER (PARTITION BY FOD.`Study`),`Datetime form first submitted`) < 91 then 'Yes' else 'No' end as `<91 days flag`,
+				    CASE
 				    WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0
 				    AND 5 THEN '0-5 days'
 				    WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6
@@ -630,13 +665,14 @@ table FOD
 				    WHEN UPPER(osrl1.flag) = 'LOW' THEN 3
 				  END AS `Country Risk Level sorting`
 				FROM
-				  FOD
+				SITE_INFOS
+				LEFT JOIN FOD ON SITE_INFOS.`Study` = FOD.`Study` AND SITE_INFOS.`Subject` = FOD.`Subject` and SITE_INFOS.`GUID` = FOD.`GUID`
 				LEFT JOIN ( SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN 
 				          (SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )
-				  ) osrl ON upper(FOD.SITE_NUMBER) = upper(osrl.GROUP_ID) AND osrl.level = 'Site'
+				  ) osrl ON upper(SITE_INFOS.SITE_NUMBER) = upper(osrl.GROUP_ID) AND osrl.level = 'Site'
 				LEFT JOIN ( SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN 
 							( SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )
-				  ) osrl1 ON upper(FOD.`Country`) = upper(osrl1.GROUP_ID)  AND osrl1.level = 'Country' 
+				  ) osrl1 ON upper(SITE_INFOS.`Country`) = upper(osrl1.GROUP_ID)  AND osrl1.level = 'Country' 
 				/* Main query end here */", null, [EnableFolding=true])
 				in
 				    Source

@@ -56,21 +56,6 @@
           "howCreated": 1
         },
         {
-          "name": "c63e9be3deb97d106a13",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "QoR"
-                }
-              },
-              "Property": "Reason Arm not Null"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "2178cc51f5d1d761a11c",
           "type": "Categorical",
           "expression": {
@@ -81,6 +66,21 @@
                 }
               },
               "Property": "Subject Locked"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "2474d59100292b6bcb18",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Reason Arm is Null"
             }
           },
           "howCreated": 1
@@ -101,7 +101,7 @@
           "howCreated": 1
         },
         {
-          "name": "f1b5dc63a46fb47ba2e1",
+          "name": "5a0b219c9206b6006066",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -110,7 +110,7 @@
                   "Entity": "QoR"
                 }
               },
-              "Property": "Site Name"
+              "Property": "SiteCountry"
             }
           },
           "howCreated": 1
@@ -146,7 +146,7 @@
           "howCreated": 1
         },
         {
-          "name": "dd0b1af3984d5ee0eb0d",
+          "name": "4761be792de973a8ac59",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -414,6 +414,21 @@
             }
           },
           "howCreated": 1
+        },
+        {
+          "name": "4476ec3923dc0859c6ec",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "QoR"
+                }
+              },
+              "Property": "Site Number"
+            }
+          },
+          "howCreated": 1
         }
       ]
     },
@@ -471,6 +486,60 @@
                     }
                   },
                   "Property": "KRI"
+                }
+              },
+              "howCreated": 1
+            },
+            "fd5cd8ff8bd70e11e03d": {
+              "name": "fd5cd8ff8bd70e11e03d",
+              "type": "Categorical",
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "q",
+                    "Entity": "QoR",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "q"
+                                }
+                              },
+                              "Property": "Domain Source"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QoR"
+                    }
+                  },
+                  "Property": "Domain Source"
                 }
               },
               "howCreated": 1
@@ -700,29 +769,7 @@
                   },
                   "howCreated": 1
                 }
-              },
-              "byExpr": [
-                {
-                  "name": "13cc0d3a84da318ddc6b",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "QoR"
-                            }
-                          },
-                          "Property": "Site Risk Score"
-                        }
-                      },
-                      "Function": 4
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
+              }
             },
             "singleVisual": {
               "visualType": "pivotTable",
@@ -809,29 +856,7 @@
                   },
                   "howCreated": 1
                 }
-              },
-              "byExpr": [
-                {
-                  "name": "b774df628fc5dc93648e",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "QoR"
-                            }
-                          },
-                          "Property": "Site Risk Score"
-                        }
-                      },
-                      "Function": 4
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
+              }
             },
             "singleVisual": {
               "visualType": "pivotTable",

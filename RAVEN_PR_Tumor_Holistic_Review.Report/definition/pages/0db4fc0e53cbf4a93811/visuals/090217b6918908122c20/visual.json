@@ -1,0 +1,341 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "090217b6918908122c20",
+  "position": {
+    "x": 0,
+    "y": 358.23207871310319,
+    "z": 2000,
+    "height": 360.05979340041495,
+    "width": 1279.4002811182256
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Subject"
+                }
+              },
+              "queryRef": "Thor.Subject",
+              "nativeQueryRef": "Subject1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Response Assessment"
+                }
+              },
+              "queryRef": "Thor.Response Assessment",
+              "nativeQueryRef": "Response Assessment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Date of Response Assessment"
+                }
+              },
+              "queryRef": "Thor.Date of Response Assessment",
+              "nativeQueryRef": "Date of Response Assessment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Previous Assessment"
+                }
+              },
+              "queryRef": "Thor.Previous Assessment",
+              "nativeQueryRef": "Previous Assessment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Previous Assessment Date"
+                }
+              },
+              "queryRef": "Thor.Previous Assessment Date",
+              "nativeQueryRef": "Previous Assessment Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Days Difference"
+                }
+              },
+              "queryRef": "Sum(Thor.Days Difference)",
+              "nativeQueryRef": "Days Difference"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "Warning"
+                }
+              },
+              "queryRef": "Thor.Warning",
+              "nativeQueryRef": "Warning"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Thor"
+                  }
+                },
+                "Property": "Subject"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "484.24433113493865D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.Warning"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listing'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f1b9f9648b1d4a7107e8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Response Assessment"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "58a0f20da16f2ba99404",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Response Assessment Date"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "918eafa902bd0dae278f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Previous Assessment"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "7480a1ed1611c7b5450b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Previous Assessment Date"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "cbec92e3b7ac75082cc1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Days Difference"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Thor",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "Days Difference"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "53d1d855b271a004f852",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Warning"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a7da1a66822903e630b0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "ca9342dbe67ea34d5a0d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "Date of Response Assessment"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      }
+    ]
+  }
+}

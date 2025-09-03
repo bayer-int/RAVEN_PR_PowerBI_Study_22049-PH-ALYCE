@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "9ea2baa17906020606e8",
   "position": {
     "x": 0,
-    "y": 195.48733691481195,
+    "y": 195.92662871600254,
     "z": 0,
-    "height": 525.55640828856485,
-    "width": 1254.4589409056023,
-    "tabOrder": 0
+    "height": 524.62998102466793,
+    "width": 1279.1903858317521,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "textbox",
@@ -252,6 +252,18 @@
               {
                 "textRuns": [
                   {
+                    "value": "Response Assessment Provided but Tumor Assessment Missing",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
                     "value": ""
                   }
                 ]
@@ -272,7 +284,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "TR Domain: ",
+                    "value": "TR Domain:",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
@@ -280,7 +292,7 @@
                     }
                   },
                   {
-                    "value": "TRSPID is Not Null  and  TRSCAT <> 'RESPONSE ASSESSMENT' and SDTM_BASIC_VIOLATION is Null",
+                    "value": " TRSPID is Not Null  and  TRSCAT <> 'RESPONSE ASSESSMENT' and SDTM_BASIC_VIOLATION is Null",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -292,7 +304,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "RS Domain: ",
+                    "value": "RS Domain:",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
@@ -300,21 +312,27 @@
                     }
                   },
                   {
-                    "value": "RSTESTCD='OVRLRESP' ",
+                    "value": " RSTESTCD='OVRLRESP' and RSSTRESC is Not Null and SDTM_BASIC_VIOLATION is Null and RSASMTTX is Not Null and RSEVALID is null",
                     "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "RS in Recist Evaluation:",
+                    "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
                     }
                   },
                   {
-                    "value": "and",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "18.6667px"
-                    }
-                  },
-                  {
-                    "value": " RSSTRESC is Not Null and SDTM_BASIC_VIOLATION is Null and VISIT is Not Null and RSEVALID is null ",
+                    "value": " RSTESTCD IN ('NTRGRESP', 'TRGRESP', 'OVRLRESP', 'SYMPTDTR') and RSSTRESC is Not Null and SDTM_BASIC_VIOLATION is Null and RSASMTTX is Not Null and RSEVALID is null)",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -362,17 +380,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "# of Errors per Error Category = C",
+                    "value": "# of Errors per Error Category = Count of Errors for respective error category.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": "ount of Errors for respective error category.",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "18.6667px"
                     }
                   }
                 ],

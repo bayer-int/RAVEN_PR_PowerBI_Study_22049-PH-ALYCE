@@ -1,9 +1,9 @@
 table Measure
 	lineageTag: c758600e-f456-4a12-9bc0-3faceb7d76e1
 
-	measure '# Subjects' =
+	measure '# Participants' =
 			
-			var a = DISTINCTCOUNT(OEF[Subject])
+			var a = DISTINCTCOUNT(DSR[Subject])
 			 var b = IF(ISBLANK(a),0,a)
 			RETURN b
 		formatString: 0
@@ -11,7 +11,7 @@ table Measure
 
 	measure '# Subjects Screen Failed' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('OEF'[Subject]),NOT(ISBLANK(OEF[SCRFAILDT])),ALL(OEF))
+			var a = CALCULATE(DISTINCTCOUNT('DSR'[Subject]),NOT(ISBLANK(DSR[SCRFAILDT])),ALL(DSR))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: 6f28e775-efe9-41ad-9d87-2e01979f6ad3
@@ -29,6 +29,45 @@ table Measure
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: dddaa1c1-96e3-47f5-a014-85c5b1a80606
+
+	measure TotOngoing =
+			
+			VAR a = CALCULATE(
+			    DISTINCTCOUNT('DSR'[Subject]),
+			    ('DSR'[Status in Epoch] == "Ongoing"))
+			RETURN IF(ISBLANK(a), 0, a)
+		formatString: 0
+		lineageTag: 1f45c7f6-6249-4f4d-93fc-0a81391c8ead
+
+	measure TotDisc =
+			
+			VAR a = CALCULATE(
+			    DISTINCTCOUNT('DSR'[Subject]),
+			    ('DSR'[Status in Epoch] == "Discontinued"))
+			RETURN IF(ISBLANK(a), 0, a)
+		formatString: 0
+		lineageTag: bace8191-f164-4502-9b2d-a54748555a7f
+
+	measure '# Participants Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DSR'[Subject]),NOT(ISBLANK(DSR[SCRFAILDT])))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 93a4dd6d-cf31-4744-9954-10682a2532c4
+
+	measure '# Warnings' =
+			
+			var a = COUNT(DSR[Warning Text])
+			RETURN IF(ISBLANK(a), 0, a)
+		formatString: 0
+		lineageTag: e84bdc5b-af79-4265-97b6-e60d89cff5f3
+
+	measure IRT_Participants =
+			var a = DISTINCTCOUNT(DSR[IRT Subject Name])
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN b
+		formatString: 0
+		lineageTag: a7056a46-2cfb-464d-adf7-40b28dcfd5c8
 
 	partition Measure = m
 		mode: import

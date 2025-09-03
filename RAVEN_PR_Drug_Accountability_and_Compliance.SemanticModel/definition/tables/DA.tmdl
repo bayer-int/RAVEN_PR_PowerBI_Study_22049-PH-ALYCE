@@ -146,15 +146,6 @@ table DA
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Dispensing Visit Name'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: df7eb5b0-238b-4c91-aedf-22f7b0aab2d5
-		summarizeBy: none
-		sourceColumn: Dispensing Visit Name
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Dispense Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
@@ -400,6 +391,15 @@ table DA
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Dispense Visit Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e71ef108-143d-4154-ac96-f164a39166ce
+		summarizeBy: none
+		sourceColumn: Dispense Visit Name
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DA = m
 		mode: directQuery
 		source = ```
@@ -543,7 +543,7 @@ table DA
 				
 				SELECT
 				  SITE_INFOS.*,
-				  SV.VISIT AS `Dispensing Visit Name`,
+				  SV.VISIT AS `Dispense Visit Name`,
 				  DISPAMT_DATE AS `Dispense Date`,
 				  RETAMT_DATE AS `Return Date`,
 				  DISPAMT AS `# of Drug units Dispensed`,

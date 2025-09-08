@@ -1,0 +1,60 @@
+table Info
+	lineageTag: 46c08236-5693-4e63-962b-f665c014f0da
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2889f972-758c-4777-818f-9f214ce88500
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 4fd84916-1e6b-4d25-a9e3-7b4f50394c11
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 661c2a57-c836-4ee0-bad6-c195f69896d3
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 869f2e06-23da-4d34-8ef1-4ea9eee3d877
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Info = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "--Info Page Cards #(lf)#(lf)WITH INFO AS (#(lf)#(tab)SELECT#(tab)#(tab)#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(tab)#(tab)#(lf)#(tab)SCRFAILDT,#(lf)#(tab)ENRDDT,#(lf)#(tab)ENDTRTDT#(tab)#(tab)#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC#(lf)#(tab))#(lf)SELECT * FROM INFO", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

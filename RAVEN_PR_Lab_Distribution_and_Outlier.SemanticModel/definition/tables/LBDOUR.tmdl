@@ -1,0 +1,746 @@
+table LBDOUR
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	measure 'Dynamic Title Analysis #' =
+			
+			VAR C = IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {0}),"# Results in Standard Unit per IQR Outlier Category",IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {1}),"# Results in Standard Unit per UL LL Outlier Category"))
+			RETURN C
+		lineageTag: 7cc49325-a3ea-4b34-80b6-88e4a9a6ec36
+
+	measure 'Dynamic Title Analysis %' =
+			
+			VAR C = IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {0}),"% Results in Standard Unit per IQR Outlier Category",IF((SELECTEDVALUE('IQR Outlier/UL-LL Outlier'[Parameter Order]) IN {1}),"% Results in Standard Unit per UL LL Outlier Category"))
+			RETURN C
+		lineageTag: 1d70a569-a85f-4cb8-b749-ea52a1bd0a27
+
+	column lborres
+		dataType: double
+		formatString: 0
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 90f7b0db-341d-4943-830f-e70ab5d50be7
+		summarizeBy: none
+		sourceColumn: lborres
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column lborresu
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3d8cc4d3-f6f9-4099-9ce9-af809670ee4a
+		summarizeBy: none
+		sourceColumn: lborresu
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBSTRESN
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: decimal(17, 8)
+		lineageTag: 2338b8a4-ada8-4b32-8d5e-82eacef4b86d
+		summarizeBy: none
+		sourceColumn: LBSTRESN
+
+		annotation SummarizationSetBy = User
+
+	column LBSTRESU
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e1a17c38-9c18-4f99-88e6-c1081724a1b4
+		summarizeBy: none
+		sourceColumn: LBSTRESU
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBSTNRLO
+		dataType: double
+		sourceProviderType: decimal(17, 8)
+		lineageTag: 0bdbd90a-eabb-4d56-9818-3af66ed3b655
+		summarizeBy: sum
+		sourceColumn: LBSTNRLO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LBSTNRHI
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a320344a-c48e-4f95-9281-1498e37104a4
+		summarizeBy: none
+		sourceColumn: LBSTNRHI
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBORNRLO
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 03e3d485-066e-4555-9a2b-383699a10ec7
+		summarizeBy: sum
+		sourceColumn: LBORNRLO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBORNRHI
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a0e7df05-9fd2-4e37-85ae-57c9f6cdb9fc
+		summarizeBy: sum
+		sourceColumn: LBORNRHI
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBSTRESC
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dcfca553-87a7-4f07-89f0-f4235f378013
+		summarizeBy: none
+		sourceColumn: LBSTRESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_edcs
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 960ffcab-d07c-432b-8e7f-80c7d4120346
+		summarizeBy: none
+		sourceColumn: test_edcs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Low Range is Zero?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e84f07ef-4089-434c-bad9-756f5f3a4660
+		summarizeBy: none
+		sourceColumn: Low Range is Zero?
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBTESTCD
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 87d1549a-11f7-4efc-a0ed-c87d9363c1fb
+		summarizeBy: none
+		sourceColumn: LBTESTCD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 547d2e0f-32cf-43aa-89c3-24413f8d0630
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9645958f-fb0e-43f7-b4a0-4ab4071884fa
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f0bf7c19-06e5-4258-b1b1-42446f210e86
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3da6b3a1-c861-469b-9064-25bd81d0f372
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lab Test'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fbf5a8ec-380a-4bbe-9348-7d6807be7301
+		summarizeBy: none
+		sourceColumn: Lab Test
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category for Lab Test'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1d57e963-a400-4fa8-88a4-14aa16431be9
+		summarizeBy: none
+		sourceColumn: Category for Lab Test
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visit Number'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: e4a16ff4-96ea-4d6b-a647-ebe0a13bce77
+		summarizeBy: sum
+		sourceColumn: Visit Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visit
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 63ae63de-36ac-4305-836e-e43d57edc19f
+		summarizeBy: none
+		sourceColumn: Visit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planned Time Point Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9eec8aa0-e906-4694-bbb8-376985d2ba25
+		summarizeBy: none
+		sourceColumn: Planned Time Point Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date/Time of Specimen Collection'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eb6737fa-4b33-4c4f-98ee-105a5ef1811b
+		summarizeBy: none
+		sourceColumn: Date/Time of Specimen Collection
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Study Day of Start of H.E.'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 37574275-c625-43fb-900b-4e0fda272ca8
+		summarizeBy: sum
+		sourceColumn: Study Day of Start of H.E.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completion Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c2f2032a-efde-4bcf-bc3d-2769c32ac9cb
+		summarizeBy: none
+		sourceColumn: Completion Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Test Not Done'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 60f4b77e-ae12-41f5-9484-e551dbaa83e9
+		summarizeBy: none
+		sourceColumn: Reason Test Not Done
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fec3e1f2-40ef-41e9-af58-81e09d6c6611
+		summarizeBy: none
+		sourceColumn: Vendor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC-specific test name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 131c7117-aec1-4865-a43a-4bd48ab5bace
+		summarizeBy: none
+		sourceColumn: EDC-specific test name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specimen Condition'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 62268393-eff8-41be-8521-0c87a43d1958
+		summarizeBy: none
+		sourceColumn: Specimen Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDTM_BASIC_VIOLATION
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6bf8011c-86c7-4e33-922b-ba6bb635cd22
+		summarizeBy: none
+		sourceColumn: SDTM_BASIC_VIOLATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Study'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 84544118-e935-492e-a4ff-a790ec9baa00
+		summarizeBy: none
+		sourceColumn: DM Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_Site_Name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 72dde8cc-5e70-4f79-a2aa-dc13356720d5
+		summarizeBy: none
+		sourceColumn: Country_Site_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject with LB?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fb917745-7644-4727-9c0d-bd56130cba07
+		summarizeBy: none
+		sourceColumn: Subject with LB?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DM Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2656e3e8-1c72-4d13-b37d-abdc9ac85b2c
+		summarizeBy: none
+		sourceColumn: DM Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain_source
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 08ff31e2-6c79-4020-b805-7147d2ca538f
+		summarizeBy: none
+		sourceColumn: domain_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f8d1ddeb-711f-42b3-af2b-ce8b123e94b5
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bd556f5f-e825-4d80-839f-c0d4fa248aad
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cbab3795-1635-4c3c-b556-953c4f59397b
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 1ff37884-28a0-473c-8f04-0e125062a094
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Page Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: a6b44152-4b7e-403a-9831-379f82e09967
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Data Page Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SDTM Basic Violation'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0e239a7e-5974-4c96-b872-4cea810a5480
+		summarizeBy: none
+		sourceColumn: SDTM Basic Violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site GroupID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f33a1d50-214d-46a7-854a-b8956ec7a969
+		summarizeBy: none
+		sourceColumn: Site GroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country GroupID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 842c7715-ff21-4109-9ba7-c7d76a7332ff
+		summarizeBy: none
+		sourceColumn: Country GroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Total Extreme Outliers'
+		dataType: int64
+		sourceProviderType: int
+		lineageTag: 59c3e433-22c2-4fef-aa9b-e53c8e4fa737
+		summarizeBy: sum
+		sourceColumn: Site Total Extreme Outliers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Country Total Extreme Outliers'
+		dataType: int64
+		sourceProviderType: int
+		lineageTag: 3cd8aabd-4ad4-4f5d-8e13-6c290aae1d14
+		summarizeBy: sum
+		sourceColumn: Country Total Extreme Outliers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Site Total Lab Measurements'
+		dataType: int64
+		sourceProviderType: int
+		lineageTag: 5128765a-13de-48ae-94d7-eb3efbdc3d30
+		summarizeBy: sum
+		sourceColumn: Site Total Lab Measurements
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Country Total Lab Measurements'
+		dataType: int64
+		sourceProviderType: int
+		lineageTag: f16f6cc0-311e-4f0a-aaff-7033075adb2a
+		summarizeBy: sum
+		sourceColumn: Country Total Lab Measurements
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Site Risk Score'
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 831c2da2-2737-41bc-bc99-b77133d76569
+		summarizeBy: none
+		sourceColumn: Site Risk Score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Country Risk Score'
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1ddb8a22-16ec-447e-b649-ce1ae03cd225
+		summarizeBy: none
+		sourceColumn: Country Risk Score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Site Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: af5f5a11-ebed-46fd-bc8f-8fd39e25a49f
+		summarizeBy: none
+		sourceColumn: Site Risk Level
+		sortByColumn: FLAG_SORT_site
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c4ce7f62-5574-4a03-af8a-8a1407157b6f
+		summarizeBy: none
+		sourceColumn: Country Risk Level
+		sortByColumn: FLAG_SORT_country
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Site Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: faa1995b-ea75-4399-8358-ead0216e2ac1
+		summarizeBy: none
+		sourceColumn: Country Site Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 356148e7-4a09-4878-8c93-af466795f37a
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Central Lab Flag'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 74e4d8e9-d02d-4a89-b782-068c3798c70a
+		summarizeBy: none
+		sourceColumn: Central Lab Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: b58d065f-30d9-4011-b1d7-61ee5f172cf5
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: eb398aba-8510-4719-aee5-132b836fc7b3
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 07c79542-be89-49a4-a3df-3b3df502ce63
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1e1536b8-4300-433e-b331-85516fa6293a
+		summarizeBy: count
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reported Test Type'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fc377f24-c023-43a2-9f06-d0c543bbe2a5
+		summarizeBy: none
+		sourceColumn: Reported Test Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Row ID Column2'
+		type: calculated
+		lineageTag: 80a79bf8-741c-4e4d-a96a-396429f8b393
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Metric'
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c2b82fbf-cfbd-410f-9a19-be55918b29e1
+		summarizeBy: sum
+		sourceColumn: Site Metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Country Metric'
+		dataType: double
+		sourceProviderType: double
+		lineageTag: cede862a-a959-4dfc-8009-eb96129b9c79
+		summarizeBy: sum
+		sourceColumn: Country Metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ad08b2b4-81e5-4ff3-b5c6-727efac71ad9
+		summarizeBy: none
+		sourceColumn: pkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT_site
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5a42b6af-3845-49b6-a483-1a5b2642098b
+		summarizeBy: sum
+		sourceColumn: FLAG_SORT_site
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: dbab9e12-36fc-4c5d-925b-9c02a2355a1a
+		summarizeBy: sum
+		sourceColumn: FLAG_SORT_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column IQR_OUTLIER_ORDER
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 426352d1-1b23-4f1b-b6a0-db66ef5e0922
+		summarizeBy: sum
+		sourceColumn: IQR_OUTLIER_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clinically Significant, Collected'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 978f10d7-bb35-4b78-b5ac-86d9639028f6
+		summarizeBy: none
+		sourceColumn: Clinically Significant, Collected
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard Toxicity Grade'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f9237fd3-3040-4cb2-940b-195f866442ec
+		summarizeBy: none
+		sourceColumn: Standard Toxicity Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IQR Outlier Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ca6cafb8-9bff-4081-932b-8bf935f427a6
+		summarizeBy: none
+		sourceColumn: IQR Outlier Category
+		sortByColumn: IQR_OUTLIER_ORDER
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0ca5db20-6838-4c69-b75e-df04364820fd
+		summarizeBy: sum
+		sourceColumn: LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UL LL Outlier Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7bb21664-eda2-4b2f-b1fc-d3c097ae819c
+		summarizeBy: none
+		sourceColumn: UL LL Outlier Category
+		sortByColumn: LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avg Upper Limit'
+		dataType: double
+		sourceProviderType: decimal(21, 12)
+		lineageTag: 0b91a382-77a4-4b7d-b3c8-f3a4338c9da7
+		summarizeBy: sum
+		sourceColumn: Avg Upper Limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avg Lower Limit'
+		dataType: double
+		sourceProviderType: decimal(21, 12)
+		lineageTag: 4ce5818c-bc0c-478e-a2ea-3ca19bcb38eb
+		summarizeBy: sum
+		sourceColumn: Avg Lower Limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4d18ba87-5d2e-4e18-903b-43803ba95797
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LBDOUR = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "with LB as (#(lf)  select distinct#(lf)    lb.*,#(lf)    CASE#(lf)      WHEN#(lf)        LBORNRLO = 0.0#(lf)        OR LBSTNRLO = 0.0#(lf)      THEN#(lf)        'Yes'#(lf)      ELSE 'No'#(lf)    end as `Low Range is Zero?`#(lf)  from#(lf)    (#(lf)          select distinct#(lf)            lb.STUDYID as `Study`,#(lf)            lb.SUBJECTNAME as `Subject`,#(lf)            lb.lbtest as `Lab Test`,#(lf)            lb.LBTESTCD,#(lf)            concat(lb.lbtest, concat(' (', concat(lb.lbedcs, ')'))) as test_edcs,#(lf)            lb.lbcat as `Category for Lab Test`,#(lf)            lb.lborres,#(lf)            lb.lborresu,#(lf)            lb.visitnum `Visit Number`,#(lf)            lb.visit as `Visit`,#(lf)            lb.lbtpt as `Planned Time Point Name`,#(lf)            lb.lbdtc as `Date/Time of Specimen Collection`,#(lf)            lb.lbdy as `Study Day of Start of H.E.`,#(lf)            lb.lbstat as `Completion Status`,#(lf)            lb.lbreasnd as `Reason Test Not Done`,#(lf)            LBNAM as `Vendor Name`,#(lf)            LBEDCS as `EDC-specific test name`,#(lf)            LBSTRESU,#(lf)            LBSPCCND as `Specimen Condition`,#(lf)            lb.LBORNRLO,#(lf)            lb.LBORNRHI,#(lf)            lb.LBSTRESC,#(lf)            lb.SDTM_BASIC_VIOLATION,#(lf)            pkey,#(lf)            lb.OUTLIER_CATEGORY as `IQR Outlier Category`,#(lf)            lb.OUTLIER_CATEGORY_ORDER as IQR_OUTLIER_ORDER,#(lf)            lb.LBCNTFL as `Central Lab Flag`,#(lf)            lb.EDC_FORMlink as `Data Page Link`,#(lf)            lb.LBRTYP as `Reported Test Type`,#(lf)            LBSTRESN,#(lf)            LBSTNRLO,#(lf)            LBSTNRHI,#(lf)            LBCLSIG as `Clinically Significant, Collected`,#(lf)            LBTOXGR AS `Standard Toxicity Grade`,#(lf)            LBSTNRHI_AVG as `Avg Upper Limit`,#(lf)            LBSTNRLO_AVG as `Avg Lower Limit`,#(lf)            lb.LBSTNRHILO_AVG_OUTLIER_CATEGORY as `UL LL Outlier Category`,#(lf)            lb.LBSTNRHILO_AVG_OUTLIER_CATEGORY_ORDER#(lf)          from#(lf)            "&pSchemaName&"."&"v_csmm_lb lb#(lf)    ) lb#(lf)  where lb.LBSTRESC is not null#(lf)),#(lf)SITE_INFOS AS (#(lf)  SELECT DISTINCT#(lf)    a.STUDYID AS Study,#(lf)    a.Country,#(lf)    a.SiteName as Site,#(lf)    a.pkey,#(lf)    concat(a.SiteName, "" - "") AS SiteName,#(lf)    a.SUBJECTNAME,#(lf)    a.domain_source,#(lf)    a.SUBJECT_STATUS as `Subject Status`,#(lf)    a.ARM as Arm,#(lf)    a.ACTARM as `Actual Arm`,#(lf)    a.ARMNRS as `Reason Arm is Null`,#(lf)    a.SUBJECT_LOCKED as `Subject Locked`,#(lf)    a.EDC_FORMlink as `Data Page Link`,#(lf)    a.SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,#(lf)    a.SCRFAILDT,#(lf)    a.ENRDDT,#(lf)    a.ENDTRTDT#(lf)  FROM#(lf)    "&pSchemaName&"."&"v_csmm_lb a#(lf)),#(lf)GSM_SITE AS (#(lf)  select#(lf)    gsm.*,#(lf)    concat(gsm.Group_ID, concat(' - ', gsm.country)) as `Site`#(lf)  FROM#(lf)    "&pSchemaName&"."&"gsm_scores_lbdour gsm#(lf)  WHERE#(lf)    level = 'Site'#(lf)),#(lf)GSM_COUNTRY AS (#(lf)  select#(lf)    gsm.*,#(lf)    concat(gsm.Group_ID, concat(' - ', gsm.country)) as `Site`#(lf)  FROM#(lf)    "&pSchemaName&"."&"gsm_scores_lbdour gsm#(lf)  WHERE#(lf)    level = 'Country'#(lf))#(lf)SELECT distinct#(lf)  SITE_INFOS.Study as `DM Study`,#(lf)  SITE_INFOS.COUNTRY AS Country,#(lf)  SITE_INFOS.Site,#(lf)  concat(SITE_INFOS.SiteName, SITE_INFOS.COUNTRY) as Country_Site_Name,#(lf)  case#(lf)    when LB.SUBJECT is not null then 'Yes'#(lf)    else 'No'#(lf)  end as `Subject with LB?`,#(lf)  SITE_INFOS.SUBJECTNAME as `DM Subject`,#(lf)  SITE_INFOS.domain_source,#(lf)  SITE_INFOS.`Subject Status`,#(lf)  SITE_INFOS.Arm,#(lf)  SITE_INFOS.`Actual Arm`,#(lf)  SITE_INFOS.`Reason Arm is Null`,#(lf)  SITE_INFOS.`Subject Locked`,#(lf)  SITE_INFOS.`SDTM Basic Violation`,#(lf)  SITE_INFOS.SCRFAILDT,#(lf)  SITE_INFOS.ENRDDT,#(lf)  SITE_INFOS.ENDTRTDT,#(lf)  GSM_SITE.Group_ID as `Site GroupID`,#(lf)  GSM_COUNTRY.Group_ID as `Country GroupID`,#(lf)  GSM_SITE.numerator as `Site Total Extreme Outliers`,#(lf)  GSM_COUNTRY.numerator as `Country Total Extreme Outliers`,#(lf)  GSM_SITE.denominator as `Site Total Lab Measurements`,#(lf)  GSM_COUNTRY.denominator as `Country Total Lab Measurements`,#(lf)  GSM_SITE.metric as `Site Metric`,#(lf)  GSM_COUNTRY.metric as `Country Metric`,#(lf)  GSM_SITE.Score AS `Site Risk Score`,#(lf)  GSM_COUNTRY.Score AS `Country Risk Score`,#(lf)  GSM_SITE.FLAG as `Site Risk Level`,#(lf)  GSM_COUNTRY.FLAG as `Country Risk Level`,#(lf)  GSM_SITE.Site as `Country Site Name`,#(lf)  GSM_COUNTRY.Country as `Country Name`,#(lf)  CASE#(lf)    WHEN UPPER(gsm_site.flag) = 'HIGH' THEN 1#(lf)    WHEN UPPER(gsm_site.flag) = 'MEDIUM' THEN 2#(lf)    WHEN UPPER(gsm_site.flag) = 'LOW' THEN 3#(lf)  END AS FLAG_SORT_site,#(lf)  CASE#(lf)    WHEN UPPER(gsm_country.flag) = 'HIGH' THEN 1#(lf)    WHEN UPPER(gsm_country.flag) = 'MEDIUM' THEN 2#(lf)    WHEN UPPER(gsm_country.flag) = 'LOW' THEN 3#(lf)  END AS FLAG_SORT_country,#(lf)  LB.*,#(lf)  row_number() over (partition by LB.`EDC-specific test name` order by LB.Subject,LB.`Visit Number`) as `Row ID`#(lf)from#(lf)  SITE_INFOS#(lf)    LEFT JOIN GSM_SITE#(lf)      ON GSM_SITE.Group_ID = SITE_INFOS.Site#(lf)    LEFT JOIN GSM_COUNTRY#(lf)      ON GSM_COUNTRY.Group_ID = SITE_INFOS.Country#(lf)    LEFT JOIN LB#(lf)      ON LB.Subject = SITE_INFOS.SUBJECTNAME#(lf)      and LB.pkey = SITE_INFOS.pkey", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,48 @@
+table Country/Site
+	lineageTag: 750c3d5f-6543-433d-aa38-d1fdfc93d1d4
+
+	column Country/Site
+		lineageTag: 1a2600ca-b551-4722-9d72-3c87b764a155
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Country/Site Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Country/Site Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country/Site Fields'
+		isHidden
+		lineageTag: 3dd0a4a4-8a39-4105-8c55-098ce630da73
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Country/Site Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country/Site Order'
+		isHidden
+		formatString: 0
+		lineageTag: 31e0057d-0a57-4fb0-ae86-413e44c623fc
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country/Site = calculated
+		mode: import
+		source =
+				{
+				    ("Country", NAMEOF('AED'[Country]), 0),
+				    ("Site", NAMEOF('AED'[Country_Site_Name]), 1)
+				}
+
+	annotation PBI_Id = 44f402952e85431daaef12358c6dc474
+

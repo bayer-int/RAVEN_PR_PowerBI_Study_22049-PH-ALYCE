@@ -1,0 +1,24 @@
+table 'Dora #Subjects In Treatment'
+	lineageTag: fd11be61-e813-4b7c-8aa2-c5f0d93f9491
+
+	column SUBJECTNAME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 64607728-c0bb-40b9-a24a-2358ba703867
+		summarizeBy: none
+		sourceColumn: SUBJECTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dora #Subjects In Treatment' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: DoRa DoRe #(lf)Purpose: The purpose of this code is to fetch data from catalog_alyce_pr_dev_silver_poc.csmm_20275.v_csmm_ds to present in DoRa Dore dashboard.#(lf)Programmer: Sonika Garg (EFKQB)#(lf)Version: 0.1#(lf)Date: 11Jun2024#(lf)--------------------------------------------------------------*/#(lf)--Below code uses catalog_alyce_pr_dev_silver_poc.csmm_20275.v_csmm_ds to count the subjects in Treatment epoch#(lf)#(lf)SELECT DISTINCT SUBJECTNAME#(lf)FROM "&pSchemaName&"."& "v_csmm_ds DS#(lf)WHERE      #(lf)  UPPER(EPOCH) ='SCREENING'#(lf)  AND UPPER(DSDECOD) = 'COMPLETED' AND DOMAIN_SOURCE='DS' #(lf)  AND NOT EXISTS (SELECT 1 FROM "&pSchemaName&"."& "v_csmm_ds DS1 WHERE UPPER(EPOCH) != 'SCREENING'  #(lf)  AND DS1.DOMAIN_SOURCE='DS' #(lf) AND DS1.SUBJECTNAME = DS.SUBJECTNAME)#(lf)  AND NOT EXISTS (SELECT 1 FROM "&pSchemaName&"."& "v_csmm_ds DS1 WHERE UPPER(DSDECOD) = 'DATE OF LAST VISIT'  AND DS1.DOMAIN_SOURCE='DS' #(lf) AND DS1.SUBJECTNAME = DS.SUBJECTNAME)", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

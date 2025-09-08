@@ -1,0 +1,48 @@
+table 'Refresh Date'
+	lineageTag: 17311fae-3de1-48a8-b505-2816f779fa78
+
+	column STUDYID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1a2c735d-df2b-4593-9b9e-76779e93dbb1
+		summarizeBy: none
+		sourceColumn: STUDYID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest FORM Update date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: 584359d3-841d-455a-9698-e24968ae3a59
+		summarizeBy: none
+		sourceColumn: Latest FORM Update date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Latest Full Data Refresh Timestamp'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: 1ce9c293-e748-443c-9151-540341f425cf
+		summarizeBy: none
+		sourceColumn: Latest Full Data Refresh Timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Refresh Date' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: LBDOUR #(lf)Purpose: The purpose of this code is to fetch Refresh Date details.#(lf)Programmer: Anil Joshi (EPTIG)#(lf)Version: 1.0#(lf)Date: 01 Feb 2025#(lf)---------------------------------------------*/#(lf)WITH#(lf)#(lf)RD AS (select STUDYID,MAX(FORM_LASTMODIFIEDDATE) as FORM_LASTMODIFIEDDATE#(lf)#(lf)from "&pSchemaName&"."& "v_datarefresh_ts#(lf)#(lf)where domain = 'DM' GROUP BY STUDYID)#(lf)#(lf),#(lf)#(lf)ALL as (select STUDYID, MAX(FORM_LASTMODIFIEDDATE) as FORM_LASTMODIFIEDDATE#(lf)#(lf)from "&pSchemaName&"."& "v_datarefresh_ts#(lf)#(lf)where  domain = 'ALL' GROUP BY STUDYID)#(lf)#(lf) #(lf)#(lf)select RD.STUDYID, RD.FORM_LASTMODIFIEDDATE as `Latest FORM Update date`#(lf)#(lf), ALL.FORM_LASTMODIFIEDDATE as `Latest Full Data Refresh Timestamp`#(lf)#(lf)from RD INNER JOIN ALL on RD.STUDYID = ALL.STUDYID", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

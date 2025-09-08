@@ -1,0 +1,560 @@
+table FOD
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	column 'Event Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 47f89ee0-69f9-4a37-a262-a8907459b4e8
+		summarizeBy: none
+		sourceColumn: Event Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4b8a7cce-2aaa-4e94-970e-1ca38e4168f6
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 611331de-4045-40f1-9079-03e22457ddbb
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6a92597c-05c4-4df5-bec0-a046a494c7c8
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 7a68bf99-73d5-4d9d-9d1f-7b6e2c45dda4
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: c7a36d8d-5bb0-47c0-b327-fbdcdda00739
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: ddfdfbfd-0815-4641-86c9-4628dd8e788a
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: de2308d3-1079-44f9-8eaf-dc4de2fd6466
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9438133a-b985-40b0-b944-7b52194d0b78
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 34492ee3-50ea-4f8a-b242-1d4bafc5a69f
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Event
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2e8ac06a-4162-4f4c-8542-186687cac252
+		summarizeBy: none
+		sourceColumn: Event
+
+		annotation SummarizationSetBy = Automatic
+
+	column Form
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f222b780-a46b-4354-88fb-d77c17f527e9
+		summarizeBy: none
+		sourceColumn: Form
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form GUID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 23311336-7558-4930-bf37-1bc3a558dba7
+		summarizeBy: none
+		sourceColumn: Form GUID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 63ceae46-7736-4c73-8ab4-8f88f2da865f
+		summarizeBy: none
+		sourceColumn: Form Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Times Form was Submitted'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7164e6db-f7c8-4544-b784-57dbc7dcd5dc
+		summarizeBy: none
+		sourceColumn: Number of Times Form was Submitted
+
+		annotation SummarizationSetBy = User
+
+	column 'Intentionally Left Blank'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: d8a5e5b4-59c5-42c7-8aa4-4a6ef26e9b45
+		summarizeBy: none
+		sourceColumn: Intentionally Left Blank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason for Intentionally Left Blank'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 10f0532c-9799-46e6-a78c-79bb0085fdc3
+		summarizeBy: none
+		sourceColumn: Reason for Intentionally Left Blank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Datetime form created'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 407e2b79-8bee-4852-8e97-f3233b1638d5
+		summarizeBy: none
+		sourceColumn: Datetime form created
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Datetime form first submitted'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: f8b670e3-fce1-420b-a0bb-d040472b0fc4
+		summarizeBy: none
+		sourceColumn: Datetime form first submitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Datetime form last submitted'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 73018561-dcd3-41cc-9f13-c88b013e84af
+		summarizeBy: none
+		sourceColumn: Datetime form last submitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c0dd2727-ea86-4d4e-a578-82c2aef8e883
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 82065030-a53a-4d83-8d04-27c59f5f6a59
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form Last Modified Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: a30e7816-277d-4138-af0f-05d740d3b303
+		summarizeBy: none
+		sourceColumn: Form Last Modified Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Form Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 6ac6da02-8200-4360-bfaa-983759ef02f7
+		summarizeBy: none
+		sourceColumn: Form Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6a28c1ef-9b4c-4aff-aea0-51e2e7270a64
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: da8ca251-4b99-40ae-87e7-56159bad1046
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Form Data Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d754b032-2817-4488-af8d-b06e739bdd2f
+		summarizeBy: none
+		sourceColumn: Form Data Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column '<91 days flag'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eccd9889-55ad-4913-a6a4-3a3c472ee9e8
+		summarizeBy: none
+		sourceColumn: <91 days flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Event to FIRST Form Submit (Days)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 184f0565-1cb4-4de8-b733-449b27b72bf0
+		summarizeBy: none
+		sourceColumn: Event to FIRST Form Submit (Days)
+
+		annotation SummarizationSetBy = User
+
+	column 'Event to LAST Form Submit (Days)'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ffdb649c-b68f-46d4-8995-399c332502cd
+		summarizeBy: none
+		sourceColumn: Event to LAST Form Submit (Days)
+
+		annotation SummarizationSetBy = User
+
+	column 'Event to FIRST Form Submit (Days) Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 057e4827-900a-4e9f-a331-a15e60231503
+		summarizeBy: none
+		sourceColumn: Event to FIRST Form Submit (Days) Category
+		sortByColumn: 'Event to FIRST Form Submit (Days) Category sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Event to FIRST Form Submit (Days) Category sorting'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e18ce68f-182d-4b65-a38c-fc702b57d92b
+		summarizeBy: none
+		sourceColumn: Event to FIRST Form Submit (Days) Category sorting
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Event to LAST Form Submit (Days) Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4602870b-5315-4462-b815-5fc9e2e20fad
+		summarizeBy: none
+		sourceColumn: Event to LAST Form Submit (Days) Category
+		sortByColumn: 'Event to LAST Form Submit (Days) Category sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Event to LAST Form Submit (Days) Category sorting'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d324885d-370e-4d1c-8b5e-5edfad940826
+		summarizeBy: none
+		sourceColumn: Event to LAST Form Submit (Days) Category sorting
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 0f97e6f0-fe6d-485a-b7a3-500d745cb483
+		summarizeBy: none
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column denominator
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 42ba992f-1cec-41ac-980b-f25c228ed205
+		summarizeBy: none
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ed0fc418-7fa2-4196-8043-058c7e98d0bc
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KRI Metric'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 8365ece3-a038-412c-9c18-b157a2ab3c11
+		summarizeBy: none
+		sourceColumn: KRI Metric
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Score'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 2ee2df81-3447-4340-9d9f-b9a055934c91
+		summarizeBy: none
+		sourceColumn: Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e4503c52-7c70-4841-a378-982bf4053d3a
+		summarizeBy: none
+		sourceColumn: Site Risk Level
+		sortByColumn: 'Site Risk Level sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e2620dba-6a64-4794-a27f-061b7da3672d
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator_country
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 3ae51909-3fa0-4526-aadb-7975b7eeb34d
+		summarizeBy: none
+		sourceColumn: numerator_country
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column denominator_country
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: f5a17b23-576c-46b8-978d-c2661555d367
+		summarizeBy: none
+		sourceColumn: denominator_country
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column group_id_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b30cef7f-84c3-4f11-af84-e393c792c148
+		summarizeBy: none
+		sourceColumn: group_id_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KRI Metric country'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 4df90b40-ddb5-469a-a2b1-b332e75af8ac
+		summarizeBy: none
+		sourceColumn: KRI Metric country
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Score Country'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 843af40b-39ac-4e59-904d-1de37aa1a456
+		summarizeBy: none
+		sourceColumn: Risk Score Country
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 083a0eab-f65d-4738-83fd-30d04d3fc7be
+		summarizeBy: none
+		sourceColumn: Country Risk Level
+		sortByColumn: 'Country Risk Level sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 79d3a61e-ec68-466f-abb4-5ba90f4951a0
+		summarizeBy: none
+		sourceColumn: level_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cdbc0d3b-4aa2-43f1-824c-0389b4300134
+		summarizeBy: none
+		sourceColumn: SITE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 517e6c61-c495-4870-b713-6306aaab537f
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Risk Level sorting'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2f33dc2e-53fa-4019-a286-9753b47275da
+		summarizeBy: none
+		sourceColumn: Site Risk Level sorting
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Risk Level sorting'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 94e9adcc-bd95-4b9e-b344-1f2817195bca
+		summarizeBy: none
+		sourceColumn: Country Risk Level sorting
+
+		annotation SummarizationSetBy = User
+
+	partition FOD = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data],"/*--------------------------------------------------------------#(lf)Report Name: FOD#(lf)Purpose: The purpose of this code is to fetch data from sys_form to present in FOD Report. #(lf)Programmer: Harsh Patidar (EHNHU) #(lf)Version: 1.0#(lf)Date: 24Mar2024 #(lf)Notes: We are using WITH clause(CTE) for 1 table.#(lf)--------------------------------------------------------------*/#(lf)--Below code to fetch records present in sys_form table.#(lf)With FOD as (#(lf)#(tab)select  #(lf)#(tab)#(tab)STUDY_NAME as `Study`,#(lf)#(tab)#(tab)SUBJECT_NAME as `Subject`, -- all subjects equal to DM table   ***#(lf)#(tab)#(tab)initcap(Country) as `Country`,#(lf)#(tab)#(tab)initcap(SiteName) as `Site`,#(lf)#(tab)#(tab)concat(initcap(SITENAME), '-', initcap(COUNTRY)) AS `SiteCountry`,#(lf)#(tab)#(tab)SITE_NUMBER,#(lf)    #(tab)EVENT as `Event`,#(lf)    #(tab)FORM as `Form`,#(lf)#(tab)#(tab)FORM_GUID as `Form GUID`,#(lf)    #(tab)STATUS as `Form Status`,#(lf) #(tab)#(tab)NSUBMITS as `Number of Times Form was Submitted`,#(lf)#(tab)#(tab)ILB as `Intentionally Left Blank`,#(lf)#(tab)#(tab)ILBREAS as `Reason for Intentionally Left Blank`,#(lf)#(tab)#(tab)CREATEDT as `Datetime form created`,#(lf)#(tab)#(tab)EVENTDT as `Event Date`,#(lf)#(tab)#(tab)FIRSTSUBMITDT as `Datetime form first submitted`,#(lf)#(tab)#(tab)LASTSUBMITDT as `Datetime form last submitted`,#(lf)#(tab)#(tab)FLOOR(EDT_SUBM) as `Event to FIRST Form Submit (Days)`,#(lf)#(tab)#(tab)datediff(day,EVENTDT,LASTSUBMITDT) as `Event to LAST Form Submit (Days)`,#(tab)#(lf)#(tab)#(tab)LOCKED as `Form Locked`, #(lf)#(tab)#(tab)FORM_LASTMODIFIEDDATE as `Form Last Modified Date`,#(lf)#(tab)#(tab)FORM_DATASOURCE as `Form Data Source`,#(lf)#(tab)#(tab)SCRFAILDT as `SCRFAILDT`, -- for info page card visuals#(lf)#(tab)#(tab)ENRDDT as `ENRDDT` , -- for info page card visuals#(lf)#(tab)#(tab)ENDTRTDT as `ENDTRTDT`, -- for info page card visuals#(lf)#(tab)#(tab)SUBJECT_STATUS as `Subject Status`, #(lf)#(tab)#(tab)ARM as `Arm`,#(lf)#(tab)#(tab)ACTARM as `Actual Arm`,#(lf)#(tab)#(tab)ARMNRS as `Reason Arm is Null`,#(lf)#(tab)#(tab)SUBJECT_LOCKED as `Subject Locked`,#(lf)#(tab)#(tab)EDC_FORMlink as `EDC Form Link`#(lf)#(tab)#(tab)from "&pSchemaName&"."&"v_sys_form#(lf)#(tab) )  -- FOD end here#(lf)#(lf)--Main query start here#(lf)select FOD.*,#(lf)#(tab)#(tab)case when date_diff(MAX(osrl1.LOAD_TIMESTAMP) OVER (PARTITION BY FOD.`Study`), `Datetime form first submitted`) < 91 then 'Yes' else 'No' end as `<91 days flag`,CASE 
+							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0 AND 5 THEN '0-5 days'
+							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6 AND 10 THEN '6-10 days'
+							WHEN `Event to FIRST Form Submit (Days)` > 10 THEN '>10 days'
+						END AS `Event to FIRST Form Submit (Days) Category`,
+						CASE 
+							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0 AND 5  THEN 'A'
+							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6 AND 10 THEN 'B'
+							WHEN `Event to FIRST Form Submit (Days)` > 10 THEN 'C'
+						END AS `Event to FIRST Form Submit (Days) Category sorting`,        
+						CASE 
+							WHEN `Event to LAST Form Submit (Days)` BETWEEN 0 AND 5 THEN '0-5 days'
+							WHEN `Event to LAST Form Submit (Days)` BETWEEN 6 AND 10 THEN '6-10 days'
+							WHEN `Event to LAST Form Submit (Days)` > 10 THEN '>10 days'
+						END AS `Event to LAST Form Submit (Days) Category`,
+						CASE 
+							WHEN `Event to LAST Form Submit (Days)` BETWEEN 0 AND 5  THEN 'A'
+							WHEN `Event to LAST Form Submit (Days)` BETWEEN 6 AND 10 THEN 'B'
+							WHEN `Event to LAST Form Submit (Days)` > 10 THEN 'C'
+						END AS `Event to LAST Form Submit (Days) Category sorting`,#(lf)#(lf) #(tab)#(tab)osrl.`numerator`,#(lf)        osrl.`denominator`,#(lf)        osrl.`group_id`,#(lf)        round(osrl.metric, 1) as `KRI Metric`,#(lf)        round(osrl.score, 1)  as `Risk Score`,#(lf)        osrl.flag as `Site Risk Level`,#(lf)        osrl.level as `level`,#(lf)        osrl1.numerator as `numerator_country`,#(lf)        osrl1.denominator as  `denominator_country`,#(lf)        osrl1.group_id as `group_id_country`,#(lf)        round(osrl1.metric, 1) as `KRI Metric country`,#(lf)        round(osrl1.score, 1) as `Risk Score Country`,#(lf)        osrl1.flag as `Country Risk Level`,#(lf)        osrl1.level  as `level_country`,#(lf)        CASE WHEN UPPER(osrl.flag) = 'HIGH' THEN 1#(lf)             WHEN UPPER(osrl.flag) = 'MEDIUM' THEN 2 #(lf)#(tab)#(tab)#(tab) WHEN UPPER(osrl.flag) = 'LOW' THEN 3 END AS `Site Risk Level sorting`, #(lf)        CASE WHEN UPPER(osrl1.flag) = 'HIGH' THEN 1#(lf)             WHEN UPPER(osrl1.flag) = 'MEDIUM' THEN 2 #(lf)#(tab)#(tab)#(tab) WHEN UPPER(osrl1.flag) = 'LOW' THEN 3 END AS `Country Risk Level sorting`#(lf)#(lf) FROM FOD#(lf)LEFT JOIN (#(lf)  SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN ( SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )#(lf)) osrl #(lf)  ON upper(FOD.SITE_NUMBER) = upper(osrl.GROUP_ID) AND osrl.level = 'Site'#(lf)  LEFT JOIN (#(lf)  SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN ( SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )#(lf)) osrl1 #(lf)  ON upper(FOD.`Country`) = upper(osrl1.GROUP_ID) AND osrl1.level = 'Country' #(lf)--Main query end here", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

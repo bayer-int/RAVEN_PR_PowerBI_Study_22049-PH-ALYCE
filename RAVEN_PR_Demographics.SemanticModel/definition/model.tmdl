@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DM","Measure","pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Env","pReportVersion","Refresh Date"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.145.1457.0 (25.07)+6e87ffa743c5aa106a85a0b5e383d76d522045ba
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DM
+ref table Measure
+ref table 'Select Details'
+ref table Dimension
+ref table 'Compare To'
+ref table 'Compare with'
+ref table Dimension_Site
+ref table Env
+ref table pReportVersion
+ref table 'Refresh Date'
+
+ref cultureInfo en-US
+

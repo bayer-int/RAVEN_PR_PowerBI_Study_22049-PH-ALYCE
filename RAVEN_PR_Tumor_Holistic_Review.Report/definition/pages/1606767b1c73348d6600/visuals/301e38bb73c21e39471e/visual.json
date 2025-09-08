@@ -1,0 +1,392 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "301e38bb73c21e39471e",
+  "position": {
+    "x": 0,
+    "y": 139.08814589665653,
+    "z": 0,
+    "height": 580.66869300911856,
+    "width": 1280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "SUBJECTNAME"
+                }
+              },
+              "queryRef": "Thor.SUBJECTNAME",
+              "nativeQueryRef": "Subject",
+              "displayName": "Subject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "TRCAT"
+                }
+              },
+              "queryRef": "Thor.TRCAT",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "TRSCAT"
+                }
+              },
+              "queryRef": "Thor.TRSCAT",
+              "nativeQueryRef": "Sub Category",
+              "displayName": "Sub Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "TRASMTTX"
+                }
+              },
+              "queryRef": "Thor.TRASMTTX",
+              "nativeQueryRef": "Assessment Number1",
+              "displayName": "Assessment Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "max_TRSPID"
+                }
+              },
+              "queryRef": "Thor.max_TRSPID",
+              "nativeQueryRef": "Lesion Number of Max Date",
+              "displayName": "Lesion Number of Max Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "min_TRSPID"
+                }
+              },
+              "queryRef": "Thor.min_TRSPID",
+              "nativeQueryRef": "Lesion Number of Min Date",
+              "displayName": "Lesion Number of Min Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "MAXTRDTC"
+                }
+              },
+              "queryRef": "Thor.MAXTRDTC",
+              "nativeQueryRef": "Maximum Date of Procedure",
+              "displayName": "Maximum Date of Procedure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "MinTRDTC"
+                }
+              },
+              "queryRef": "Thor.MinTRDTC",
+              "nativeQueryRef": "Minimum Date of Procedure",
+              "displayName": "Minimum Date of Procedure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thor"
+                    }
+                  },
+                  "Property": "diff"
+                }
+              },
+              "queryRef": "Sum(Thor.diff)",
+              "nativeQueryRef": "Difference between Max & Min Date Procedure",
+              "displayName": "Difference between Max & Min Date Procedure"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Thor"
+                  }
+                },
+                "Property": "SUBJECTNAME"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "131.2857127524648D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.max_TRSPID"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.3462464183215D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.min_TRSPID"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "159.6018251118679D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.MAXTRDTC"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140.094235246516D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.MinTRDTC"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "163.5411835455624D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Thor.diff)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "138.61701965983335D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.TRSCAT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.64437639250703D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Thor.TRCAT"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listing'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter92fb81f9689039caf123",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Thor"
+              }
+            },
+            "Property": "diff"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Thor",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "diff"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "isHiddenInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

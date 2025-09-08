@@ -1,20 +1,6 @@
 # Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+This Git repository stores and track changes to the report templates of RAVEN PR. From here study instances of reports are created via forking of this Git repository for a specific study. Power BI reports are stored in PBIP file format. Git branching and Power BI workspace deployment concept is defined in Wiki and GxP documentation. 
 
 # Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+Please use Power BI Desktop and enable use of PBIP files to work with and to contribute to this repository. Use Microsoft VS Code to clone the Git repository to your local machine and to commit, push and pull updates. 
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
-
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
-
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)

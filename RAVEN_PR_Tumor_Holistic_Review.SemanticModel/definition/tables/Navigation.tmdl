@@ -1,0 +1,52 @@
+table Navigation
+	lineageTag: 291092b0-5fa1-4e95-b9e2-1edc5fd35780
+
+	column Navigation
+		lineageTag: 8b6e44ca-19e0-4ebe-814b-a2c592d82b16
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Navigation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Navigation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Fields'
+		isHidden
+		lineageTag: 3edd3906-aec2-4554-bb7a-e748c64963a5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Navigation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Navigation Order'
+		isHidden
+		formatString: 0
+		lineageTag: fbeca327-11e3-49af-8ae2-861ded0584e1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Navigation = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('Thor'[Study]), 1),
+				    ("Country", NAMEOF('Thor'[Country]), 2),
+				    ("Site", NAMEOF('Thor'[Country Site]), 3),
+				    ("Error Category", NAMEOF('Thor'[ERROR]), 0),
+				    ("Sub Category", NAMEOF('Thor'[Sub Category]), 4),
+				     ("Subject", NAMEOF('Thor'[Subject]), 5)
+				}
+
+	annotation PBI_Id = 81f765b77061460bba9dcfae8386ea7f
+

@@ -1,0 +1,55 @@
+table Parameter
+	lineageTag: 9149e260-435a-4147-b0e0-9361c8665075
+
+	column Parameter
+		lineageTag: 18312bc2-ca6c-462f-a677-c81d3899b5f2
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 6bce4aec-a4aa-4b44-901c-cd2a1500b866
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 9513e80e-cedf-45c8-9cd7-95a18ceee1fb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parameter2 = Parameter[Parameter]
+		lineageTag: 8a637b89-4471-4702-b560-20c5e4df4407
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF('CM'[Study]), 0),
+				    ("Country", NAMEOF('CM'[Country]), 1),
+				    ("Site", NAMEOF('CM'[SiteCountry]), 2)
+				}
+
+	annotation PBI_Id = 2cd4bea27abf40faa9b6b302b8d35707
+

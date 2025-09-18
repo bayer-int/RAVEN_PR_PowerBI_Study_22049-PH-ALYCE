@@ -3,7 +3,6 @@ param (
 	[string] $clientId,
 	[string] $clientSecret,
 	[string] $tenantId
-	#[string] $studyId
 )
 
 
@@ -24,8 +23,11 @@ if (-not $WorkspaceName) {
 $workspaceId = (Get-PowerBIWorkspace -Name $WorkspaceName).Id
 
 write-host "Fetching the list of the Reports for which SQL Token needs to be refereshed."
-$reportsList =  Get-ChildItem -Name -Filter "*.Report"
-write-host "The list of the Reports are as below:"
+
+# Get report folders
+$rootPath = Split-Path -Path $PSScriptRoot -Parent
+$reportsList = Get-ChildItem -Path $rootPath -Directory -Filter "*.Report"
+Write-Host "Found reports:"
 echo $reportsList
 foreach ($item in $reportsList)
 {
@@ -72,53 +74,67 @@ write-host ("Generating the token for Databricks Authentication")
     write-host ("Token for Databricks Authentication generated successfully")
     write-host ("Token will expire on: $tokenExpiry")
 
-foreach ($item in $reportsList)
-{
-	$name = ("$item." -split  "\.")[0]
-	$ModelName = $name -replace "_", " "
-	$ReportName = $name -replace "_", " "
-	$pbipSemanticModelPath = $name  + ".SemanticModel"
-	$pbipReportPath = $name  + ".Report"
-	
-	write-host "Starting the SQL Credential update/refresh with new token for the Report -- $ReportName"
-    $dataset = Get-PowerBIDataset -WorkspaceId $workspaceId | Where-Object { $_.Name -EQ $ReportName }
+    # Validate Workspace ID
+    $workspace = Get-PowerBIWorkspace -Name $WorkspaceName
+    if (-not $workspace) {
+        Write-Host "Workspace '$WorkspaceName' not found. Exiting script."
+        exit 1
+    }
+    $workspaceId = $workspace.Id
+    Write-Host "Workspace ID: $workspaceId"
+
+    # List available datasets for debugging
+    Write-Host "Available datasets in workspace:"
+    Get-PowerBIDataset -WorkspaceId $workspaceId | ForEach-Object { Write-Host "- $($_.Name)" }
+
+    foreach ($item in $reportsList) {
+    $name = $item.Name
+    $ModelName = $name -replace "_", " "
+    $ReportName = $name -replace "_", " " -replace "\.Report$", ""
+    $pbipSemanticModelPath = $name  + ".SemanticModel"
+    $pbipReportPath = $name  + ".Report"
+
+    Write-Host "Starting the SQL Credential update/refresh with new token for the Report -- $ReportName"
+
+    # Normalize names for comparison
+    $normalizedReportName = $ReportName.Trim().ToLower()
+    $dataset = Get-PowerBIDataset -WorkspaceId $workspaceId | Where-Object {
+        $_.Name.Trim().ToLower() -eq $normalizedReportName
+    }
+    if (-not $dataset) {
+        Write-Host "Dataset not found for report: $ReportName. Skipping..."
+        continue
+    }
+
     $datasetId = $dataset.Id
     Write-Output "datasetId: $datasetId"
 
-    $datasource = Get-PowerBIDatasource -WorkspaceId $workspaceId -DatasetId $dataset.Id
-    Write-Output "datasource: $datasource"
-
+    # Proceed with datasource retrieval and update
     $datasourceUrl = "groups/$workspaceId/datasets/$datasetId/datasources"
-    Write-Output "datasourceUrl: $datasourceUrl"
-
     $datasourcesResult = Invoke-PowerBIRestMethod -Method Get -Url $datasourceUrl | ConvertFrom-Json
-    Write-Output "datasourcesResult: $datasourcesResult"
+
+    if (-not $datasourcesResult.value) {
+        Write-Host "No datasources found for dataset: $ReportName. Skipping..."
+        continue
+    }
 
     $datasource = $datasourcesResult.value[0]
     $gatewayId = $datasource.gatewayId
     $datasourceId = $datasource.datasourceId
     $datasourePatchUrl = "gateways/$gatewayId/datasources/$datasourceId"
-    Write-Output "datasourePatchUrl: $datasourePatchUrl"
 
-    # create HTTP request body to patch datasource credentials
     $patchBody = @{
-      "credentialDetails" = @{
-        "credentialType" = "OAuth2"
-        "credentials" = "{""credentialData"":[{""name"":""accessToken"",""value"":""$DATABRICKS_TOKEN""}]}"
-        "encryptedConnection" =  "NotEncrypted"
-        "encryptionAlgorithm" = "None"
-        "privacyLevel" = "Organizational"
-        "useEndUserOAuth2Credentials" = "True"
-      }
+        "credentialDetails" = @{
+            "credentialType" = "OAuth2"
+            "credentials" = "{""credentialData"":[{""name"":""accessToken"",""value"":""$DATABRICKS_TOKEN""}]}"
+            "encryptedConnection" = "NotEncrypted"
+            "encryptionAlgorithm" = "None"
+            "privacyLevel" = "Organizational"
+            "useEndUserOAuth2Credentials" = "true"
+        }
     }
 
-    #Write-Output $patchBody
-
-    # Convert body contents to JSON
     $patchBodyJson = ConvertTo-Json -InputObject $patchBody -Depth 6 -Compress
-    Write-Output $patchBodyJson
-
-    # Execute PATCH request to set datasource credentials
     $maxRetries = 3
     $retryCount = 0
     $success = $false
@@ -126,22 +142,20 @@ foreach ($item in $reportsList)
     while (-not $success -and $retryCount -lt $maxRetries) {
         try {
             $response = Invoke-PowerBIRestMethod -Method Patch -Url $datasourePatchUrl -Body $patchBodyJson
-            $response.value
+            Write-Host "SQL Credential updated successfully for the Report -- $ReportName"
             $success = $true
-            Write-Host "$($response.value) SQL Credential has been updated successfully for the Report -- $ReportName"
         } catch {
             $retryCount++
-            Write-Host "Attempt $retryCount failed. Retrying..."
+            Write-Host "Attempt $retryCount failed for $ReportName. Retrying..."
             Start-Sleep -Seconds 5
         }
     }
 
     if (-not $success) {
-        Write-Host "Failed to update datasource credentials after $maxRetries attempts."
-    }  
+        Write-Host "Failed to update datasource credentials after $maxRetries attempts for $ReportName."
+        continue
+    }
 
-  
-    # Refresh the dataset after updating credentials
+    # Refresh the dataset
     Refresh-Dataset -workspaceId $workspaceId -datasetId $datasetId
 }
-

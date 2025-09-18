@@ -135,6 +135,8 @@ write-host ("Generating the token for Databricks Authentication")
     }
 
     $patchBodyJson = ConvertTo-Json -InputObject $patchBody -Depth 6 -Compress
+
+    # Execute PATCH request to set datasource credentials
     $maxRetries = 3
     $retryCount = 0
     $success = $false
@@ -142,8 +144,9 @@ write-host ("Generating the token for Databricks Authentication")
     while (-not $success -and $retryCount -lt $maxRetries) {
         try {
             $response = Invoke-PowerBIRestMethod -Method Patch -Url $datasourePatchUrl -Body $patchBodyJson
-            Write-Host "SQL Credential updated successfully for the Report -- $ReportName"
+            $response.value
             $success = $true
+            Write-Host "$($response.value) SQL Credential has been updated successfully for the Report -- $ReportName"
         } catch {
             $retryCount++
             Write-Host "Attempt $retryCount failed for $ReportName. Retrying..."
@@ -156,6 +159,6 @@ write-host ("Generating the token for Databricks Authentication")
         continue
     }
 
-    # Refresh the dataset
+    # Refresh the dataset after updating credentials
     Refresh-Dataset -workspaceId $workspaceId -datasetId $datasetId
 }

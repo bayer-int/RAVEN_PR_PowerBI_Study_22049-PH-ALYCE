@@ -1,0 +1,654 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Con/Site_Per",
+  "name": "d7c6485783d020bda729",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "e0ca32ec5dba717ff181",
+      "d869c82749cc8b4a4246",
+      "ee1f451b590e8bed63d0",
+      "4f679ba2858cc859333d",
+      "03035f019dd0316125c5",
+      "dfcd0f47952f93d8b64a",
+      "f1dc22aee35b80a64b13"
+    ]
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "b0867bb96180e08fea4d",
+    "filters": {
+      "byExpr": [
+        {
+          "name": "Filter538db74246f45de873d3",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SUBJECT_STATUS"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter48b85ef39f684b6bb35e",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "Country"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filtere7d57c426093e79524c7",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "Site"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filterc9797aceed757806851f",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SUBJECT"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter2404ddee7c5208c5d346",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SystemOrganClass"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "Filter57c6afe6fafedcf613d7",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "PreferredTerm"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "1a97466059f3af0cbf5e",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "Medical_History_Event_Pre_Specified"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "8a9fac032da7b2a45d4a",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "MHOCCUR"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "5c646a53002aa02817ad",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SubjectswithMH"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "bc21f90cf53d3e298e82",
+          "type": "Advanced",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "m",
+                "Entity": "MH",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "Not": {
+                    "Expression": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "SDTM_BASIC_VIOLATION"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Y'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MH"
+                }
+              },
+              "Property": "SDTM_BASIC_VIOLATION"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "b0867bb96180e08fea4d": {
+        "visualContainers": {
+          "62e7dbef416c35f8f687": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "ea7b2282d2e55a47c437": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "d869c82749cc8b4a4246": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "dfcd0f47952f93d8b64a": {
+            "filters": {
+              "byName": {
+                "Filter6a9b1bcd330801160a09": {
+                  "name": "Filter6a9b1bcd330801160a09",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "SystemOrganClass"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filter0f518188b1904cca6023": {
+                  "name": "Filter0f518188b1904cca6023",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "MH"
+                                }
+                              },
+                              "Property": "AllAESubject"
+                            }
+                          },
+                          "Function": 2
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "MH"
+                                    }
+                                  },
+                                  "Property": "AllAESubject"
+                                }
+                              },
+                              "Function": 2
+                            }
+                          },
+                          "Scope": []
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "2c0f4de8a212ea012b2b": {
+                  "name": "2c0f4de8a212ea012b2b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "MH"
+                            }
+                          },
+                          "Property": "AllAESubject"
+                        }
+                      },
+                      "Function": 2
+                    }
+                  }
+                }
+              ],
+              "projections": {
+                "Y": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Country/Site"
+                          }
+                        },
+                        "Property": "Country/Site"
+                      }
+                    },
+                    "index": 0,
+                    "length": 0
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e72f0b87557f69508c16": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ee74f7e16c7630edb725",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Country/Site"
+                        }
+                      },
+                      "Property": "Country/Site"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Country/Site",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "Country/Site Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''MH''[Country]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Country/Site"
+                        }
+                      },
+                      "Property": "Country/Site"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Country/Site"
+                              }
+                            },
+                            "Property": "Country/Site Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''MH''[Country]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Country"
+                }
+              ]
+            }
+          },
+          "03035f019dd0316125c5": {
+            "filters": {
+              "byName": {
+                "Filtere1196b7225b4d9b0b4fa": {
+                  "name": "Filtere1196b7225b4d9b0b4fa",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "PreferredTerm"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "d988510adfc24bb9da68": {
+                  "name": "d988510adfc24bb9da68",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "Site Country Name"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Rows": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  },
+                  {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Country/Site"
+                          }
+                        },
+                        "Property": "Country/Site"
+                      }
+                    },
+                    "index": 0,
+                    "length": 0
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "858733c00ad560860b07": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "d32d8f3cb3b33131bdad": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

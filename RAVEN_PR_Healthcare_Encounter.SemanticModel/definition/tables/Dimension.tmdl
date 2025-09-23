@@ -1,0 +1,55 @@
+table Dimension
+	lineageTag: 83373fc9-fb75-4e72-aa86-fe0229761c2e
+
+	column Parameter
+		lineageTag: f0f9351a-2edd-4f8e-9390-f8f37f8bdaef
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: c68ddaf1-72c0-4732-9f5c-8d0950bbcc7a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "kind": 2,
+				  "version": 3
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 7a7c0806-c9bd-4e46-9496-e69e1002dd67
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parameter2 = Switch ('Dimension'[Parameter], "Overall","Overall","Country","Countries","Site","Sites")
+		lineageTag: 135bc14c-a9cc-4676-97ae-eae4a584e6c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dimension = calculated
+		mode: import
+		source =
+				{
+				    ("Overall", NAMEOF(HO[nav_study]), 0),
+				    ("Country", NAMEOF(HO[nav_Country]), 1),
+				    ("Site", NAMEOF(HO[nav_site]), 2)
+				}
+
+	annotation PBI_Id = 52ea0deb10bd43deaac3e644b1d88972
+

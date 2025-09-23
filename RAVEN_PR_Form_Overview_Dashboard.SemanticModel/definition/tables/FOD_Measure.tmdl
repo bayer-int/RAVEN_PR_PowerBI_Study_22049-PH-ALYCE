@@ -11,8 +11,6 @@ table FOD_Measure
 			var _defsc = CALCULATE( COUNT(FOD[Form]),ALLSELECTED(FOD[Event to FIRST Form Submit (Days) Category]),ALLSELECTED(FOD[Event to FIRST Form Submit (Days) Category sorting]))
 			var _delsc = CALCULATE( COUNT(FOD[Form]),ALLSELECTED(FOD[Event to LAST Form Submit (Days) Category]),ALLSELECTED(FOD[Event to LAST Form Submit (Days) Category sorting]))
 			var _ntfs = CALCULATE( COUNT(FOD[Form]),ALLSELECTED(FOD[Number of Times Form was Submitted]))
-			var _ilb = CALCULATE( COUNT(FOD[Form]),ALLSELECTED(FOD[Intentionally Left Blank]))
-			var _rilb = CALCULATE( COUNT(FOD[Form]),ALLSELECTED(FOD[Reason for Intentionally Left Blank]))
 			
 			var _selectedColorBy = MIN('Color By'[Color By])  // Get the selected value from the Color By field
 			
@@ -22,8 +20,6 @@ table FOD_Measure
 			    _selectedColorBy = "Event to FIRST Form Submit (Days) Category", DIVIDE(COUNT(FOD[Form]),_defsc),
 			    _selectedColorBy = "Event to LAST Form Submit (Days) Category", DIVIDE(COUNT(FOD[Form]),_delsc),
 			    _selectedColorBy = "Number of Times Form was Submitted", DIVIDE(COUNT(FOD[Form]),_ntfs),
-			    _selectedColorBy = "Intentionally Left Blank", DIVIDE(COUNT(FOD[Form]),_ilb),
-			    _selectedColorBy = "Reason for Intentionally Left Blank", DIVIDE(COUNT(FOD[Form]),_rilb),
 			    1 // Default value if no conditions are met
 			  )
 			  RETURN _result 

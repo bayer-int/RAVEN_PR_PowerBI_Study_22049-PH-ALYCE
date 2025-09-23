@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "4116ef34aa0224fcc18a",
   "position": {
     "x": 0,
@@ -378,6 +378,20 @@
               },
               "queryRef": "QoR.EDC Form Link",
               "nativeQueryRef": "EDC Form Link"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FOD"
+                    }
+                  },
+                  "Property": "GUID"
+                }
+              },
+              "queryRef": "FOD.GUID",
+              "nativeQueryRef": "GUID"
             }
           ]
         }
@@ -912,6 +926,21 @@
               }
             },
             "Property": "Site Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "945be965a90cd45a056a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FOD"
+              }
+            },
+            "Property": "GUID"
           }
         },
         "type": "Categorical",

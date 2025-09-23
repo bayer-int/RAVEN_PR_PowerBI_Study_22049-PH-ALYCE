@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "fbed2aac71d533a8c5e1",
   "position": {
     "x": 0,
-    "y": 149,
+    "y": 150,
     "z": 11000,
-    "height": 311.75975146703485,
-    "width": 1280.4418363824645,
-    "tabOrder": 11000
+    "height": 311.92621208480432,
+    "width": 1279.503151512911,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",
@@ -30,22 +30,6 @@
               "nativeQueryRef": "Overall",
               "active": true,
               "displayName": "Overall"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Visit"
-                }
-              },
-              "queryRef": "LBDOUR.Visit",
-              "nativeQueryRef": "Visit1",
-              "active": false,
-              "displayName": "Visit"
             },
             {
               "field": {
@@ -90,28 +74,11 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "UL LL Outlier Category"
+                  "Property": "IQR Outlier Category"
                 }
               },
-              "queryRef": "LBDOUR.UL LL Outlier Category",
-              "nativeQueryRef": "UL LL Outlier Category",
-              "displayName": "UL LL Outlier Category"
-            }
-          ],
-          "fieldParameters": [
-            {
-              "parameterExpr": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IQR Outlier/UL-LL Outlier"
-                    }
-                  },
-                  "Property": "Parameter"
-                }
-              },
-              "index": 0,
-              "length": 1
+              "queryRef": "LBDOUR.IQR Outlier Category",
+              "nativeQueryRef": "IQR Outlier Category"
             }
           ]
         },
@@ -483,13 +450,8 @@
           "properties": {
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Dynamic Title Analysis %"
+                "Literal": {
+                  "Value": "'% Results in Standard Unit per IQR Outlier Category'"
                 }
               }
             },
@@ -693,7 +655,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -776,6 +737,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -792,6 +754,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       }
     ],

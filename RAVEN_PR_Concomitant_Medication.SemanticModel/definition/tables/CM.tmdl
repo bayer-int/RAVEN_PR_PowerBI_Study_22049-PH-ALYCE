@@ -1,7 +1,7 @@
 table CM
 	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
 
-	measure '#Subjects with CM' = ```
+	measure '# Subjects with CM' = ```
 			
 			 var a = CALCULATE(DISTINCTCOUNT(CM[Subject]),KEEPFILTERS(CM[Subject]<> BLANK()))
 			RETURN IF(ISBLANK(a),0,a)
@@ -9,7 +9,7 @@ table CM
 		formatString: 0
 		lineageTag: fc85d037-5b8a-4e99-a560-51f1f100f814
 
-	measure '#Subjects without CM' =
+	measure '# Subjects without CM' =
 			
 			var a = calculate(DISTINCTCOUNT(CM[DM Subject]),KEEPFILTERS(CM[Reported Name of Drug] = BLANK()))
 			 RETURN IF(ISBLANK(a),0,a)
@@ -18,14 +18,8 @@ table CM
 
 	measure 'Title CM Indication #' =
 			
-			var a = "Concomitant Medication by Primary Indication - Overall[#]"
-			var b = "Concomitant Medication by Primary Indication - Across Countries[#]"
-			var c = "Concomitant Medication by Primary Indication - Across Sites[#]"
-			var d = SELECTEDVALUE('Navigation'[Navigation2])
-			var e = IF(d="Overall", a,
-			            IF(d="Country", b,
-			            IF(d="Site", c)))
-			return e
+			var b=if((SELECTEDVALUE('Navigation'[Navigation Order]) in {0}),"Concomitant Medication Count and Ratio - Overall",if((SELECTEDVALUE('Navigation'[Navigation Order]) in {1}),"Concomitant Medication Count and Ratio - Across Countries",if((SELECTEDVALUE('Navigation'[Navigation Order]) in {2}),"Concomitant Medication Count and Ratio - Across Sites")))
+			return b
 		lineageTag: 7364df8d-97f3-48de-a9b7-630218f52a0c
 
 	measure 'Title CM Indication %' =
@@ -92,14 +86,13 @@ table CM
 		formatString: 0
 		lineageTag: 65dbe720-158a-4477-a299-2050504e7025
 
-	measure 'CM Volume' =
+	measure Ratio =
 			
-			var a = CALCULATE(DISTINCTCOUNT('CM'[AllCMSubject]),KEEPFILTERS(CM[AllCMSubject]<>BLANK()))
+			var a = COUNT('CM'[Reported Name of Drug])
 			var b = DIVIDE(a,(DISTINCTCOUNT(CM[DM Subject])))
 			return ROUND(b,1)
+		formatString: 0.0
 		lineageTag: e67a3add-234a-435f-bc44-e8b6aa3d0b01
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'All CM' = CALCULATE(DISTINCTCOUNT('CM'[AllCMSubject]),KEEPFILTERS(CM[AllCMSubject]<>BLANK()))
 		formatString: 0
@@ -116,6 +109,33 @@ table CM
 			            IF(d="Site", c)))
 			return e
 		lineageTag: 756a4445-b312-4fb4-a1ce-7829efd1cf93
+
+	measure 'cm count' = COUNT([Reported Name of Drug])
+		formatString: 0
+		lineageTag: 7d12b981-417f-496d-8942-8ffd3269834c
+
+	measure 'cm ratio' = count(CM[Reported Name of Drug])/calculate(DISTINCTCOUNT([DM Subject]),All(CM[Main Indication]))
+		formatString: 0.0
+		lineageTag: 3d7a3244-f428-48d6-91e6-a0a5e4d3b82a
+
+	measure '# Standardized Medication Name' = DISTINCTCOUNT([Standardized Medication Name])
+		formatString: 0
+		lineageTag: b3e2dfa0-eb53-4cee-92f5-bf3e4a1c7ea5
+
+	measure 'Ratio by Reported Name' = count(CM[Reported Name of Drug])/DISTINCTCOUNT([DM Subject])
+		formatString: 0.0
+		lineageTag: 965132db-e89a-4779-bce6-d66f18716d40
+
+	measure 'Ratio by Standardized Name' = DISTINCTCOUNT(CM[Standardized Medication Name])/DISTINCTCOUNT([DM Subject])
+		formatString: 0.0
+		lineageTag: d5996c1c-4b8d-4c2c-91f6-babb542a40d1
+
+	measure 'Title CM Indication graph' =
+			
+			var a=if((SELECTEDVALUE('Calculation'[Calculation Order]) in {0}),"Concomitant Medication Count - ",if((SELECTEDVALUE('Calculation'[Calculation Order]) in {1}),"Concomitant Medication Ratio - "))
+			var b=if((SELECTEDVALUE('Navigation'[Navigation Order]) in {0}),"Overall",if((SELECTEDVALUE('Navigation'[Navigation Order]) in {1}),"Across Countries",if((SELECTEDVALUE('Navigation'[Navigation Order]) in {2}),"Across Sites")))
+			return a & b
+		lineageTag: f6b3d5d5-1d44-427a-9a98-037dc4d53ccb
 
 	column Study
 		dataType: string
@@ -327,15 +347,6 @@ table CM
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Category for Medication'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: c031048a-eda4-4ea1-86de-bdda7619e672
-		summarizeBy: none
-		sourceColumn: Category for Medication
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Reported Name of Drug'
 		dataType: string
 		sourceProviderType: nvarchar(65535)
@@ -346,22 +357,32 @@ table CM
 		annotation SummarizationSetBy = Automatic
 
 	column 'Start Date of Medication'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceProviderType: date
 		lineageTag: f2640173-fa00-4e6f-9611-590a6839d4ca
 		summarizeBy: none
 		sourceColumn: Start Date of Medication
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
 	column 'End Date of Medication'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceProviderType: date
 		lineageTag: e02002a2-1cee-4fa7-8d31-72626eb96d32
 		summarizeBy: none
 		sourceColumn: End Date of Medication
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	column 'Standardized Medication Name'
 		dataType: string
@@ -378,15 +399,6 @@ table CM
 		lineageTag: 08d9b3e6-2b36-4432-9b26-18e1dcb50401
 		summarizeBy: none
 		sourceColumn: Main Indication
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Associated Event Treatment of AE or Treatment of CM'
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: 463ff0cf-8a31-454e-9e5c-cc918c39db41
-		summarizeBy: none
-		sourceColumn: Associated Event Treatment of AE or Treatment of CM
 
 		annotation SummarizationSetBy = Automatic
 
@@ -408,11 +420,162 @@ table CM
 
 		annotation SummarizationSetBy = Automatic
 
+	column FORM_LASTMODIFIEDDATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 3d50e140-a866-4438-ae90-514bb1cdccaa
+		summarizeBy: none
+		sourceColumn: FORM_LASTMODIFIEDDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FORM_FIRSTENTEREDDATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 1a934ced-3421-4bbb-96ea-fac0df8d1fde
+		summarizeBy: none
+		sourceColumn: FORM_FIRSTENTEREDDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Medname Limited' =
+			
+			if
+			( LEN([Standardized Medication Name])>36,
+			LEFT([Standardized Medication Name],36),
+			[Standardized Medication Name]
+			)
+		lineageTag: 938a5bab-fb13-4304-8d0e-b9377dbb8833
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 845c3bbe-e824-4046-9584-44f09adcc36e
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3d7a7aa3-bc62-4c7e-bc4f-ca324ebbc0f9
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Associated Treatment of AE or Concomitant Disease'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eb2b7a68-6e04-4f69-90f4-55f855e2e484
+		summarizeBy: none
+		sourceColumn: Associated Treatment of AE or Concomitant Disease
+
+		annotation SummarizationSetBy = Automatic
+
 	partition CM = m
 		mode: directQuery
 		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: CM #(lf)Purpose: The purpose of this code is to fetch data from cm,dm  to present in CM dashboard. #(lf)Programmer: Harsh Patidar (EHNHU) #(lf)Version: 0.1 #(lf)Date: 04Jan2024 #(lf)Notes: We are using WITH clause(CTE) for 2 tables.#(lf)--------------------------------------------------------------*/#(lf)/*Below code to fetch extra DM records present in CM table along with CM records*/#(lf)with CM as (#(lf)#(tab)select  #(lf)#(tab)#(tab)STUDYID as `Study`,#(lf)#(tab)#(tab)SUBJECTNAME as `DM Subject`, /* all subjects equal to DM table*/#(lf)#(tab)#(tab)Case when CMTRT is not null and DOMAIN_SOURCE='CM' then SUBJECTNAME end AS `Subject`, /*Only provide CM subjects*/#(lf)#(tab)#(tab)initcap(Country) as `Country`,#(lf)#(tab)#(tab)initcap(SiteName) as `Site`,#(lf)#(tab)#(tab)concat(initcap(SiteName),'-',initcap(Country)) as `SiteCountry`,#(lf)#(tab)#(tab)SUBJECT_STATUS as `Subject Status`,#(lf)#(tab)#(tab)SCRFAILDT as `SCRFAILDT`, /* for info page card visuals*/#(lf)#(tab)#(tab)ENRDDT as `ENRDDT` , /* for info page card visuals*/#(lf)#(tab)#(tab)ENDTRTDT as `ENDTRTDT`, /* for info page card visuals*/#(lf)#(tab)#(tab)ARM as `Arm`,#(lf)#(tab)#(tab)ACTARM as `Actual Arm`,ARM as `Reason Arm is Null`,#(lf)#(tab)#(tab)SUBJECT_LOCKED as `Subject Locked`,#(lf)#(tab)#(tab)EDC_FORMlink as `EDC Form Link`,#(lf)#(tab)#(tab)CMSPID as `CM Number`, /* used in Listing page*/#(lf)#(tab)#(tab)pkey as pkey,#(lf)#(tab)#(tab)DOMAIN_SOURCE as `Domain Source`,#(lf)#(tab)#(tab)initcap(case when CMCAT is NULL then 'Not Entered' else CMCAT end) as `Category for Medication` ,#(lf)#(tab)#(tab)double(CMDOSE) As `Dose` ,#(lf)#(tab)#(tab)CMDOSU As `Unit` ,#(lf)#(tab)#(tab)CMDOSFRQ As `Frequency` ,#(lf)#(tab)#(tab)CMROUTE As `Route` ,#(lf)#(tab)#(tab)initcap(CMTRT) As `Reported Name of Drug` ,#(lf)#(tab)#(tab)substr(CMST_IMPUTE,1,10) as `Start Date of Medication` ,#(lf)#(tab)#(tab)substr(CMEN_IMPUTE,1,10) As `End Date of Medication` ,#(lf)#(tab)#(tab)initcap(CMDECOD) As `Standardized Medication Name` ,#(lf)#(tab)#(tab)initcap(Case when CMINDC='' then 'Not Entered'#(lf)#(tab)#(tab)#(tab)#(tab)#(tab)when (case when position(':',CMINDC) !=0 then SUBSTR(CMINDC,1,position(':',CMINDC)-1) else CMINDC end) is null then 'Not Entered' #(lf)#(tab)#(tab)#(tab)#(tab)#(tab)else (case when position(':',CMINDC) !=0 then SUBSTR(CMINDC,1,position(':',CMINDC)-1) else CMINDC end) end) as `Main Indication`, /* to fetch substring values*/#(lf)#(tab)#(tab)TRIM(SUBSTR(CMINDC,position(':',CMINDC)+1)) as `Associated Event Treatment of AE or Treatment of CM` /* to fetch substring values*/#(lf)#(tab)from "&pSchemaName&"."&"v_csmm_cm#(lf)#(tab) ) /*CM end here*/#(lf)#(lf)/* Main query starts here*/#(lf)Select *,#(lf)Case when `Reported Name of Drug` is Not NULL then 'Yes'#(lf)#(tab)#(tab)when `Reported Name of Drug` is NULL then 'No' end as `Subject with CM?`,#(lf)CASE WHEN `Reported Name of Drug` IS NOT NULL THEN CONCAT(`DM Subject`, ""-"", `CM Number`)#(lf)  END AS AllCMSubject /* for CM volume calculation*/#(lf)FROM CM#(lf)/* Main query end here*/", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/*--------------------------------------------------------------#(lf)Report Name: CM #(lf)Purpose: The purpose of this code is to fetch data from cm,dm  to present in CM dashboard. #(lf)Programmer: Harsh Patidar (EHNHU) #(lf)Version: 0.1 #(lf)Date: 04Jan2024 #(lf)Notes: We are using WITH clause(CTE) for 2 tables.#(lf)--------------------------------------------------------------*/#(lf)/*Below code to fetch extra DM records present in CM table along with CM records*/#(lf)with CM as (
+				  select
+				    STUDYID as `Study`,
+				    SUBJECTNAME as `DM Subject`,
+				    /* all subjects equal to DM table*/Case
+				      when CMTRT is not null
+				      and DOMAIN_SOURCE = 'CM' then SUBJECTNAME
+				    end AS `Subject`,
+				    /*Only provide CM subjects*/
+				    initcap(Country) as `Country`,
+				    initcap(SiteName) as `Site`,
+				    concat(initcap(SiteName), '-', initcap(Country)) as `SiteCountry`,
+				    SUBJECT_STATUS as `Subject Status`,
+				    SCRFAILDT as `SCRFAILDT`,
+				    /* for info page card visuals*/
+				    ENRDDT as `ENRDDT`,
+				    /* for info page card visuals*/
+				    ENDTRTDT as `ENDTRTDT`,
+				    /* for info page card visuals*/
+				    ARM as `Arm`,
+				    ACTARM as `Actual Arm`,
+				    ARMNRS as `Reason Arm is Null`,
+				    SUBJECT_LOCKED as `Subject Locked`,
+				    EDC_FORMlink as `EDC Form Link`,
+				    CMSPID as `CM Number`,
+				    /* used in Listing page*/
+				    pkey as pkey,
+				    DOMAIN_SOURCE as `Domain Source`,
+				    initcap(
+				      case
+				        when CMCAT is NULL then 'Not Entered'
+				        else CMCAT
+				      end
+				    ) as `Category`,
+				    initcap(
+				      case
+				        when CMSCAT is NULL then 'Not Entered'
+				        else CMSCAT
+				      end
+				    ) as `Sub Category`,
+				    double(CMDOSE) As `Dose`,
+				    CMDOSU As `Unit`,
+				    CMDOSFRQ As `Frequency`,
+				    CMROUTE As `Route`,
+				    initcap(CMTRT) As `Reported Name of Drug`,
+				    TO_DATE(
+				      SUBSTR(FORM_LASTMODIFIEDDATE, 1, 10),
+				      'yyyy-MM-dd'
+				    ) AS FORM_LASTMODIFIEDDATE,
+				    TO_DATE(SUBSTR(FIRSTSUBMITDT, 1, 10), 'yyyy-MM-dd') AS FORM_FIRSTENTEREDDATE,
+				    to_date(substr(CMST_IMPUTE,1,10), 'yyyy-MM-dd') as `Start Date of Medication`,
+				    to_date(substr(CMEN_IMPUTE,1,10),'yyyy-MM-dd') As `End Date of Medication`,
+				    initcap(CMDECOD) As `Standardized Medication Name`,
+				    initcap(
+				      Case
+				        when CMINDC = '' then 'Not Entered'
+				        when (
+				          case
+				            when position(':', CMINDC) != 0 then SUBSTR(CMINDC, 1, position(':', CMINDC) -1)
+				            else CMINDC
+				          end
+				        ) is null then 'Not Entered'
+				        else (
+				          case
+				            when position(':', CMINDC) != 0 then SUBSTR(CMINDC, 1, position(':', CMINDC) -1)
+				            else CMINDC
+				          end
+				        )
+				      end
+				    ) as `Main Indication`,
+				    /* to fetch substring values*/
+				    TRIM(SUBSTR(CMINDC, position(':', CMINDC) + 1)) as `Associated Treatment of AE or Concomitant Disease`
+				    /* to fetch substring values*/
+				  from
+				    "&pSchemaName&"."&"v_csmm_cm
+				)
+				/*CM end here*/
+				/* Main query starts here*/
+				Select
+				  *,Case
+				    when `Reported Name of Drug` is Not NULL then 'Yes'
+				    when `Reported Name of Drug` is NULL then 'No'
+				  end as `Subject with CM?`,CASE
+				    WHEN `Reported Name of Drug` IS NOT NULL THEN CONCAT(`DM Subject`, "" - "", `CM Number`)
+				  END AS AllCMSubject
+				  /* for CM volume calculation*/
+				FROM
+				  CM
+				  /* Main query end here*/", null, [EnableFolding=true])
 				in
 				    Source
 

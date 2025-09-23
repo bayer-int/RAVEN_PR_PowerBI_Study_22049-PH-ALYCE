@@ -1,0 +1,123 @@
+table measure
+	lineageTag: adf83881-a5c3-42e8-836e-cff682f07574
+
+	measure 'Title #' = ```
+			
+			var a = "Visit Status - Overall [#]"
+			var b = "Visit Status - Across Countries [#]"
+			var c = "Visit Status - Across Sites [#]"
+			var d = "Visit Status - Across Visits [#]"
+			var e = SELECTEDVALUE('Parameter'[Parameter Fields])        
+			var f = IF(e="'SVT'[Study]" , a,  
+			            IF( e="'SVT'[Country]" , b,            
+			            IF(e="'SVT'[Site]" , c,
+			            IF(e="'SVT'[visit Name]" , d
+			                        ) )))
+			return f
+			```
+		lineageTag: 192754ed-e726-47a8-8e15-9671fd287caf
+
+	measure 'SRS Version' = 1.0
+		formatString: 0.0
+		lineageTag: abcaff1e-da01-4ef7-93ed-6436bb079800
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('SVT'[Subject]),SVT[ENRDDT]<>BLANK(),ALL(SVT))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 071c3183-2f79-40fd-b0d1-e1d0d7a92382
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('SVT'[Subject]),SVT[ENDTRTDT]<>BLANK(),ALL(SVT))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 1f410252-7c84-48c6-b40c-6a670d3ed81f
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT(SVT[Subject]),SVT[SCRFAILDT]<>BLANK(),ALL(SVT))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 453fa00b-cf36-44b7-a23f-e46fb04bc560
+
+	measure 'Title Screen Failure Rate' = ```
+			
+			var a = "% Screen Failure Rate - Across Countries"
+			var b = "% Screen Failure Rate - Across Sites"
+			var c = SELECTEDVALUE('Parameter'[Parameter Fields])
+			var i =   
+			            IF( c="'SCR'[Country]" , a,            
+			            IF(c="'SCR'[SiteCountry]" ,b            
+			              )
+			            ) 
+			return i
+			```
+		lineageTag: 21f67d28-9c57-45a7-a719-119bbae768ec
+
+	measure 'Title %' = ```
+			
+			var a = "Visit Status - Overall [%]"
+			var b = "Visit Status - Across Countries [%]"
+			var c = "Visit Status - Across Sites [%]"
+			var d = "Visit Status - Across Visits [%]"
+			var e = SELECTEDVALUE('Parameter'[Parameter Fields])        
+			var f = IF(e="'SVT'[Study]" , a,  
+			            IF( e="'SVT'[Country]" , b,            
+			            IF(e="'SVT'[Site]" , c,
+			            IF(e="'SVT'[visit Name]" , d
+			                        ) )))
+			return f
+			```
+		lineageTag: 78b71127-6c3e-4b99-bdf0-48a35b41b789
+
+	measure 'VTD Title #' = ```
+			
+			var a = "Deviation between Planned and Actual Day of Visit (Days) - Overall [#]"
+			var b = "Deviation between Planned and Actual Day of Visit (Days) - Across Countries [#]"
+			var c = "Deviation between Planned and Actual Day of Visit (Days) - Across Sites [#]"
+			var d = "Deviation between Planned and Actual Day of Visit (Days) - Across Visits [#]"
+			var e = SELECTEDVALUE('Parameter'[Parameter Fields])        
+			var f = IF(e="'SVT'[Study]" , a,  
+			            IF( e="'SVT'[Country]" , b,            
+			            IF(e="'SVT'[Site]" , c,
+			            IF(e="'SVT'[visit Name]" , d
+			                        ) )))
+			return f
+			```
+		lineageTag: d4013649-fb2a-4b8f-bc28-7b2253697ffc
+
+	measure 'VTD Title %' = ```
+			
+			var a = "Deviation between Planned and Actual Day of Visit (Days) - Overall [%]"
+			var b = "Deviation between Planned and Actual Day of Visit (Days) - Across Countries [%]"
+			var c = "Deviation between Planned and Actual Day of Visit (Days) - Across Sites [%]"
+			var d = "Deviation between Planned and Actual Day of Visit (Days) - Across Visits [%]"
+			var e = SELECTEDVALUE('Parameter'[Parameter Fields])        
+			var f = IF(e="'SVT'[Study]" , a,  
+			            IF( e="'SVT'[Country]" , b,            
+			            IF(e="'SVT'[Site]" , c,
+			            IF(e="'SVT'[visit Name]" , d
+			                        ) )))
+			return f
+			```
+		lineageTag: 06cfc733-3f7d-4a7f-baa1-3a97974cf3db
+
+	column Column
+		formatString: 0
+		lineageTag: ed75d0b8-55d6-4dfd-bc57-e41b2533cf91
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4433da3dab8b40369f54033159eb281a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

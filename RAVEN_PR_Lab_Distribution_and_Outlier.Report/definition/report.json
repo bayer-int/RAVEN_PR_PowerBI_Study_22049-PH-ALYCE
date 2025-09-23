@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.1.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU02",
@@ -7,7 +7,6 @@
       "type": "SharedResources"
     }
   },
-  "layoutOptimization": "None",
   "filterConfig": {
     "filters": [
       {
@@ -123,8 +122,7 @@
         "howCreated": "User"
       },
       {
-        "name": "82706b42c7e5e0cdf6be",
-        "displayName": "Subject",
+        "name": "7d1967f220973b2d3901",
         "ordinal": 7,
         "field": {
           "Column": {
@@ -133,7 +131,7 @@
                 "Entity": "LBDOUR"
               }
             },
-            "Property": "DM Subject"
+            "Property": "Subject"
           }
         },
         "type": "Categorical",
@@ -207,8 +205,24 @@
         "howCreated": "User"
       },
       {
-        "name": "3338519b421b31fa37d5",
+        "name": "df5090a414238dc16c00",
         "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Original Unit Missing?"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "3338519b421b31fa37d5",
+        "ordinal": 13,
         "field": {
           "Column": {
             "Expression": {
@@ -225,7 +239,7 @@
       {
         "name": "Filter78783ae8073b03c58b4e",
         "displayName": "Lab Test (EDCS)",
-        "ordinal": 13,
+        "ordinal": 14,
         "field": {
           "Column": {
             "Expression": {
@@ -241,7 +255,7 @@
       },
       {
         "name": "73ce1920a010e448699f",
-        "ordinal": 14,
+        "ordinal": 15,
         "field": {
           "Column": {
             "Expression": {
@@ -258,7 +272,7 @@
       {
         "name": "10991c50fef0e398743c",
         "displayName": "Lab Vendor Name",
-        "ordinal": 15,
+        "ordinal": 16,
         "field": {
           "Column": {
             "Expression": {
@@ -274,7 +288,7 @@
       },
       {
         "name": "Filter634fc60ff686747232a7",
-        "ordinal": 16,
+        "ordinal": 17,
         "field": {
           "Column": {
             "Expression": {
@@ -290,22 +304,6 @@
       },
       {
         "name": "3d22b5b5997d0730bdc0",
-        "ordinal": 17,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "IQR Outlier Category"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "4faf87441a00325101d2",
         "ordinal": 18,
         "field": {
           "Column": {
@@ -314,7 +312,7 @@
                 "Entity": "LBDOUR"
               }
             },
-            "Property": "UL LL Outlier Category"
+            "Property": "IQR Outlier Category"
           }
         },
         "type": "Categorical",

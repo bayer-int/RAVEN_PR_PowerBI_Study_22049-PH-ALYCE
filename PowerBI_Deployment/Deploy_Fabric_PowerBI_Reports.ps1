@@ -121,6 +121,12 @@ try {
     Write-Host "Workspace '$workspaceName' is ready with ID: $workspaceId"
 
     Write-Host "Fetching the list of reports to be deployed"
+
+    Set-Location -Path "$PSScriptRoot\.."
+    $rootPath = Get-Location
+    if (-not $rootPath) { throw "Root path is not defined." }
+
+    Write-Host "Current directory: $rootPath"
     $reportsList = Get-ChildItem -Name -Filter "*.Report"
 
     if (-not $reportsList) {
@@ -137,8 +143,8 @@ try {
         $name = ($item -split "\.")[0]
         $ModelName = $name -replace "_", " "
         $ReportName = $name -replace "_", " "
-        $pbipSemanticModelPath = "${name}.SemanticModel"
-        $pbipReportPath = "${name}.Report"
+        $pbipSemanticModelPath = Join-Path -Path $rootPath -ChildPath "${name}.SemanticModel"
+        $pbipReportPath = Join-Path -Path $rootPath -ChildPath "${name}.Report"
     
         Write-Host "Updating parameters in Semantic Model '$ModelName'"
         # Add your parameter update logic here

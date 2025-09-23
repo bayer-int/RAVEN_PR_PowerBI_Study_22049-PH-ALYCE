@@ -64,7 +64,7 @@ try {
     function Get-OrCreate-Workspace {
         $envLower = $environment.ToLower()
         $workspaceName = if ($envLower -eq "prod") {
-            "RAVEN PR Reporting Study $studyId"
+            "MIRA RAVEN PR Reporting Study $studyId PROD"
         } else {
             "RAVEN PR Reporting All Studies $environment"
         }

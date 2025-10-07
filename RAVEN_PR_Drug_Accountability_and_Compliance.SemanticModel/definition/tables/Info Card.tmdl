@@ -1,0 +1,66 @@
+table 'Info Card'
+	lineageTag: 3ee7b541-676b-4253-b024-5c7bf33d6834
+
+	column STUDYID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3d9ad7e8-6563-4eed-83c5-b0756b9b3787
+		summarizeBy: none
+		sourceColumn: STUDYID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBJECTNAME
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 134fc16c-2f3a-4545-b163-2af8e703cc89
+		summarizeBy: none
+		sourceColumn: SUBJECTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 30f31e36-12fb-4026-bfc7-683530648f03
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 966f0aa0-466f-4d06-8a46-a430f0c135d5
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 6e7cf209-4608-4f03-9208-a5c80db242ef
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Info Card' = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], 
+				"/* Separate query for info card as in the main query we are restricting SDTM_Basic_Violation is null*/
+				SELECT DISTINCT STUDYID,SUBJECTNAME, SCRFAILDT, ENRDDT, ENDTRTDT FROM "&pSchemaName&"."&"v_csmm_da", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -15,21 +15,21 @@ table DA
 
 	measure '# Subjects Screen Failed' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('DA'[Subject]),NOT(ISBLANK(DA[SCRFAILDT])),ALL(DA))
+			var a = CALCULATE(DISTINCTCOUNT('Info Card'[SUBJECTNAME]),NOT(ISBLANK('Info Card'[SCRFAILDT])),ALL('Info Card'))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: 24f1ae69-4432-49fe-b45e-9e529b3f8ee8
 
 	measure '# Subjects Enrolled' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('DA'[Subject]),NOT(ISBLANK(DA[ENRDDT])),ALL(DA))
+			var a = CALCULATE(DISTINCTCOUNT('Info Card'[SUBJECTNAME]),NOT(ISBLANK('Info Card'[ENRDDT])),ALL('Info Card'))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: fc913cda-f8f7-4863-9517-a1c2f8609d0b
 
 	measure '# Subjects Treatment Completed' =
 			
-			var a = CALCULATE(DISTINCTCOUNT('DA'[Subject]),NOT(ISBLANK(DA[ENDTRTDT])),ALL(DA))
+			var a = CALCULATE(DISTINCTCOUNT('Info Card'[SUBJECTNAME]),NOT(ISBLANK('Info Card'[ENDTRTDT])),ALL('Info Card'))
 			return IF(ISBLANK(a),0,a)
 		formatString: 0
 		lineageTag: a5bd10c8-2610-4343-85bb-172941669a60
@@ -400,150 +400,199 @@ table DA
 
 		annotation SummarizationSetBy = Automatic
 
+	column PARTC_DATE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e3fe17a6-e5b3-4df5-817b-54b4e572312c
+		summarizeBy: none
+		sourceColumn: PARTC_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Group_ID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7a204909-b3d5-4182-bcdb-8525e7775a6a
+		summarizeBy: none
+		sourceColumn: Site Group_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Group_ID'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eebe4129-16de-42b1-8bf3-73c3803643e3
+		summarizeBy: none
+		sourceColumn: Country Group_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 0d9a8743-7772-4d24-8848-f31e26964d49
+		summarizeBy: none
+		sourceColumn: Site #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%
+
+		annotation SummarizationSetBy = User
+
+	column 'Country #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 117a3241-b96c-4a50-b84b-346e50488979
+		summarizeBy: none
+		sourceColumn: Country #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%
+
+		annotation SummarizationSetBy = User
+
+	column 'Site #All Treated Subjects'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 6e68bd71-8670-4994-8de7-f298a4879694
+		summarizeBy: none
+		sourceColumn: Site #All Treated Subjects
+
+		annotation SummarizationSetBy = User
+
+	column 'Country #All Treated Subjects'
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 6e29bf56-e76d-4b17-8c52-4007edfe5ad1
+		summarizeBy: none
+		sourceColumn: Country #All Treated Subjects
+
+		annotation SummarizationSetBy = User
+
+	column 'Country KRI Metric'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 48e5d64b-1452-437f-ab1e-a574f1ae375c
+		summarizeBy: none
+		sourceColumn: Country KRI Metric
+
+		annotation SummarizationSetBy = User
+
+	column 'Site KRI Metric'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: fb7d9009-4511-4374-8af1-3c506cc92cd0
+		summarizeBy: none
+		sourceColumn: Site KRI Metric
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Risk Score'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 13a77228-1163-4947-bf6e-35c366f0bf01
+		summarizeBy: none
+		sourceColumn: Site Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Risk Score'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 10d997d4-fde0-4914-a026-89dc7860b280
+		summarizeBy: none
+		sourceColumn: Country Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 820a021b-75a2-41f7-b695-59a2ada10890
+		summarizeBy: none
+		sourceColumn: Site Risk Level
+		sortByColumn: FLAG_SORT_site
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0e9db01a-f196-4fea-805c-3c9a6e046591
+		summarizeBy: none
+		sourceColumn: Country Risk Level
+		sortByColumn: FLAG_SORT_country
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GSM Site'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 62734d7e-d549-49fc-9179-fbd550dd89b9
+		summarizeBy: none
+		sourceColumn: GSM Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' GSM Country'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 638c71b0-96b1-48c2-ade1-aa6dfcd840b2
+		summarizeBy: none
+		sourceColumn: " GSM Country"
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG_SORT_site
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d2f38b2b-e67e-4ec5-a6c6-648c09dd2060
+		summarizeBy: none
+		sourceColumn: FLAG_SORT_site
+
+		annotation SummarizationSetBy = User
+
+	column FLAG_SORT_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 57379b2b-563e-42ef-ab85-d99865df0ed8
+		summarizeBy: none
+		sourceColumn: FLAG_SORT_country
+
+		annotation SummarizationSetBy = User
+
 	partition DA = m
 		mode: directQuery
 		source = ```
 				let
 				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
-				WITH 
-				EC AS (
-				  -- To get the Amount of Tablets that should be taken per day
-				  SELECT
-				    DISTINCT STUDYID,
-				    ECDOSE * ECDOSFRQ AS EXPECTED_AMT_PER_DAY
-				  FROM
-				    (
-				      select
-				        distinct STUDYID,
-				        ECDOSE,
-				        CASE
-				          WHEN ECDOSFRQ = 'QD' THEN 1
-				          WHEN ECDOSFRQ = 'BID' THEN 2
-				          WHEN ECDOSFRQ = 'TID' THEN 3
-				          WHEN ECDOSFRQ = 'QID' THEN 4
-				          ELSE NULL
-				        END AS ECDOSFRQ
-				      from
-				        "&pSchemaName&"."&"v_csmm_ec
-				      WHERE
-				        ECCAT = 'STUDY INTERVENTION' 
-				        --and ECDOSMOD IS null /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
-				        and ECDOSFRQ is not null and ECDOSE is not null 
-				    )
-				),
-				DA AS 
-				(
-				 SELECT *,
-				      ROUND((OVERALL_AMT_TAKEN / OVERALL_AMT_EXP) * 100,0) AS OVERALL_COMPLIANCE1,
-				      ROUND((OVERALL_AMT_TAKEN / OVERALL_AMT_EXP) * 100,1) AS OVERALL_COMPLIANCE,
-				      ROUND((AMT_TAKEN / AMT_EXP) * 100, 1) AS COMPLIANCE,
-				      ROUND((AMT_TAKEN / AMT_EXP) * 100, 0) AS COMPLIANCE1,
-				      CASE
-				        -- WHEN ROW_NO > 1
-				        -- AND DISPAMT_DATE IS NOT NULL
-				        -- AND RE_DATE IS NULL THEN 'Dispense without former return'
-				        WHEN RETAMT_DATE < DISPAMT_DATE THEN 'Warning: Return date is before dispense date'
-				        WHEN RE_DATE < RETAMT_DATE THEN 'Warning: Return date is after next dispense date'
-				      end as ERROR_MESSAGE
-				    FROM 
-				      (
-				        SELECT *,
-				          DIFF * EXPECTED_AMT_PER_DAY AS AMT_EXP,
-				          (DISPAMT - (RETAMT + LOSTAMT)) AS AMT_TAKEN,
-				          OVERALL_DIFF * EXPECTED_AMT_PER_DAY AS OVERALL_AMT_EXP,
-				          (OVERALL_DISPAMT - (OVERALL_RETAMT + OVERALL_LOSTAMT)) AS OVERALL_AMT_TAKEN,
-				          LEAD(DISPAMT_DATE) OVER (PARTITION BY SUBJECTNAME ORDER BY DISPAMT_DATE) AS RE_DATE,
-				          ROW_NUMBER() OVER (PARTITION BY SUBJECTNAME ORDER BY SUBJECTNAME,DISPAMT_DATE) AS ROW_NO
-				        FROM
-				          (
-				            SELECT *, DATEDIFF(RETAMT_DATE,DISPAMT_DATE) AS DIFF,
-				            DATEDIFF(MAX_RETAMT_DATE,MIN_DISPAMT_DATE) AS OVERALL_DIFF FROM
-				            (
-				           SELECT
-				              DISTINCT STUDYID,
-				              SUBJECTNAME,
-				              SUM(DISPAMT) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS DISPAMT,
-				              SUM(RETAMT) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS RETAMT,
-				              SUM(LOSTAMT) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS LOSTAMT,
-				              SUM(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN DISPAMT END) OVER (PARTITION BY SUBJECTNAME) AS OVERALL_DISPAMT,
-				              SUM(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN RETAMT END) OVER (PARTITION BY SUBJECTNAME) AS OVERALL_RETAMT,
-				              SUM(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN LOSTAMT END) OVER (PARTITION BY SUBJECTNAME) AS OVERALL_LOSTAMT,
-				              DISPAMT_DATE,
-				              MAX(RETAMT_DATE) OVER (PARTITION BY SUBJECTNAME, DISPAMT_DATE) AS RETAMT_DATE,
-				              MIN(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN DISPAMT_DATE END) OVER (PARTITION BY SUBJECTNAME) AS MIN_DISPAMT_DATE,
-				              MAX(CASE WHEN RETAMT_DATE IS NOT NULL AND DISPAMT_DATE <> RETAMT_DATE THEN RETAMT_DATE END) OVER (PARTITION BY SUBJECTNAME) AS MAX_RETAMT_DATE
-				            FROM
-				              (
-				                --Pivoting the column DATESTCD and DA_IMPUTE to get separate columns
-				                SELECT
-				                  DISTINCT STUDYID,
-				                  SUBJECTNAME,
-				                  DASPID,
-				                  --PARTC_DATE,  /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
-				                  SUM(CASE WHEN UPPER(DATESTCD) = 'DISPAMT' THEN DASTRESN END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS DISPAMT,
-				                  SUM(CASE WHEN UPPER(DATESTCD) = 'RETAMT' THEN DASTRESN END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS RETAMT,
-				                  SUM(CASE WHEN UPPER(DATESTCD) = 'LOSTAMT' THEN DASTRESN END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS LOSTAMT,
-				                  MAX(CASE WHEN UPPER(DATESTCD) = 'DISPAMT' THEN DA_IMPUTE END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS DISPAMT_DATE,
-				                  MAX(CASE WHEN UPPER(DATESTCD) = 'RETAMT' THEN DA_IMPUTE END) OVER (PARTITION BY SUBJECTNAME,DASPID) AS RETAMT_DATE
-				                FROM
-				                  "&pSchemaName&"."&"v_csmm_da
-				                WHERE
-				                  DOMAIN_SOURCE = 'DA' AND SDTM_BASIC_VIOLATION IS NULL
-				                  --AND PARTC_DATE IS NOT NULL /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
-				              )
-				            --WHERE DISPAMT_DATE >= PARTC_DATE  /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
-				          )
-				           ) DA
-				          LEFT JOIN EC ON DA.STUDYID = EC.STUDYID
-				      )
-				),
-				SITE_INFOS as (
-				  select
-				    distinct STUDYID as `Study`,
-				    SUBJECTNAME as `Subject`,
-				    Country as `Country`,
-				    initcap(SiteName) as Site_ID,
-				    concat(initcap(SiteName), ' - ', initcap(Country)) as `Site`,
-				    SUBJECT_STATUS as `Subject Status`,
-				    ARM as `Arm`,
-				    ARMNRS as `Reason Arm is Null`,
-				    ACTARM as `Actual Arm`,
-				    EDC_FORMlink as `EDC Form Link`,
-				    SUBJECT_LOCKED as `Subject Locked`,
-				    DOMAIN_SOURCE as `Domain Source`,
-				    --PARTC_DATE,
-				    SCRFAILDT,
-				    ENRDDT,
-				    ENDTRTDT
-				  from
-				    "&pSchemaName&"."&"v_csmm_da
-				    WHERE SDTM_BASIC_VIOLATION IS NULL 
-				    --AND DATESTCD = 'DISPAMT' AND DA_IMPUTE >= PARTC_DATE  /*ONLY FOR 21656 STUDY AS THE STUDY NEEDS ONLY PARTC DATA*/
-				),
-				SV AS (
-				  SELECT
-				    *
-				  FROM
-				    (
-				      SELECT
-				        SUBJECTNAME,
-				        VISIT,
-				        SVST_IMPUTE,
-				        ROW_NUMBER() OVER (PARTITION BY SUBJECTNAME,SVST_IMPUTE ORDER BY VISITNUM
-				        ) AS ROW_NO
-				      FROM
-				        "&pSchemaName&"."&"v_csmm_sv
-				      WHERE
-				        DOMAIN_SOURCE = 'SV'
-				        AND SVST_IMPUTE IS NOT NULL
-				    )
-				  WHERE
-				    ROW_NO = 1 /*To avoid getting two Visitnames for same Visit Date*/
-				)
-				
-				SELECT
-				  SITE_INFOS.*,
-				  SV.VISIT AS `Dispense Visit Name`,
+				WITH DA AS 
+				(SELECT distinct
+				  Study,
+				  SUBJECTNAME as `Subject`,
+				  Country,
+				  Site_ID,
+				  Site,
+				  SUBJECT_STATUS as `Subject Status`,
+				  ARM as `Arm`,
+				  Reason_Arm_is_Null as `Reason Arm is Null`,
+				  Actual_Arm as `Actual Arm`,
+				  EDC_Form_Link as `EDC Form Link`,
+				  SUBJECT_LOCKED as `Subject Locked`,
+				  DOMAIN_SOURCE as `Domain Source`,
+				  PARTC_DATE,
+				  SCRFAILDT,
+				  ENRDDT,
+				  ENDTRTDT,
+				  VISIT AS `Dispense Visit Name`,
 				  DISPAMT_DATE AS `Dispense Date`,
 				  RETAMT_DATE AS `Return Date`,
 				  DISPAMT AS `# of Drug units Dispensed`,
@@ -561,46 +610,61 @@ table DA
 				  OVERALL_AMT_TAKEN AS `Overall # of Drug units that were actually taken`,
 				  OVERALL_AMT_EXP AS `Overall # of Drug units that were expected to be taken`,
 				  OVERALL_COMPLIANCE as `Treatment Period Compliance %`,
+				  Visit_Level_Categorization as `Visit Level Categorization`,
+				  Treatment_Period_Categorization as `Treatment Period Categorization`,
+				  Categorization_Number `Categorization Number`,
+				  Overall_Categorization_Number `Overall Categorization Number`
+				FROM
+				  "&pSchemaName&"."&"v_dac
+				),
+				GSM_SITE AS (
+				  SELECT
+				    gsm.*,
+				    concat(gsm.Group_ID, ' - ', gsm.country) as `Site`
+				  FROM
+				    "&pSchemaName&"."&"gsm_scores_aer gsm
+				  WHERE
+				  initcap(level) = 'Site'
+				),
+				GSM_COUNTRY AS (
+				  SELECT
+				    gsm.*,
+				    concat(gsm.Group_ID, ' - ', gsm.country) as `Site`
+				  FROM
+				    "&pSchemaName&"."&"gsm_scores_aer gsm
+				  WHERE
+				    initcap(level) = 'Country'
+				)
+				
+				SELECT DA.*,
+				 GSM_SITE.Group_ID as `Site Group_ID`,
+				  GSM_COUNTRY.Group_ID as `Country Group_ID`,
+				  GSM_SITE.Numerator as `Site #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%`,
+				  GSM_COUNTRY.Numerator as `Country #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%`,
+				  GSM_SITE.Denominator as `Site #All Treated Subjects`,
+				  GSM_COUNTRY.Denominator as `Country #All Treated Subjects`,
+				  GSM_COUNTRY.metric as `Country KRI Metric`,
+				  GSM_SITE.metric as `Site KRI Metric`,
+				  GSM_SITE.Score AS `Site Risk Score`,
+				  GSM_COUNTRY.Score AS `Country Risk Score`,
+				  GSM_SITE.flag as `Site Risk Level`,
+				  GSM_COUNTRY.flag as `Country Risk Level`,
+				  GSM_SITE.Site as `GSM Site`,
+				  GSM_COUNTRY.Country as ` GSM Country`,
 				  CASE
-				    WHEN COMPLIANCE1 < 80 THEN '<80 %'
-				    WHEN COMPLIANCE1 BETWEEN 80
-				    AND 100 THEN '80-100 %'
-				    WHEN COMPLIANCE1 BETWEEN 101
-				    AND 120 THEN '101-120 %'
-				    WHEN COMPLIANCE1 > 120 THEN '>120 %'
-				  END AS `Visit Level Categorization`,
+				    WHEN UPPER(gsm_site.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(gsm_site.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(gsm_site.flag) = 'LOW' THEN 3
+				  END AS FLAG_SORT_site,
 				  CASE
-				    WHEN OVERALL_COMPLIANCE1 < 80 THEN '<80 %'
-				    WHEN OVERALL_COMPLIANCE1 BETWEEN 80
-				    AND 100 THEN '80-100 %'
-				    WHEN OVERALL_COMPLIANCE1 BETWEEN 101
-				    AND 120 THEN '101-120 %'
-				    WHEN OVERALL_COMPLIANCE1 > 120 THEN '>120 %'
-				  END AS `Treatment Period Categorization`,
-				  CASE
-				    WHEN COMPLIANCE1 IS NULL THEN NULL
-				    WHEN COMPLIANCE1 < 80 THEN 1
-				    WHEN COMPLIANCE1 BETWEEN 80
-				    AND 100 THEN 2
-				    WHEN COMPLIANCE1 BETWEEN 101
-				    AND 120 THEN 3
-				    WHEN COMPLIANCE1 > 120 THEN 4
-				  END AS `Categorization Number`,
-				  CASE
-				    WHEN OVERALL_COMPLIANCE1 IS NULL THEN NULL
-				    WHEN OVERALL_COMPLIANCE1 < 80 THEN 1
-				    WHEN OVERALL_COMPLIANCE1 BETWEEN 80
-				    AND 100 THEN 2
-				    WHEN OVERALL_COMPLIANCE1 BETWEEN 101
-				    AND 120 THEN 3
-				    WHEN OVERALL_COMPLIANCE1 > 120 THEN 4
-				  END AS `Overall Categorization Number`
-				FROM SITE_INFOS
-				LEFT OUTER JOIN DA 
-				ON SITE_INFOS.`Subject` = DA.SUBJECTNAME
-				LEFT OUTER JOIN SV
-				ON DA.SUBJECTNAME = SV.SUBJECTNAME AND DA.DISPAMT_DATE = SV.SVST_IMPUTE
-				ORDER BY `Subject`,`Dispense Date`
+				    WHEN UPPER(gsm_country.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(gsm_country.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(gsm_country.flag) = 'LOW' THEN 3
+				  END AS FLAG_SORT_country
+				FROM
+				  DA
+				  LEFT JOIN GSM_SITE ON UPPER(GSM_SITE.Group_ID) = UPPER(DA.Site_ID)
+				  LEFT JOIN GSM_COUNTRY ON UPPER(GSM_COUNTRY.Group_ID) = UPPER(DA.Country)
 				", null, [EnableFolding=true])
 				in
 				    Source

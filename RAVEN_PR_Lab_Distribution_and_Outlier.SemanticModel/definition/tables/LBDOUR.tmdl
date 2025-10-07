@@ -720,6 +720,17 @@ table LBDOUR
 
 		annotation SummarizationSetBy = User
 
+	column lbseq
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 68e60418-dc29-4243-8d82-2943bbfc995a
+		summarizeBy: sum
+		sourceColumn: lbseq
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition LBDOUR = m
 		mode: directQuery
 		source = ```
@@ -793,7 +804,8 @@ table LBDOUR
 				        Q3,
 				        Q1 -(Q3 - Q1) * 5 as `IQR * 5`,
 				        Q3 +(Q3 - Q1) * 5 AS `IQR * 5 Upper`,
-				        lb.LBSTRES_D AS `Results in Std Format_Derived (No Qualifiers)`
+				        lb.LBSTRES_D AS `Results in Std Format_Derived (No Qualifiers)`,
+				        lb.lbseq
 				      from
 				        "&pSchemaName&"."&"v_csmm_lb lb
 				    ) lb
@@ -850,7 +862,8 @@ table LBDOUR
 				    partition by LB.`EDC-specific test name`
 				    order by
 				      LB.Subject,
-				      LB.`Visit Number`
+				      LB.`Visit Number`,
+				      LB.LBSEQ
 				  ) as `Row ID`
 				from
 				  lb

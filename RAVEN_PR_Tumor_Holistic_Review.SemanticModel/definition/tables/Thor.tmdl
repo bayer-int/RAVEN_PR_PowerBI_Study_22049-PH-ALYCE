@@ -553,9 +553,9 @@ table Thor
 				            "&pSchemaName&"."&"v_csmm_rs
 				          where
 				            DOMAIN_SOURCE = 'RS'
-				            and RSCAT = 'RECIST 1.1'
+				            and UPPER(RSCAT) = 'RECIST 1.1'
 				            and RSEVALID is null
-				            and RSTESTCD = 'OVRLRESP'
+				            and UPPER(RSTESTCD) = 'OVRLRESP'
 				            and RSSTRESC is not null
 				            and RSASMTTX is not null
 				            And SDTM_BASIC_VIOLATION IS NULL
@@ -673,15 +673,15 @@ table Thor
 				                  when upper(RSASMTTX) = 'BASELINE ASSESSMENT' THEN 0
 				                  ELSE substr(RSASMTTX, INSTR(RSASMTTX, ' ') + 1, len(RSASMTTX))
 				                END AS RSNO,
-				                MAX(case when RSTESTCD = 'TRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Target Lesions Response`,
-				                MAX(case when RSTESTCD = 'NTRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Non-Target Lesions Response`,
-				                MAX(case when RSTESTCD = 'OVRLRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Overall Response`,
-				                MAX(case when RSTESTCD = 'SYMPTDTR' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Symptomatic Deterioration`
+				                MAX(case when UPPER(RSTESTCD) = 'TRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Target Lesions Response`,
+				                MAX(case when UPPER(RSTESTCD) = 'NTRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Non-Target Lesions Response`,
+				                MAX(case when UPPER(RSTESTCD) = 'OVRLRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Overall Response`,
+				                MAX(case when UPPER(RSTESTCD) = 'SYMPTDTR' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Symptomatic Deterioration`
 				              from
 				                "&pSchemaName&"."&"v_csmm_rs
 				              where
 				                DOMAIN_SOURCE = 'RS'
-				                AND RSTESTCD IN ('NTRGRESP', 'TRGRESP', 'OVRLRESP', 'SYMPTDTR')
+				                AND UPPER(RSTESTCD) IN ('NTRGRESP', 'TRGRESP', 'OVRLRESP', 'SYMPTDTR')
 				                and RSEVALID is null
 				                and RSSTRESC is not null
 				                and RSASMTTX is not null

@@ -7,10 +7,10 @@
     "z": 11000,
     "height": 311.92621208480432,
     "width": 1279.503151512911,
-    "tabOrder": 7000
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "hundredPercentStackedBarChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,13 +23,13 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "Study"
+                  "Property": "test_edcs"
                 }
               },
-              "queryRef": "LBDOUR.Study",
-              "nativeQueryRef": "Overall",
+              "queryRef": "LBDOUR.test_edcs",
+              "nativeQueryRef": "Test",
               "active": true,
-              "displayName": "Overall"
+              "displayName": "Test"
             },
             {
               "field": {
@@ -82,56 +82,60 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Total Outliers (3-5 IQR + > 5 IQR)"
+                }
+              },
+              "queryRef": "Measure.Total Outliers (3-5 IQR + > 5 IQR)",
+              "nativeQueryRef": "Total Outliers (3-5 IQR + > 5 IQR)"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
               "field": {
-                "Arithmetic": {
-                  "Left": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "LBDOUR"
-                            }
-                          },
-                          "Property": "LBSTRESN"
-                        }
-                      },
-                      "Function": 5
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
                     }
                   },
-                  "Right": {
-                    "ScopedEval": {
-                      "Expression": {
-                        "Aggregation": {
-                          "Expression": {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "LBDOUR"
-                                }
-                              },
-                              "Property": "LBSTRESN"
-                            }
-                          },
-                          "Function": 5
-                        }
-                      },
-                      "Scope": []
-                    }
-                  },
-                  "Operator": 3
+                  "Property": "% LBSTRESN_outliers"
                 }
               },
-              "queryRef": "CountNonNull(LBDOUR.LBSTRESN)",
+              "queryRef": "Measure.% LBSTRESN_outliers",
               "nativeQueryRef": "% Results in Standard Unit",
-              "displayName": "% Results in Standard Unit",
-              "format": "0.0%;-0.0%;0.0%"
+              "displayName": "% Results in Standard Unit"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measure"
+                  }
+                },
+                "Property": "Total Outliers (3-5 IQR + > 5 IQR)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -148,7 +152,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "1L"
                 }
               }
             },
@@ -162,7 +166,7 @@
             "enableValueDataLabel": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -170,6 +174,20 @@
               "expr": {
                 "Literal": {
                   "Value": "1L"
+                }
+              }
+            },
+            "enableDetailDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "detailContentType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Percent of total'"
                 }
               }
             }
@@ -605,6 +623,7 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -642,22 +661,6 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "2320e7a3a00cad20bc54",
-        "ordinal": 6,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "IQR Outlier Category"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "07df88695d1dbecbb609",
         "ordinal": 7,
         "field": {
@@ -671,6 +674,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -684,39 +688,6 @@
               }
             },
             "Property": "Site"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "c54cc27cdabcd37ae7c9",
-        "ordinal": 9,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "Subject"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "cbc2c340c9906b98c8d0",
-        "ordinal": 10,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "test_edcs"
           }
         },
         "type": "Categorical",

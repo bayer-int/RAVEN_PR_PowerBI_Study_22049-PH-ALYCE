@@ -246,6 +246,54 @@
         "type": "Categorical",
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "fb73af9e58ec911d219e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "HO"
+              }
+            },
+            "Property": "Scheduling Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "e243d5c4c31b5591be0a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "HO"
+              }
+            },
+            "Property": "Diagnosis at Admission"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b61faa8013a909368e8c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Ratio"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
       }
     ]
   },
@@ -460,6 +508,54 @@
               }
             },
             "Property": "Derived Term (HE Type)"
+          }
+        }
+      },
+      {
+        "name": "fbfbd2f05c621eece74e",
+        "boundFilter": "fb73af9e58ec911d219e",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "HO"
+              }
+            },
+            "Property": "Scheduling Status"
+          }
+        }
+      },
+      {
+        "name": "2b880a843b5c1c090021",
+        "boundFilter": "e243d5c4c31b5591be0a",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "HO"
+              }
+            },
+            "Property": "Diagnosis at Admission"
+          }
+        }
+      },
+      {
+        "name": "5317bb94b0dc95c8a800",
+        "boundFilter": "b61faa8013a909368e8c",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Ratio"
           }
         }
       }

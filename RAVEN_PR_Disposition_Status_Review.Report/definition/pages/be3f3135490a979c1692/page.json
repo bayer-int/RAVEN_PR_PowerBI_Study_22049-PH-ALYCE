@@ -1,15 +1,125 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "be3f3135490a979c1692",
-  "displayName": "DSR Listing",
+  "displayName": "Listing",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
   "filterConfig": {
     "filters": [
       {
-        "name": "8296537adc91143e1dc0",
+        "name": "30384ff4db00c5e53d8e",
         "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Status in Epoch"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DSR",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Status in Epoch"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Ongoing'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "014df475149c3d078224",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Main Epoch"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DSR",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Main Epoch"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'2. Treatment'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "8296537adc91143e1dc0",
+        "ordinal": 2,
         "field": {
           "Column": {
             "Expression": {
@@ -25,7 +135,7 @@
       },
       {
         "name": "d9aac9a7baa9aaea4eb3",
-        "ordinal": 1,
+        "ordinal": 3,
         "field": {
           "Column": {
             "Expression": {
@@ -41,7 +151,7 @@
       },
       {
         "name": "04fd7225b6aacc7176ce",
-        "ordinal": 2,
+        "ordinal": 4,
         "field": {
           "Column": {
             "Expression": {
@@ -57,7 +167,7 @@
       },
       {
         "name": "c482d6570fb80328687c",
-        "ordinal": 3,
+        "ordinal": 5,
         "field": {
           "Column": {
             "Expression": {
@@ -73,38 +183,6 @@
       },
       {
         "name": "cd614c5e9b7e5f9a3bd4",
-        "ordinal": 4,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Reason for discontinuation in Long-term Follow-up"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "27c30a3d45951effbd54",
-        "ordinal": 5,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Reason for discontinuation in Screening"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "ea3d26c8dd385c3f902e",
         "ordinal": 6,
         "field": {
           "Column": {
@@ -113,7 +191,7 @@
                 "Entity": "DSR"
               }
             },
-            "Property": "Informed Consent Date"
+            "Property": "Reason for discontinuation in Long-term Follow-up"
           }
         },
         "type": "Categorical",
@@ -136,40 +214,8 @@
         "howCreated": "User"
       },
       {
-        "name": "2ed7fbdb289364ae7b60",
-        "ordinal": 8,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "SDTM Basic Violation"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
-        "name": "4f0d195840f64edc7377",
-        "ordinal": 9,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Arm"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "User"
-      },
-      {
         "name": "88f02ad908e007c07c48",
-        "ordinal": 10,
+        "ordinal": 8,
         "field": {
           "Column": {
             "Expression": {
@@ -184,8 +230,24 @@
         "howCreated": "User"
       },
       {
+        "name": "27c30a3d45951effbd54",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Reason for discontinuation in Screening"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
         "name": "c88c9f933b1c304e3563",
-        "ordinal": 11,
+        "ordinal": 10,
         "field": {
           "Column": {
             "Expression": {
@@ -200,7 +262,23 @@
         "howCreated": "User"
       },
       {
-        "name": "b0f4cc38b74bb3aa570b",
+        "name": "ea3d26c8dd385c3f902e",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Informed Consent Date"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "a04b7a6ee713c2e0a7c4",
         "ordinal": 12,
         "field": {
           "Column": {
@@ -209,14 +287,14 @@
                 "Entity": "DSR"
               }
             },
-            "Property": "After Active Follow-up Continue to?"
+            "Property": "After Long-term Follow-up Continue to?"
           }
         },
         "type": "Categorical",
         "howCreated": "User"
       },
       {
-        "name": "a04b7a6ee713c2e0a7c4",
+        "name": "b0f4cc38b74bb3aa570b",
         "ordinal": 13,
         "field": {
           "Column": {
@@ -225,7 +303,7 @@
                 "Entity": "DSR"
               }
             },
-            "Property": "After Long-term Follow-up Continue to?"
+            "Property": "After Active Follow-up Continue to?"
           }
         },
         "type": "Categorical",
@@ -248,8 +326,24 @@
         "howCreated": "User"
       },
       {
-        "name": "bc182615fc4de15e98e3",
+        "name": "458e3cc1a095146185cb",
         "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Arm"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "bc182615fc4de15e98e3",
+        "ordinal": 16,
         "field": {
           "Column": {
             "Expression": {
@@ -265,7 +359,7 @@
       },
       {
         "name": "8fa46230d0bf51f200af",
-        "ordinal": 16,
+        "ordinal": 17,
         "field": {
           "Column": {
             "Expression": {
@@ -284,9 +378,41 @@
   },
   "pageBinding": {
     "name": "1d639c61bc928ed590c2",
-    "type": "Default",
-    "parameters": [],
-    "acceptsFilterContext": "None"
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "17eb8886820b5de0700b",
+        "boundFilter": "014df475149c3d078224",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Main Epoch"
+          }
+        }
+      },
+      {
+        "name": "dd991200cd7e032202b9",
+        "boundFilter": "30384ff4db00c5e53d8e",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Status in Epoch"
+          }
+        }
+      }
+    ]
   },
   "objects": {
     "background": [

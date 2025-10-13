@@ -93,53 +93,11 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "Subject"
+                  "Property": "Study"
                 }
               },
-              "queryRef": "DSR.Subject",
-              "nativeQueryRef": "Subject"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DSR"
-                    }
-                  },
-                  "Property": "Subject Status"
-                }
-              },
-              "queryRef": "DSR.Subject Status",
-              "nativeQueryRef": "Subject Status"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DSR"
-                    }
-                  },
-                  "Property": "Subject Locked"
-                }
-              },
-              "queryRef": "DSR.Subject Locked",
-              "nativeQueryRef": "Subject Locked"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DSR"
-                    }
-                  },
-                  "Property": "Site"
-                }
-              },
-              "queryRef": "DSR.Site",
-              "nativeQueryRef": "Site"
+              "queryRef": "DSR.Study",
+              "nativeQueryRef": "Study"
             },
             {
               "field": {
@@ -163,11 +121,11 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "Arm"
+                  "Property": "Site"
                 }
               },
-              "queryRef": "DSR.Arm",
-              "nativeQueryRef": "Arm"
+              "queryRef": "DSR.Site",
+              "nativeQueryRef": "Site"
             },
             {
               "field": {
@@ -177,25 +135,11 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "Actual Arm"
+                  "Property": "Subject"
                 }
               },
-              "queryRef": "DSR.Actual Arm",
-              "nativeQueryRef": "Actual Arm"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DSR"
-                    }
-                  },
-                  "Property": "Reason ARM is null"
-                }
-              },
-              "queryRef": "DSR.Reason ARM is null",
-              "nativeQueryRef": "Reason ARM is null"
+              "queryRef": "DSR.Subject",
+              "nativeQueryRef": "Subject"
             },
             {
               "field": {
@@ -724,11 +668,67 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "SDTM Basic Violation"
+                  "Property": "Subject Status"
                 }
               },
-              "queryRef": "DSR.SDTM Basic Violation",
-              "nativeQueryRef": "SDTM Basic Violation"
+              "queryRef": "DSR.Subject Status",
+              "nativeQueryRef": "Subject Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Arm"
+                }
+              },
+              "queryRef": "DSR.Arm",
+              "nativeQueryRef": "Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Actual Arm"
+                }
+              },
+              "queryRef": "DSR.Actual Arm",
+              "nativeQueryRef": "Actual Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Reason ARM is null"
+                }
+              },
+              "queryRef": "DSR.Reason ARM is null",
+              "nativeQueryRef": "Reason ARM is null"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Subject Locked"
+                }
+              },
+              "queryRef": "DSR.Subject Locked",
+              "nativeQueryRef": "Subject Locked"
             },
             {
               "field": {
@@ -1581,7 +1581,8 @@
             "Property": "Subject"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       },
       {
         "name": "65606a9dc62eec2b71ec",
@@ -1596,7 +1597,8 @@
             "Property": "Country"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       },
       {
         "name": "3f4b2ccd27bafa78b2b7",
@@ -1671,7 +1673,8 @@
             "Property": "Arm"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       },
       {
         "name": "b0538e431dd425eed7f9",
@@ -1754,34 +1757,6 @@
               }
             },
             "Property": "IRT Event Status"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "da577eaa0ad06aeb2309",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Actual Arm"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b6d2e481ba91a06675e6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Reason ARM is null"
           }
         },
         "type": "Categorical"
@@ -1913,20 +1888,6 @@
         "type": "Advanced"
       },
       {
-        "name": "b816bce1a1d63056d0d2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "SDTM Basic Violation"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "a94f0018cc3696c4b90b",
         "field": {
           "Column": {
@@ -1936,20 +1897,6 @@
               }
             },
             "Property": "EDC Form Link"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "846dc53749ab4d3bd93e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Subject Locked"
           }
         },
         "type": "Categorical"

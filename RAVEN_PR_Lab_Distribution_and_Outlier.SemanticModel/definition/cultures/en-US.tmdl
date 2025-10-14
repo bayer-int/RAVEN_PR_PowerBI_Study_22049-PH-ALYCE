@@ -8393,6 +8393,22 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "lbdour.lbseq": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "LBDOUR",
+			          "ConceptualProperty": "lbseq"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lbseq": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
@@ -11912,6 +11928,39 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "lbdours_have_result_in_std_Format_Derived_no_qualifiers"
+			        }
+			      ]
+			    },
+			    "lbdour_has_lbseq": {
+			      "Binding": {
+			        "ConceptualEntity": "LBDOUR"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "lbdour": {
+			          "Target": {
+			            "Entity": "lbdour"
+			          }
+			        },
+			        "lbdour.lbseq": {
+			          "Target": {
+			            "Entity": "lbdour.lbseq"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "lbdour"
+			            },
+			            "Object": {
+			              "Role": "lbdour.lbseq"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "lbdours_have_lbseqs"
 			        }
 			      ]
 			    }

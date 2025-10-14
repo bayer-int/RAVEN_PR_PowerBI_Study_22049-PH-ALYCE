@@ -8,8 +8,58 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "069250c9c0055105a754",
+        "name": "c95dd097c58051022b1b",
         "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vis Flow"
+              }
+            },
+            "Property": "count"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vis Flow",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "v"
+                        }
+                      },
+                      "Property": "count"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "069250c9c0055105a754",
+        "ordinal": 1,
         "field": {
           "Column": {
             "Expression": {
@@ -45,7 +95,8 @@
           }
         }
       }
-    ]
+    ],
+    "referenceScope": "CrossReport"
   },
   "objects": {
     "background": [

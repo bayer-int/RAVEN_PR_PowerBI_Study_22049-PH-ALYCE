@@ -226,6 +226,9 @@ table Thor
 		lineageTag: 04de0ce9-aee2-4499-b615-611ffbf6f435
 		summarizeBy: none
 		sourceColumn: Response Assessment
+		sortByColumn: RSNO
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -244,6 +247,9 @@ table Thor
 		lineageTag: 9d262ba9-8493-4501-b708-c1973bac29dc
 		summarizeBy: none
 		sourceColumn: Previous Assessment
+		sortByColumn: 'Previous Assessment Number'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -421,13 +427,16 @@ table Thor
 		annotation SummarizationSetBy = Automatic
 
 	column RSNO
-		dataType: string
+		dataType: int64
+		formatString: 0
 		sourceProviderType: nvarchar(65535)
 		lineageTag: 9b5505ba-202e-432d-97cb-8e91ab89dd2d
 		summarizeBy: none
 		sourceColumn: RSNO
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
 
 	column 'Date of Response Assessment'
 		dataType: string
@@ -446,6 +455,16 @@ table Thor
 		sourceColumn: RS_EDC_FORMLINK
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Previous Assessment Number'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c634d944-e11b-4855-aef9-b1cd014b26e1
+		summarizeBy: none
+		sourceColumn: Previous Assessment Number
+
+		annotation SummarizationSetBy = User
 
 	partition Thor = m
 		mode: directQuery
@@ -534,9 +553,9 @@ table Thor
 				            "&pSchemaName&"."&"v_csmm_rs
 				          where
 				            DOMAIN_SOURCE = 'RS'
-				            and RSCAT = 'RECIST 1.1'
+				            and UPPER(RSCAT) = 'RECIST 1.1'
 				            and RSEVALID is null
-				            and RSTESTCD = 'OVRLRESP'
+				            and UPPER(RSTESTCD) = 'OVRLRESP'
 				            and RSSTRESC is not null
 				            and RSASMTTX is not null
 				            And SDTM_BASIC_VIOLATION IS NULL
@@ -633,7 +652,7 @@ table Thor
 				            *,
 				            CASE
 				              WHEN
-				                CONCAT(SUBJECTNAME, RSASMTTX) 
+				                CONCAT(SUBJECTNAME, RSNO) 
 				                IN (SELECT DISTINCT CONCAT(SUBJECTNAME, TRASMTNO) FROM TR
 				                  WHERE 
 				                  DOMAIN_SOURCE = 'TR'
@@ -654,15 +673,15 @@ table Thor
 				                  when upper(RSASMTTX) = 'BASELINE ASSESSMENT' THEN 0
 				                  ELSE substr(RSASMTTX, INSTR(RSASMTTX, ' ') + 1, len(RSASMTTX))
 				                END AS RSNO,
-				                MAX(case when RSTESTCD = 'TRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Target Lesions Response`,
-				                MAX(case when RSTESTCD = 'NTRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Non-Target Lesions Response`,
-				                MAX(case when RSTESTCD = 'OVRLRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Overall Response`,
-				                MAX(case when RSTESTCD = 'SYMPTDTR' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Symptomatic Deterioration`
+				                MAX(case when UPPER(RSTESTCD) = 'TRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Target Lesions Response`,
+				                MAX(case when UPPER(RSTESTCD) = 'NTRGRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Non-Target Lesions Response`,
+				                MAX(case when UPPER(RSTESTCD) = 'OVRLRESP' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Overall Response`,
+				                MAX(case when UPPER(RSTESTCD) = 'SYMPTDTR' THEN UPPER(RSSTRESC) END) OVER (partition by SUBJECTNAME,RSASMTTX) as `Symptomatic Deterioration`
 				              from
 				                "&pSchemaName&"."&"v_csmm_rs
 				              where
 				                DOMAIN_SOURCE = 'RS'
-				                AND RSTESTCD IN ('NTRGRESP', 'TRGRESP', 'OVRLRESP', 'SYMPTDTR')
+				                AND UPPER(RSTESTCD) IN ('NTRGRESP', 'TRGRESP', 'OVRLRESP', 'SYMPTDTR')
 				                and RSEVALID is null
 				                and RSSTRESC is not null
 				                and RSASMTTX is not null
@@ -852,11 +871,10 @@ table Thor
 				ON TU.SUBJECTNAME = MC.SUBJECTNAME AND TU.KEY = MC.KEY
 				WHERE  
 				UPPER(TU.TRSCAT) <> 'NEW LESIONS'
-				AND PREV_VISIT_OVER_TUSPID <> 0 -- to avoid comparing Baseline Assessment
-				AND (PREV_VISIT_OVER_TUSPID
-				<> `Previous Assessment Number`)
-				OR (NEXT_VISIT_OVER_TUSPID IS NULL
-				AND `Next Assessment Number` IS NOT NULL)
+				AND ((PREV_VISIT_OVER_TUSPID <> 0 -- to avoid comparing Baseline Assessment
+				AND (PREV_VISIT_OVER_TUSPID <> `Previous Assessment Number` OR NEXT_VISIT_OVER_TUSPID <> `Next Assessment Number`))
+				OR (PREV_VISIT_OVER_TUSPID IS NULL AND `Previous Assessment Number` IS NOT NULL)
+				OR (NEXT_VISIT_OVER_TUSPID IS NULL AND `Next Assessment Number` IS NOT NULL))
 				)
 				
 				SELECT SITE_INFOS.*, TR.* 
@@ -899,6 +917,7 @@ table Thor
 				RSDTC as `Date of Response Assessment`,
 				`Previous Assessment`, 
 				`Previous Assessment Date`,
+				`Previous Assessment Number`,
 				`Days Difference`,
 				CASE 
 				when `Days Difference` < 30 then 'Assessments <30 days apart'
@@ -925,7 +944,7 @@ table Thor
 				    #"Changed Type"
 				```
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navigation
 

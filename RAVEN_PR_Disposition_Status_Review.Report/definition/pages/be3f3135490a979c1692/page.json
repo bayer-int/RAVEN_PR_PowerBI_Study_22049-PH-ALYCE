@@ -8,8 +8,42 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "30384ff4db00c5e53d8e",
+        "name": "cb4aa4a4ba4b91bb93db",
         "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Warning Type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "623f58cf5b5d18d55300",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Recent Participant Disposition Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "30384ff4db00c5e53d8e",
+        "ordinal": 2,
         "field": {
           "Column": {
             "Expression": {
@@ -21,50 +55,12 @@
           }
         },
         "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DSR",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Status in Epoch"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Ongoing'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "Drillthrough"
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
       },
       {
         "name": "014df475149c3d078224",
-        "ordinal": 1,
+        "ordinal": 3,
         "field": {
           "Column": {
             "Expression": {
@@ -76,50 +72,12 @@
           }
         },
         "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DSR",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Main Epoch"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2. Treatment'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "Drillthrough"
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
       },
       {
         "name": "8296537adc91143e1dc0",
-        "ordinal": 2,
+        "ordinal": 4,
         "field": {
           "Column": {
             "Expression": {
@@ -135,7 +93,7 @@
       },
       {
         "name": "d9aac9a7baa9aaea4eb3",
-        "ordinal": 3,
+        "ordinal": 5,
         "field": {
           "Column": {
             "Expression": {
@@ -151,7 +109,7 @@
       },
       {
         "name": "04fd7225b6aacc7176ce",
-        "ordinal": 4,
+        "ordinal": 6,
         "field": {
           "Column": {
             "Expression": {
@@ -167,7 +125,7 @@
       },
       {
         "name": "c482d6570fb80328687c",
-        "ordinal": 5,
+        "ordinal": 7,
         "field": {
           "Column": {
             "Expression": {
@@ -183,7 +141,7 @@
       },
       {
         "name": "cd614c5e9b7e5f9a3bd4",
-        "ordinal": 6,
+        "ordinal": 8,
         "field": {
           "Column": {
             "Expression": {
@@ -199,7 +157,7 @@
       },
       {
         "name": "0959dc02caf7094b27a7",
-        "ordinal": 7,
+        "ordinal": 9,
         "field": {
           "Column": {
             "Expression": {
@@ -215,7 +173,7 @@
       },
       {
         "name": "88f02ad908e007c07c48",
-        "ordinal": 8,
+        "ordinal": 10,
         "field": {
           "Column": {
             "Expression": {
@@ -231,7 +189,7 @@
       },
       {
         "name": "27c30a3d45951effbd54",
-        "ordinal": 9,
+        "ordinal": 11,
         "field": {
           "Column": {
             "Expression": {
@@ -247,7 +205,7 @@
       },
       {
         "name": "c88c9f933b1c304e3563",
-        "ordinal": 10,
+        "ordinal": 12,
         "field": {
           "Column": {
             "Expression": {
@@ -263,7 +221,7 @@
       },
       {
         "name": "ea3d26c8dd385c3f902e",
-        "ordinal": 11,
+        "ordinal": 13,
         "field": {
           "Column": {
             "Expression": {
@@ -279,7 +237,7 @@
       },
       {
         "name": "a04b7a6ee713c2e0a7c4",
-        "ordinal": 12,
+        "ordinal": 14,
         "field": {
           "Column": {
             "Expression": {
@@ -295,7 +253,7 @@
       },
       {
         "name": "b0f4cc38b74bb3aa570b",
-        "ordinal": 13,
+        "ordinal": 15,
         "field": {
           "Column": {
             "Expression": {
@@ -311,7 +269,7 @@
       },
       {
         "name": "a14796701dd73be40e38",
-        "ordinal": 14,
+        "ordinal": 16,
         "field": {
           "Column": {
             "Expression": {
@@ -327,7 +285,7 @@
       },
       {
         "name": "458e3cc1a095146185cb",
-        "ordinal": 15,
+        "ordinal": 17,
         "field": {
           "Column": {
             "Expression": {
@@ -343,7 +301,7 @@
       },
       {
         "name": "bc182615fc4de15e98e3",
-        "ordinal": 16,
+        "ordinal": 18,
         "field": {
           "Column": {
             "Expression": {
@@ -359,7 +317,7 @@
       },
       {
         "name": "8fa46230d0bf51f200af",
-        "ordinal": 17,
+        "ordinal": 19,
         "field": {
           "Column": {
             "Expression": {
@@ -409,6 +367,38 @@
               }
             },
             "Property": "Status in Epoch"
+          }
+        }
+      },
+      {
+        "name": "e48275bf2ce6c11c6350",
+        "boundFilter": "623f58cf5b5d18d55300",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Recent Participant Disposition Status"
+          }
+        }
+      },
+      {
+        "name": "8c636680e12d49b6bebb",
+        "boundFilter": "cb4aa4a4ba4b91bb93db",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DSR"
+              }
+            },
+            "Property": "Warning Type"
           }
         }
       }

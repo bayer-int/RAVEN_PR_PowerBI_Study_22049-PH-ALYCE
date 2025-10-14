@@ -190,6 +190,9 @@ table LBDOUR
 		lineageTag: 63ae63de-36ac-4305-836e-e43d57edc19f
 		summarizeBy: none
 		sourceColumn: Visit
+		sortByColumn: 'Visit Number'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -496,32 +499,38 @@ table LBDOUR
 	column SCRFAILDT
 		dataType: dateTime
 		formatString: Long Date
-		sourceProviderType: datetime2
+		sourceProviderType: date
 		lineageTag: b58d065f-30d9-4011-b1d7-61ee5f172cf5
 		summarizeBy: none
 		sourceColumn: SCRFAILDT
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column ENRDDT
 		dataType: dateTime
 		formatString: Long Date
-		sourceProviderType: datetime2
+		sourceProviderType: date
 		lineageTag: eb398aba-8510-4719-aee5-132b836fc7b3
 		summarizeBy: none
 		sourceColumn: ENRDDT
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column ENDTRTDT
 		dataType: dateTime
 		formatString: Long Date
-		sourceProviderType: datetime2
+		sourceProviderType: date
 		lineageTag: 07c79542-be89-49a4-a3df-3b3df502ce63
 		summarizeBy: none
 		sourceColumn: ENDTRTDT
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Row ID'
 		dataType: int64
@@ -762,6 +771,15 @@ table LBDOUR
 
 		annotation SummarizationSetBy = User
 
+	column 'Ranges Missing?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 28f94be3-7c71-46be-b72a-4008bc81910a
+		summarizeBy: none
+		sourceColumn: Ranges Missing?
+
+		annotation SummarizationSetBy = Automatic
+
 	partition LBDOUR = m
 		mode: directQuery
 		source = ```
@@ -779,7 +797,10 @@ table LBDOUR
 				      WHEN lborres IS NOT NULL
 				      AND lborresu IS NULL THEN 'Yes'
 				      else 'No'
-				    end as `Original Unit Missing?`
+				    end as `Original Unit Missing?`,
+				        CASE WHEN LBORNRLO IS NULL OR LBORNRHI IS NULL OR LBSTNRLO IS NULL OR LBSTNRHI IS NULL THEN 'Yes'
+				        else 'No'
+				        end as `Ranges Missing?`
 				  from
 				    (
 				      select

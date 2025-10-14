@@ -535,6 +535,15 @@ table FOD
 
 		annotation SummarizationSetBy = Automatic
 
+	column DOMAIN_SOURCE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4b2f6cd7-ae8d-4247-960e-68eea9b90f30
+		summarizeBy: none
+		sourceColumn: DOMAIN_SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FOD = m
 		mode: directQuery
 		source = ```
@@ -558,7 +567,7 @@ table FOD
 				    ARMNRS as `Reason Arm is Null`,
 				    SUBJECT_LOCKED as `Subject Locked`,
 				    EDC_FORMlink as `EDC Form Link`, 
-				    GUID
+				    GUID,DOMAIN_SOURCE
 				    from
 				    "&pSchemaName&"."&"v_sys_form
 				),

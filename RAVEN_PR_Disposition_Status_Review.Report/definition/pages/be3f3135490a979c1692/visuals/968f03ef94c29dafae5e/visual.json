@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "968f03ef94c29dafae5e",
   "position": {
     "x": 0,
-    "y": 124.09695074276779,
+    "y": 69.626818469323212,
     "z": 5000,
-    "height": 595.46520719311957,
-    "width": 1260.9851446442533,
-    "tabOrder": 4000
+    "height": 650.92979127134731,
+    "width": 1261.3788741302974,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -93,25 +93,11 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "Subject"
+                  "Property": "Study"
                 }
               },
-              "queryRef": "DSR.Subject",
-              "nativeQueryRef": "Subject"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DSR"
-                    }
-                  },
-                  "Property": "Site"
-                }
-              },
-              "queryRef": "DSR.Site",
-              "nativeQueryRef": "Site"
+              "queryRef": "DSR.Study",
+              "nativeQueryRef": "Study"
             },
             {
               "field": {
@@ -135,11 +121,11 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "Arm"
+                  "Property": "Site"
                 }
               },
-              "queryRef": "DSR.Arm",
-              "nativeQueryRef": "Arm"
+              "queryRef": "DSR.Site",
+              "nativeQueryRef": "Site"
             },
             {
               "field": {
@@ -149,25 +135,11 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "Actual Arm"
+                  "Property": "Subject"
                 }
               },
-              "queryRef": "DSR.Actual Arm",
-              "nativeQueryRef": "Actual Arm"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DSR"
-                    }
-                  },
-                  "Property": "Reason ARM is null"
-                }
-              },
-              "queryRef": "DSR.Reason ARM is null",
-              "nativeQueryRef": "Reason ARM is null"
+              "queryRef": "DSR.Subject",
+              "nativeQueryRef": "Subject"
             },
             {
               "field": {
@@ -696,11 +668,67 @@
                       "Entity": "DSR"
                     }
                   },
-                  "Property": "SDTM Basic Violation"
+                  "Property": "Subject Status"
                 }
               },
-              "queryRef": "DSR.SDTM Basic Violation",
-              "nativeQueryRef": "SDTM Basic Violation"
+              "queryRef": "DSR.Subject Status",
+              "nativeQueryRef": "Subject Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Arm"
+                }
+              },
+              "queryRef": "DSR.Arm",
+              "nativeQueryRef": "Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Actual Arm"
+                }
+              },
+              "queryRef": "DSR.Actual Arm",
+              "nativeQueryRef": "Actual Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Reason ARM is null"
+                }
+              },
+              "queryRef": "DSR.Reason ARM is null",
+              "nativeQueryRef": "Reason ARM is null"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Subject Locked"
+                }
+              },
+              "queryRef": "DSR.Subject Locked",
+              "nativeQueryRef": "Subject Locked"
             },
             {
               "field": {
@@ -1087,6 +1115,28 @@
           },
           "selector": {
             "metadata": "DSR.Status in Epoch"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listing'"
+                }
+              }
+            }
           }
         }
       ]
@@ -1531,7 +1581,8 @@
             "Property": "Subject"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       },
       {
         "name": "65606a9dc62eec2b71ec",
@@ -1546,7 +1597,8 @@
             "Property": "Country"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       },
       {
         "name": "3f4b2ccd27bafa78b2b7",
@@ -1561,8 +1613,7 @@
             "Property": "Subject Status"
           }
         },
-        "type": "Categorical",
-        "howCreated": "User"
+        "type": "Categorical"
       },
       {
         "name": "c0c1658d928a739e9faf",
@@ -1622,7 +1673,8 @@
             "Property": "Arm"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "howCreated": "User"
       },
       {
         "name": "b0538e431dd425eed7f9",
@@ -1640,7 +1692,7 @@
         "type": "Categorical"
       },
       {
-        "name": "94f7597cff810eb5f3ae",
+        "name": "b5a496b8253408447008",
         "field": {
           "Column": {
             "Expression": {
@@ -1654,7 +1706,7 @@
         "type": "Categorical"
       },
       {
-        "name": "7448a06a020a04d63c05",
+        "name": "4106f0f5009bba93c838",
         "field": {
           "Column": {
             "Expression": {
@@ -1668,7 +1720,7 @@
         "type": "Categorical"
       },
       {
-        "name": "435ab193a276786f81b7",
+        "name": "2307fc7f62149bec0ca6",
         "field": {
           "Column": {
             "Expression": {
@@ -1682,7 +1734,7 @@
         "type": "Categorical"
       },
       {
-        "name": "ea067d6e9bced70046df",
+        "name": "0f150c4f4ede03c9c0ac",
         "field": {
           "Column": {
             "Expression": {
@@ -1696,7 +1748,7 @@
         "type": "Categorical"
       },
       {
-        "name": "38b7c28af9cfb5e5a5ed",
+        "name": "ac77d50fe9844dd84ea3",
         "field": {
           "Column": {
             "Expression": {
@@ -1710,35 +1762,7 @@
         "type": "Categorical"
       },
       {
-        "name": "875f6202449ce39a970c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Actual Arm"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "4236f3733d17d43ec87e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "Reason ARM is null"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "6fb4d4d5c2dcf925657c",
+        "name": "4bc4c26f46ac10b07440",
         "field": {
           "Column": {
             "Expression": {
@@ -1752,7 +1776,7 @@
         "type": "Categorical"
       },
       {
-        "name": "c0c53e7c49ffae3b750f",
+        "name": "b9f3bb446be032e2bec0",
         "field": {
           "Column": {
             "Expression": {
@@ -1766,7 +1790,7 @@
         "type": "Categorical"
       },
       {
-        "name": "3ce916e47a1ec9f10437",
+        "name": "b4e27089420ee9296cae",
         "field": {
           "Column": {
             "Expression": {
@@ -1780,7 +1804,7 @@
         "type": "Advanced"
       },
       {
-        "name": "59a1e9379bab1922dd85",
+        "name": "f99e74dfb0d7e6e900a9",
         "field": {
           "Column": {
             "Expression": {
@@ -1794,7 +1818,7 @@
         "type": "Categorical"
       },
       {
-        "name": "bacd36f855362338397f",
+        "name": "aedf0c183020cd0e865c",
         "field": {
           "Column": {
             "Expression": {
@@ -1808,7 +1832,7 @@
         "type": "Categorical"
       },
       {
-        "name": "cab93b169dc967ad3920",
+        "name": "416efee030bc9e0a2d34",
         "field": {
           "Column": {
             "Expression": {
@@ -1822,7 +1846,7 @@
         "type": "Categorical"
       },
       {
-        "name": "7bc4149813f78bdbc5ef",
+        "name": "f9d518e95c0e14d4765d",
         "field": {
           "Column": {
             "Expression": {
@@ -1833,10 +1857,10 @@
             "Property": "Days since Last Drug Exposure"
           }
         },
-        "type": "Advanced"
+        "type": "Categorical"
       },
       {
-        "name": "a763b27605c4df0d2fd9",
+        "name": "9d70469d72148a050c60",
         "field": {
           "Column": {
             "Expression": {
@@ -1850,7 +1874,7 @@
         "type": "Advanced"
       },
       {
-        "name": "b84afb624d8db6fd69d5",
+        "name": "565e8491034a96704cc9",
         "field": {
           "Column": {
             "Expression": {
@@ -1864,21 +1888,7 @@
         "type": "Advanced"
       },
       {
-        "name": "3b45e3d1da4a978e90a0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DSR"
-              }
-            },
-            "Property": "SDTM Basic Violation"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "94512bf262b4e8f25c67",
+        "name": "a94f0018cc3696c4b90b",
         "field": {
           "Column": {
             "Expression": {

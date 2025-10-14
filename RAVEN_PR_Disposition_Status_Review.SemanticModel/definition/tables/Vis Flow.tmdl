@@ -46,7 +46,7 @@ table 'Vis Flow'
 				,
 				IRT_On_Transfer AS (
 				    SELECT 
-				    (SELECT COUNT(*) FROM FROM "&pSchemaName&"."&"v_irt) - 
+				    (SELECT COUNT(*) FROM FROM "&pSchemaName&"."&"v_sys_sub) - 
 				    (SELECT COUNT(*) FROM "&pSchemaName&"."&"v_dsrcalc) AS count
 				    )
 				,

@@ -118,6 +118,54 @@
         "type": "Categorical",
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "08950237d031ae22c2e4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Time Deviation Category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d3169399d3698a35cd29",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Performed Question"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "cf44f1d1c0eea09bdb87",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Performed?"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
       }
     ]
   },
@@ -220,6 +268,54 @@
               }
             },
             "Property": "Visit Number"
+          }
+        }
+      },
+      {
+        "name": "5aa660042930037e8b3a",
+        "boundFilter": "08950237d031ae22c2e4",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Time Deviation Category"
+          }
+        }
+      },
+      {
+        "name": "b28b51317d961817b7dc",
+        "boundFilter": "d3169399d3698a35cd29",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Performed Question"
+          }
+        }
+      },
+      {
+        "name": "f778e2cc1705507bb086",
+        "boundFilter": "cf44f1d1c0eea09bdb87",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SVT"
+              }
+            },
+            "Property": "Visit Performed?"
           }
         }
       }

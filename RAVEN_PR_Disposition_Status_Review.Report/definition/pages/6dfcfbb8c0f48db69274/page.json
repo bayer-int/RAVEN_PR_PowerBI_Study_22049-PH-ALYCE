@@ -8,20 +8,54 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "069250c9c0055105a754",
+        "name": "c95dd097c58051022b1b",
         "ordinal": 0,
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "OEF"
+                "Entity": "Vis Flow"
               }
             },
-            "Property": "# Recent Subject Disposition Status"
+            "Property": "count"
           }
         },
-        "type": "Categorical",
-        "howCreated": "Drillthrough",
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vis Flow",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "v"
+                        }
+                      },
+                      "Property": "count"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
         "isHiddenInViewMode": true
       }
     ],
@@ -29,23 +63,9 @@
   },
   "pageBinding": {
     "name": "bcec8626d8b7de271003",
-    "type": "Drillthrough",
-    "parameters": [
-      {
-        "name": "9031641d1a7690704000",
-        "boundFilter": "069250c9c0055105a754",
-        "fieldExpr": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "OEF"
-              }
-            },
-            "Property": "# Recent Subject Disposition Status"
-          }
-        }
-      }
-    ]
+    "type": "Default",
+    "parameters": [],
+    "referenceScope": "CrossReport"
   },
   "objects": {
     "background": [

@@ -5,12 +5,8 @@
   "options": {
     "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
-      "34c77267f506e354068c",
-      "0961ed5fac49a1cd67b9",
-      "c8c19e612505eb54db82",
       "c25093f39041ac96af38",
       "fb8bddebd2fbbd8746e1",
-      "851f58ffeeda2a170a41",
       "2b0f2f3d05100750d01b",
       "aa5a1694d867fc994f6a",
       "d6ebe1fc33b63d99ff9b",
@@ -158,7 +154,7 @@
           "howCreated": 1
         },
         {
-          "name": "Filtercc1ecf9701704580d257",
+          "name": "9dc8ced533d89830eb20",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -167,7 +163,7 @@
                   "Entity": "HO"
                 }
               },
-              "Property": "Category for Healthcare Encounter"
+              "Property": "Category of HE"
             }
           },
           "howCreated": 1
@@ -188,7 +184,7 @@
           "howCreated": 1
         },
         {
-          "name": "15e3f4e5dc16d8ca9783",
+          "name": "dd8d93653179b4cd0b0e",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -197,7 +193,7 @@
                   "Entity": "HO"
                 }
               },
-              "Property": "Derived Term(Visit Type)"
+              "Property": "Derived Term (HE Type)"
             }
           },
           "howCreated": 1
@@ -353,6 +349,120 @@
     "sections": {
       "bcbee8dbe9b44de61611": {
         "visualContainers": {
+          "0961ed5fac49a1cd67b9": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "FORM_FIRSTENTEREDDATE"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "FORM_FIRSTENTEREDDATE"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2b0f2f3d05100750d01b": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "34c77267f506e354068c": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "FORM_LASTMODIFIEDDATE"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "FORM_LASTMODIFIEDDATE"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "42abac4935a1dc0aa958": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
           "8411c77ed04a3634d241": {
             "filters": {
               "byName": {
@@ -442,18 +552,6 @@
               "visualType": "pivotTable",
               "objects": {},
               "activeProjections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Studyid"
-                    }
-                  }
-                ],
                 "Columns": [
                   {
                     "Column": {
@@ -465,9 +563,7 @@
                       "Property": "Bin_label"
                     }
                   }
-                ]
-              },
-              "projections": {
+                ],
                 "Rows": [
                   {
                     "Column": {
@@ -477,6 +573,42 @@
                         }
                       },
                       "Property": "Studyid"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Bin_label"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Studyid"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_subject"
                     }
                   }
                 ],
@@ -489,18 +621,6 @@
                         }
                       },
                       "Property": "# HO records (Yes)"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Bin_label"
                     }
                   }
                 ]
@@ -526,277 +646,6 @@
               "display": {
                 "mode": "hidden"
               }
-            }
-          },
-          "d6ebe1fc33b63d99ff9b": {
-            "filters": {
-              "byName": {
-                "Filter84fd111aa70fbda89326": {
-                  "name": "Filter84fd111aa70fbda89326",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Studyid"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "337948f813128de76c51": {
-                  "name": "337948f813128de76c51",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_Country"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "7d60a4d1907799c48b60": {
-                  "name": "7d60a4d1907799c48b60",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_site"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "28638e04a8e491953422": {
-                  "name": "28638e04a8e491953422",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Country"
-                    }
-                  },
-                  "howCreated": 1
-                }
-              },
-              "byExpr": [
-                {
-                  "name": "f3fd7473bd863675749a",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_subject"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "pivotTable",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# HO records (Yes)"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_study"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Bin_label"
-                    }
-                  }
-                ]
-              },
-              "projections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_study"
-                    }
-                  },
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_site"
-                    }
-                  },
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_subject"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Bin_label"
-                    }
-                  }
-                ],
-                "Values": [
-                  {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# HO records (Yes)"
-                    }
-                  },
-                  {
-                    "Arithmetic": {
-                      "Left": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Measure"
-                            }
-                          },
-                          "Property": "# HO records (Yes)"
-                        }
-                      },
-                      "Right": {
-                        "ScopedEval": {
-                          "Expression": {
-                            "Measure": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "Measure"
-                                }
-                              },
-                              "Property": "# HO records (Yes)"
-                            }
-                          },
-                          "Scope": [
-                            {
-                              "RoleRef": {
-                                "Role": "Rows"
-                              }
-                            }
-                          ]
-                        }
-                      },
-                      "Operator": 3
-                    }
-                  }
-                ]
-              },
-              "parameters": {
-                "Rows": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Dimension"
-                          }
-                        },
-                        "Property": "Parameter"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ]
-              },
-              "expansionStates": [
-                {
-                  "roles": [
-                    "Rows"
-                  ],
-                  "levels": [
-                    {
-                      "queryRefs": [
-                        "HO.nav_study"
-                      ],
-                      "isCollapsed": true,
-                      "isPinned": true
-                    },
-                    {
-                      "queryRefs": [
-                        "HO.nav_site"
-                      ],
-                      "isCollapsed": true
-                    },
-                    {
-                      "queryRefs": [
-                        "HO.nav_subject"
-                      ],
-                      "isCollapsed": true
-                    }
-                  ],
-                  "root": {
-                    "identityValues": null
-                  }
-                }
-              ]
             }
           },
           "851f58ffeeda2a170a41": {
@@ -922,39 +771,6 @@
               ]
             }
           },
-          "e8d33f097c114dc98f60": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
-            }
-          },
-          "e88f9132c89335655172": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "aae31acabdf291115ce9": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "42abac4935a1dc0aa958": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "2b0f2f3d05100750d01b": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
           "aa5a1694d867fc994f6a": {
             "singleVisual": {
               "visualType": "actionButton",
@@ -964,144 +780,10 @@
               }
             }
           },
-          "fb8bddebd2fbbd8746e1": {
-            "filters": {
-              "byName": {
-                "b1045c01bb098d1a708b": {
-                  "name": "b1045c01bb098d1a708b",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_study"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "cbdefc748510c97a7f35": {
-                  "name": "cbdefc748510c97a7f35",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_Country"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "97491a62f1afc0e230c5": {
-                  "name": "97491a62f1afc0e230c5",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "nav_site"
-                    }
-                  },
-                  "howCreated": 1
-                }
-              }
-            },
+          "aae31acabdf291115ce9": {
             "singleVisual": {
-              "visualType": "barChart",
+              "visualType": "image",
               "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# HO records (Yes)"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Studyid"
-                    }
-                  }
-                ]
-              },
-              "projections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Studyid"
-                    }
-                  }
-                ],
-                "Y": [
-                  {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# HO records (Yes)"
-                    }
-                  }
-                ],
-                "Series": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Bin_label"
-                    }
-                  }
-                ]
-              },
-              "parameters": {
-                "Category": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Dimension"
-                          }
-                        },
-                        "Property": "Parameter"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ]
-              },
               "display": {
                 "mode": "hidden"
               }
@@ -1222,6 +904,30 @@
                     }
                   }
                 ],
+                "Series": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Bin_label"
+                    }
+                  }
+                ],
+                "Tooltips": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# HO records (Yes)"
+                    }
+                  }
+                ],
                 "Y": [
                   {
                     "Arithmetic": {
@@ -1251,30 +957,6 @@
                         }
                       },
                       "Operator": 3
-                    }
-                  }
-                ],
-                "Tooltips": [
-                  {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# HO records (Yes)"
-                    }
-                  }
-                ],
-                "Series": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "Bin_label"
                     }
                   }
                 ]
@@ -1350,43 +1032,91 @@
               }
             }
           },
-          "0961ed5fac49a1cd67b9": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Between'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
+          "d6ebe1fc33b63d99ff9b": {
+            "filters": {
+              "byName": {
+                "Filter84fd111aa70fbda89326": {
+                  "name": "Filter84fd111aa70fbda89326",
+                  "type": "Categorical",
+                  "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
                           "Entity": "HO"
                         }
                       },
-                      "Property": "FORM_FIRSTENTEREDDATE"
+                      "Property": "Studyid"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "337948f813128de76c51": {
+                  "name": "337948f813128de76c51",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "7d60a4d1907799c48b60": {
+                  "name": "7d60a4d1907799c48b60",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_site"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "28638e04a8e491953422": {
+                  "name": "28638e04a8e491953422",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# HO records (Yes)"
                     }
                   }
                 }
               ],
               "activeProjections": {
-                "Values": [
+                "Columns": [
                   {
                     "Column": {
                       "Expression": {
@@ -1394,50 +1124,11 @@
                           "Entity": "HO"
                         }
                       },
-                      "Property": "FORM_FIRSTENTEREDDATE"
+                      "Property": "Bin_label"
                     }
                   }
-                ]
-              }
-            }
-          },
-          "34c77267f506e354068c": {
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Between'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "HO"
-                        }
-                      },
-                      "Property": "FORM_LASTMODIFIEDDATE"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Values": [
+                ],
+                "Rows": [
                   {
                     "Column": {
                       "Expression": {
@@ -1445,20 +1136,269 @@
                           "Entity": "HO"
                         }
                       },
-                      "Property": "FORM_LASTMODIFIEDDATE"
+                      "Property": "nav_study"
                     }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Bin_label"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_study"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_subject"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# HO records (Yes)"
+                    }
+                  },
+                  {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Measure"
+                            }
+                          },
+                          "Property": "# HO records (Yes)"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Measure"
+                                }
+                              },
+                              "Property": "# HO records (Yes)"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Rows"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dimension"
+                          }
+                        },
+                        "Property": "Parameter"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
                   }
                 ]
               }
             }
-          }
-        },
-        "visualContainerGroups": {
-          "e194f3b2754fab4ce5c0": {
-            "isHidden": false
           },
-          "1ebb923d1d84141176f4": {
-            "isHidden": false
+          "e88f9132c89335655172": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "e8d33f097c114dc98f60": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "fb8bddebd2fbbd8746e1": {
+            "filters": {
+              "byName": {
+                "b1045c01bb098d1a708b": {
+                  "name": "b1045c01bb098d1a708b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "cbdefc748510c97a7f35": {
+                  "name": "cbdefc748510c97a7f35",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "97491a62f1afc0e230c5": {
+                  "name": "97491a62f1afc0e230c5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "nav_site"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# HO records (Yes)"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Studyid"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Studyid"
+                    }
+                  }
+                ],
+                "Series": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HO"
+                        }
+                      },
+                      "Property": "Bin_label"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# HO records (Yes)"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Dimension"
+                          }
+                        },
+                        "Property": "Parameter"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
           }
         }
       }

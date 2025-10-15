@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "ddd6483a500279810a04",
   "position": {
     "x": 383.28358208955223,
@@ -7,7 +7,7 @@
     "z": 5000,
     "height": 249.85074626865671,
     "width": 896.41791044776119,
-    "tabOrder": 3000
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -94,6 +94,18 @@
             "queryRefs": [
               "DSR.Main Epoch"
             ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DSR"
+                    }
+                  },
+                  "Property": "Main Epoch"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
@@ -104,7 +116,20 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'5. Not Available'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {
@@ -1111,6 +1136,7 @@
             }
           ]
         },
+        "isHiddenInViewMode": true,
         "objects": {
           "general": [
             {
@@ -1128,7 +1154,7 @@
         }
       },
       {
-        "name": "7f0dc1b8f97b27505f77",
+        "name": "4655d0745a8369e09705",
         "field": {
           "Column": {
             "Expression": {
@@ -1139,10 +1165,11 @@
             "Property": "Main Epoch"
           }
         },
-        "type": "Categorical"
+        "type": "Categorical",
+        "isHiddenInViewMode": true
       },
       {
-        "name": "134400f97c16fb0a137b",
+        "name": "0e0d2ca6358090958e19",
         "field": {
           "Measure": {
             "Expression": {
@@ -1153,7 +1180,8 @@
             "Property": "# Participants"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "isHiddenInViewMode": true
       }
     ]
   }

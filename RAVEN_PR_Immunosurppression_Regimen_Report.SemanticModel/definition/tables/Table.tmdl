@@ -1,0 +1,125 @@
+table Table
+	lineageTag: fae05f2a-82c3-487f-929c-253d74b809bf
+
+	measure #Subject = COUNT(AGR[SUBJECTNAME])
+		formatString: 0
+		lineageTag: 3439f0f3-9129-4ce8-8764-45b8a999cdc3
+
+	measure #BSX_followed_guideline =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            AGR,
+			            AGR[BSX_PERFORMED_0] = "Y" &&
+			            AGR[BSX_PERFORMED_4] = "Y" &&
+			            AGR[BSX_AGDOSE_0] = 20.0 &&
+			            AGR[BSX_AGDOSE_4] = 20.0 &&
+			            AGR[BSX_AGDOSFR_0] <> "BID" &&
+			            AGR[BSX_AGDOSFR_4] <> "BID" &&
+			            AGR[BSX_EVENT_DATE_0] = AGR[PR_EVENT_DATE_0] //&&
+			            //(AGR[BSX_AGDOSMOD_0] <> "DRUG WITHDRAWN" || AGR[BSX_AGDOSMOD_0] <> "DOSE REDUCED" || AGR[BSX_AGDOSMOD_0] <> "DOSE DELAYED") &&
+			            //(AGR[BSX_AGDOSMOD_4] <> "DRUG WITHDRAWN" || AGR[BSX_AGDOSMOD_4] <> "DOSE REDUCED" || AGR[BSX_AGDOSMOD_4] <> "DOSE DELAYED")
+			        )
+			    )
+			,0)
+		formatString: 0
+		lineageTag: 12012921-e80a-40c6-a3ef-aa6df061ddf1
+
+	measure #MTH_followed_guideline =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            AGR,
+			            AGR[MTH_PERFORMED_0] = "Y" &&
+			            AGR[MTH_PERFORMED_1] = "Y" &&
+			            AGR[MTH_AGDOSE_0] = 500.0 &&
+			            AGR[MTH_AGDOSE_1] = 250.0 &&
+			            AGR[MTH_HOURS_0] <= 0.0 &&
+			            AGR[MTH_HOURS_0] >= -6.0 &&
+			            AGR[MTH_AGDOSFRQ_0] <> "BID" &&
+			            AGR[MTH_AGDOSFRQ_1] <> "BID" &&
+			            AGR[MTH_EVENT_DATE_0] = AGR[PR_EVENT_DATE_0] //&&
+			            //(AGR[MTH_AGDOSMOD_0] <> "DRUG WITHDRAWN" || AGR[MTH_AGDOSMOD_0] <> "DOSE REDUCED" || AGR[MTH_AGDOSMOD_0] <> "DOSE DELAYED") &&
+			            //(AGR[MTH_AGDOSMOD_1] <> "DRUG WITHDRAWN" || AGR[MTH_AGDOSMOD_1] <> "DOSE REDUCED" || AGR[MTH_AGDOSMOD_1] <> "DOSE DELAYED")
+			        )
+			    )
+			,0)
+		formatString: 0
+		lineageTag: b9fcc83d-f4b2-4a1b-9e1d-42252d47742d
+
+	measure #PDST_followed_guideline =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            AGR,
+			            AGR[PDST_PERFORMED_2] = "Y" &&
+			            AGR[PDST_PERFORMED_3] = "Y" &&
+			            AGR[PDST_PERFORMED_4] = "Y" &&
+			            AGR[PDST_PERFORMED_5] = "Y" &&
+			            AGR[PDST_PERFORMED_6] = "Y" &&
+			            AGR[PDST_AGDOSE_2] = 120.0 &&
+			            AGR[PDST_AGDOSE_3] = 80.0 &&
+			            AGR[PDST_AGDOSE_4] = 40.0 &&
+			            AGR[PDST_AGDOSE_5] = 20.0 &&
+			            AGR[PDST_AGDOSE_6] = 10.0 &&
+			            AGR[PDST_AGDOSFRQ_2] <> "BID" &&
+			            AGR[PDST_AGDOSFRQ_2] <> "BID" &&
+			            AGR[PDST_AGDOSFRQ_2] <> "BID" &&
+			            AGR[PDST_AGDOSFRQ_2] <> "BID" &&
+			            AGR[PDST_AGDOSFRQ_2] <> "BID" //&&
+			            //(AGR[PDST_AGDOSMOD_2] <> "DRUG WITHDRAWN" || AGR[PDST_AGDOSMOD_2] <> "DOSE REDUCED") &&
+			            //(AGR[PDST_AGDOSMOD_3] <> "DRUG WITHDRAWN" || AGR[PDST_AGDOSMOD_3] <> "DOSE REDUCED") &&
+			            //(AGR[PDST_AGDOSMOD_4] <> "DRUG WITHDRAWN" || AGR[PDST_AGDOSMOD_4] <> "DOSE REDUCED") &&
+			            //(AGR[PDST_AGDOSMOD_5] <> "DRUG WITHDRAWN" || AGR[PDST_AGDOSMOD_5] <> "DOSE REDUCED") &&
+			            //(AGR[PDST_AGDOSMOD_6] <> "DRUG WITHDRAWN" || AGR[PDST_AGDOSMOD_6] <> "DOSE REDUCED")
+			        )
+			    )
+			,0)
+		formatString: 0
+		lineageTag: 87e66ffc-1b13-410b-8521-dc9c9f602983
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DM'[SUBJECTNAME]),'DM'[SCRFAILDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 04b07eae-b133-4eb1-bca3-d6894b0d6709
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DM'[SUBJECTNAME]),'DM'[ENRDDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: d7b5e5a3-a95f-473f-b2ab-0d9c908e1074
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('DM'[SUBJECTNAME]),'DM'[ENDTRTDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: d2bf611c-ae64-4397-bd6c-885f0a58ea91
+
+	measure 'Max Last Modified Date' = MAX(DM[FORM_LASTMODIFIEDDATE])
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 2409721b-4205-407e-bf1f-2b920d4139f4
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Column
+		formatString: 0
+		lineageTag: d8e19f84-e62d-47c9-9f52-467210290d82
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 72ab5d7aed6e4974b3ff608151762863
+

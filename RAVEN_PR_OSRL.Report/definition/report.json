@@ -14,14 +14,14 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "140f96610c05c9ac60e6",
+        "name": "b2809fa648ce6a821bce",
         "displayName": "Country",
         "ordinal": 0,
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "OSRL_GSMs"
+                "Entity": "Latest_OSRL"
               }
             },
             "Property": "country"
@@ -32,7 +32,15 @@
         "objects": {
           "general": [
             {
-              "properties": {}
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
             }
           ]
         }
@@ -60,7 +68,7 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "true"
+                "Value": "false"
               }
             }
           },

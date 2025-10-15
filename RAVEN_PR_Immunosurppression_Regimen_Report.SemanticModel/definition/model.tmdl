@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Env","QoR_static","AGR","pReportVersion","DM"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Env
+ref table AGR
+ref table pReportVersion
+ref table Table
+ref table DM
+
+ref cultureInfo en-US
+

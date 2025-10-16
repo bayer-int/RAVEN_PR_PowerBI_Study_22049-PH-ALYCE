@@ -7,7 +7,7 @@
     "z": 11000,
     "height": 311.92621208480432,
     "width": 1279.503151512911,
-    "tabOrder": 6000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "barChart",
@@ -86,6 +86,26 @@
           "projections": [
             {
               "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "LBSTRESN_OUTLIERS"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(LBDOUR.LBSTRESN_OUTLIERS)",
+              "nativeQueryRef": "# Results in Standard Unit",
+              "displayName": "# Results in Standard Unit"
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -97,6 +117,20 @@
               },
               "queryRef": "Measure.Total Outliers (3-5 IQR + > 5 IQR)",
               "nativeQueryRef": "Total Outliers (3-5 IQR + > 5 IQR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "# Total"
+                }
+              },
+              "queryRef": "Measure.# Total",
+              "nativeQueryRef": "# Total"
             }
           ]
         },

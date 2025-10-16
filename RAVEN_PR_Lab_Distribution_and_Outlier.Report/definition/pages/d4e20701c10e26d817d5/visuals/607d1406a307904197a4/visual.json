@@ -3,11 +3,11 @@
   "name": "607d1406a307904197a4",
   "position": {
     "x": 0,
-    "y": 72.68183582558548,
+    "y": 71.8115758148977,
     "z": 3000,
-    "height": 648.07970277813718,
-    "width": 1279.503151512911,
-    "tabOrder": 3000
+    "height": 648.19396064499767,
+    "width": 1279.37991649173,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -65,6 +65,21 @@
               "nativeQueryRef": "Subject",
               "active": true,
               "displayName": "Subject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "Category for Lab Test"
+                }
+              },
+              "queryRef": "LBDOUR.Category for Lab Test",
+              "nativeQueryRef": "Category for Lab Test",
+              "active": true
             }
           ]
         },
@@ -120,7 +135,6 @@
             "queryRefs": [
               "LBDOUR.Overall Result"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -139,7 +153,6 @@
             "queryRefs": [
               "LBDOUR.Subject"
             ],
-            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -153,32 +166,16 @@
               }
             ],
             "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "LBDOUR.Category for Lab Test"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
           }
         ],
-        "root": {
-          "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Positive'"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Negative'"
-                  }
-                }
-              ],
-              "isToggled": true
-            }
-          ]
-        }
+        "root": {}
       }
     ],
     "objects": {
@@ -1035,6 +1032,93 @@
               }
             ]
           }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "Visit"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Screening, Day -28'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "Visit"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Cycle 2, day 1'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "Visit"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'End of treatment visit'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
       "columnHeaders": [
@@ -1056,7 +1140,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left'"
+                  "Value": "'Auto'"
                 }
               }
             }
@@ -1143,5 +1227,84 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "012ccadc3ea6859c90d4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Visit"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c6c4a894c39a1329de82",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Overall Result"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e296d56ba1aee52cb07b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1ad5941ec9470e2208be",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "LBSTRESC_PREG"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d24205d7aa61a7d48b40",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Category for Lab Test"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

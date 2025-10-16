@@ -7,7 +7,7 @@
     "z": 11000,
     "height": 311.92621208480432,
     "width": 1279.503151512911,
-    "tabOrder": 5000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "barChart",
@@ -503,7 +503,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% Results in Standard Unit per IQR Outlier Category'"
+                  "Value": "'% Results in Standard Unit per 3-5 and >5 IQR'"
                 }
               }
             },
@@ -563,59 +563,8 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "e47773f1c42a9c25b286",
-        "ordinal": 0,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Extreme Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "18fc1884dac709079a99",
-        "ordinal": 1,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Majority"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "6f1b58353da7917c0ac4",
-        "ordinal": 2,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "523fed953903d04994a1",
-        "ordinal": 3,
+        "ordinal": 0,
         "field": {
           "Arithmetic": {
             "Left": {
@@ -662,7 +611,7 @@
       },
       {
         "name": "9c6b6ce04ed2ac65209c",
-        "ordinal": 4,
+        "ordinal": 1,
         "field": {
           "Column": {
             "Expression": {
@@ -679,7 +628,7 @@
       },
       {
         "name": "7875504f50026ad03065",
-        "ordinal": 5,
+        "ordinal": 2,
         "field": {
           "Column": {
             "Expression": {
@@ -696,7 +645,7 @@
       },
       {
         "name": "07df88695d1dbecbb609",
-        "ordinal": 7,
+        "ordinal": 3,
         "field": {
           "Column": {
             "Expression": {
@@ -713,7 +662,7 @@
       },
       {
         "name": "1882f95bc3e5020a50d1",
-        "ordinal": 8,
+        "ordinal": 4,
         "field": {
           "Column": {
             "Expression": {
@@ -730,7 +679,7 @@
       },
       {
         "name": "96ecdc2481dda70409e8",
-        "ordinal": 11,
+        "ordinal": 5,
         "field": {
           "Column": {
             "Expression": {
@@ -747,7 +696,7 @@
       },
       {
         "name": "ff1d48d10307c0c348aa",
-        "ordinal": 12,
+        "ordinal": 6,
         "field": {
           "Column": {
             "Expression": {
@@ -760,6 +709,123 @@
         },
         "type": "Categorical",
         "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b1c37e46682037180883",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "test_edcs"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "88016ffc85b3a3a11bcc",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Subject"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "955e757b240aeb131426",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "IQR Outlier Category"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "e76cb44663b78e665337",
+        "ordinal": 10,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "LBSTRESN_OUTLIERS"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "ccb07f6063bd38c335d5",
+        "ordinal": 11,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Total Outliers (3-5 IQR + > 5 IQR)"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "5e0170d03a9a085d07be",
+        "ordinal": 12,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "# Total"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "29ddb2f10409657d7d2d",
+        "ordinal": 13,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "% LBSTRESN_outliers"
+          }
+        },
+        "type": "Advanced",
         "isHiddenInViewMode": true
       }
     ],

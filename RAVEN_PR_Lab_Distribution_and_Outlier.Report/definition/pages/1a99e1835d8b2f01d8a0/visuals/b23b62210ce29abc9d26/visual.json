@@ -6,8 +6,7 @@
     "y": 505.19924098671731,
     "z": 7000,
     "height": 215.35736875395321,
-    "width": 1280.8096141682479,
-    "tabOrder": 1000
+    "width": 1280.8096141682479
   },
   "visual": {
     "visualType": "tableEx",
@@ -185,6 +184,20 @@
               "queryRef": "LBDOUR.lborresu",
               "nativeQueryRef": "Original Units",
               "displayName": "Original Units"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "Original Result is Zero?"
+                }
+              },
+              "queryRef": "LBDOUR.Original Result is Zero?",
+              "nativeQueryRef": "Original Result is Zero?"
             },
             {
               "field": {
@@ -1390,6 +1403,21 @@
               }
             },
             "Property": "Ranges Missing?"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "2dded2f051000dd801c2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Original Result is Zero?"
           }
         },
         "type": "Categorical",

@@ -2,16 +2,13 @@ table LBDOUR
 	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
 
 	column lborres
-		dataType: double
-		formatString: 0.0
+		dataType: string
 		sourceProviderType: nvarchar(65535)
 		lineageTag: 90f7b0db-341d-4943-830f-e70ab5d50be7
 		summarizeBy: none
 		sourceColumn: lborres
 
-		changedProperty = DataType
-
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column lborresu
 		dataType: string
@@ -780,6 +777,24 @@ table LBDOUR
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Original Result is Zero?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 361e3d1c-3486-4e35-ab36-0a6a8b7eec6d
+		summarizeBy: none
+		sourceColumn: Original Result is Zero?
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBRTYP
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c2b088ab-bc88-47ce-bb7b-b68e50fc4828
+		summarizeBy: none
+		sourceColumn: LBRTYP
+
+		annotation SummarizationSetBy = Automatic
+
 	partition LBDOUR = m
 		mode: directQuery
 		source = ```
@@ -798,9 +813,12 @@ table LBDOUR
 				      AND lborresu IS NULL THEN 'Yes'
 				      else 'No'
 				    end as `Original Unit Missing?`,
-				        CASE WHEN LBORNRLO IS NULL OR LBORNRHI IS NULL OR LBSTNRLO IS NULL OR LBSTNRHI IS NULL THEN 'Yes'
+				        CASE WHEN LBORRES IS NOT NULL AND UPPER(LBRTYP) = 'N' AND (LBORNRLO IS NULL OR LBORNRHI IS NULL OR LBSTNRLO IS NULL OR LBSTNRHI IS NULL) THEN 'Yes'
 				        else 'No'
-				        end as `Ranges Missing?`
+				        end as `Ranges Missing?`,
+				        CASE WHEN LBORRES = 0.0 THEN 'Yes'
+				        else 'No'
+				        end as `Original Result is Zero?`
 				  from
 				    (
 				      select
@@ -859,6 +877,7 @@ table LBDOUR
 				        Q3 +(Q3 - Q1) * 5 AS `IQR * 5 Upper`,
 				        lb.LBSTRES_D AS `Results in Std Format_Derived (No Qualifiers)`,
 						lb.lbseq,
+				    lb.LBRTYP,
 						CASE WHEN OUTLIER_CATEGORY IN ('3-5 IQR', '>5 IQR') THEN LBSTRESN
 				        END AS LBSTRESN_OUTLIERS
 				      from

@@ -428,9 +428,9 @@ table DA
 		annotation SummarizationSetBy = Automatic
 
 	column 'Site #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%'
-		dataType: double
+		dataType: int64
 		formatString: 0
-		sourceProviderType: double
+		sourceProviderType: int
 		lineageTag: 0d9a8743-7772-4d24-8848-f31e26964d49
 		summarizeBy: none
 		sourceColumn: Site #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%
@@ -438,9 +438,9 @@ table DA
 		annotation SummarizationSetBy = User
 
 	column 'Country #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%'
-		dataType: double
+		dataType: int64
 		formatString: 0
-		sourceProviderType: double
+		sourceProviderType: int
 		lineageTag: 117a3241-b96c-4a50-b84b-346e50488979
 		summarizeBy: none
 		sourceColumn: Country #Subjects with Overall Compliance <80% + #Subjects with Overall Compliance >120%
@@ -622,7 +622,7 @@ table DA
 				    gsm.*,
 				    concat(gsm.Group_ID, ' - ', gsm.country) as `Site`
 				  FROM
-				    "&pSchemaName&"."&"gsm_scores_aer gsm
+				    "&pSchemaName&"."&"gsm_scores_dac gsm
 				  WHERE
 				  initcap(level) = 'Site'
 				),
@@ -631,7 +631,7 @@ table DA
 				    gsm.*,
 				    concat(gsm.Group_ID, ' - ', gsm.country) as `Site`
 				  FROM
-				    "&pSchemaName&"."&"gsm_scores_aer gsm
+				    "&pSchemaName&"."&"gsm_scores_dac gsm
 				  WHERE
 				    initcap(level) = 'Country'
 				)

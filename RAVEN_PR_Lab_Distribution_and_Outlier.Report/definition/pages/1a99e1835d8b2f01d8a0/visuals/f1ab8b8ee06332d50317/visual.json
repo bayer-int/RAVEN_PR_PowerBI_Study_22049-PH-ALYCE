@@ -63,13 +63,13 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "LBSTRESN"
+                      "Property": "Results in Std Format_Derived (No Qualifiers)"
                     }
                   },
                   "Function": 5
                 }
               },
-              "queryRef": "CountNonNull(LBDOUR.LBSTRESN)",
+              "queryRef": "CountNonNull(LBDOUR.Results in Std Format_Derived (No Qualifiers))",
               "nativeQueryRef": "# Result in Standard Unit",
               "displayName": "# Result in Standard Unit"
             }
@@ -212,59 +212,8 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "9aeef96e099c44b5332c",
-        "ordinal": 0,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Extreme Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "8742d7355ca6aa10c7c1",
-        "ordinal": 1,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Majority"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "c491df19c0204d9dc41d",
-        "ordinal": 2,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "Filter7251060c52aa41e90e84",
-        "ordinal": 3,
+        "ordinal": 0,
         "field": {
           "Aggregation": {
             "Expression": {
@@ -281,28 +230,12 @@
           }
         },
         "type": "Advanced",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "b42e4592c3bbc930d60d",
-        "ordinal": 4,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "LBDOUR"
-              }
-            },
-            "Property": "UL LL Outlier Category"
-          }
-        },
-        "type": "Categorical",
         "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "6114089086bcdbe4c737",
-        "ordinal": 5,
+        "ordinal": 1,
         "field": {
           "Column": {
             "Expression": {
@@ -318,7 +251,7 @@
       },
       {
         "name": "Filter4e2ab5d030028462a993",
-        "ordinal": 6,
+        "ordinal": 2,
         "field": {
           "Column": {
             "Expression": {
@@ -330,6 +263,27 @@
           }
         },
         "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "1a03957970e10a7a76c0",
+        "ordinal": 3,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "Results in Std Format_Derived (No Qualifiers)"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced",
         "isHiddenInViewMode": true
       }
     ],

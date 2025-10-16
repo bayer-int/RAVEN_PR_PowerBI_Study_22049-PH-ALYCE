@@ -118,7 +118,10 @@ table CM
 		formatString: 0.0
 		lineageTag: 3d7a3244-f428-48d6-91e6-a0a5e4d3b82a
 
-	measure '# Standardized Medication Name' = DISTINCTCOUNT([Standardized Medication Name])
+	measure '# Standardized Medication Name' =
+			calculate(DISTINCTCOUNT(CM[Standardized Medication Name]),
+			Filter(CM,
+			NOT(Upper(CM[Standardized Medication Name])="NOT CODED"&& CM[Domain Source]="DM" )))
 		formatString: 0
 		lineageTag: b3e2dfa0-eb53-4cee-92f5-bf3e4a1c7ea5
 
@@ -126,7 +129,7 @@ table CM
 		formatString: 0.0
 		lineageTag: 965132db-e89a-4779-bce6-d66f18716d40
 
-	measure 'Ratio by Standardized Name' = DISTINCTCOUNT(CM[Standardized Medication Name])/DISTINCTCOUNT([DM Subject])
+	measure 'Ratio by Standardized Name' = [# Standardized Medication Name]/DISTINCTCOUNT([DM Subject])
 		formatString: 0.0
 		lineageTag: d5996c1c-4b8d-4c2c-91f6-babb542a40d1
 

@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 460.73041076976182,
-    "z": 10,
+    "z": 10000,
     "height": 259.26958923023818,
     "width": 1278.851225405592,
-    "tabOrder": 6
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -684,6 +684,29 @@
             }
           }
         }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CountNonNull(LBDOUR.LBSTRESN)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -748,6 +771,19 @@
               "expr": {
                 "Literal": {
                   "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

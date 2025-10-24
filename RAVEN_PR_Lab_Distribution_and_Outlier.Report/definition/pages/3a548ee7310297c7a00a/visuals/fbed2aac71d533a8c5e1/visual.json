@@ -7,7 +7,7 @@
     "z": 11000,
     "height": 311.92621208480432,
     "width": 1279.503151512911,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "barChart",
@@ -454,6 +454,88 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3205E6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "IQR Outlier Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'>5 IQR'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7383F8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "IQR Outlier Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'3-5 IQR'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
       "totals": [
@@ -551,6 +633,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

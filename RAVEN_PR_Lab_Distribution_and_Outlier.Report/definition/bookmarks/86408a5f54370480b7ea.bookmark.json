@@ -3,12 +3,13 @@
   "displayName": "Bookmark 1",
   "name": "86408a5f54370480b7ea",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "374fc5fd6e58e1e06e1d",
       "e4ac9375be239d89c330",
       "d91ebf493a1b0a511d1d",
-      "c9d499313e350674e7a5",
       "175c545d3d302e50d44b",
+      "c9d499313e350674e7a5",
       "71be5c898d01d11942e5"
     ]
   },
@@ -450,11 +451,29 @@
     "sections": {
       "547445c42abd9d1060b9": {
         "visualContainers": {
-          "e4ac9375be239d89c330": {
+          "175c545d3d302e50d44b": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2f930a10eeda050d0300": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "374fc5fd6e58e1e06e1d": {
             "filters": {
               "byName": {
-                "Filterc10b1a1b65c33dcc18e2": {
-                  "name": "Filterc10b1a1b65c33dcc18e2",
+                "e47773f1c42a9c25b286": {
+                  "name": "e47773f1c42a9c25b286",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -468,8 +487,8 @@
                   },
                   "howCreated": 1
                 },
-                "Filter4ed991377612916d0890": {
-                  "name": "Filter4ed991377612916d0890",
+                "18fc1884dac709079a99": {
+                  "name": "18fc1884dac709079a99",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -483,8 +502,8 @@
                   },
                   "howCreated": 1
                 },
-                "Filter5d282630b0e63066ecec": {
-                  "name": "Filter5d282630b0e63066ecec",
+                "6f1b58353da7917c0ac4": {
+                  "name": "6f1b58353da7917c0ac4",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -498,23 +517,8 @@
                   },
                   "howCreated": 1
                 },
-                "Filter34da755a18683095bab2": {
-                  "name": "Filter34da755a18683095bab2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Total"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "8220ae2d22a080dcde63": {
-                  "name": "8220ae2d22a080dcde63",
+                "9c6b6ce04ed2ac65209c": {
+                  "name": "9c6b6ce04ed2ac65209c",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -528,8 +532,8 @@
                   },
                   "howCreated": 1
                 },
-                "62aaaf2679444b6bbddc": {
-                  "name": "62aaaf2679444b6bbddc",
+                "7875504f50026ad03065": {
+                  "name": "7875504f50026ad03065",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -543,8 +547,8 @@
                   },
                   "howCreated": 1
                 },
-                "92c428dfd2210d3cc600": {
-                  "name": "92c428dfd2210d3cc600",
+                "1882f95bc3e5020a50d1": {
+                  "name": "1882f95bc3e5020a50d1",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -558,8 +562,23 @@
                   },
                   "howCreated": 1
                 },
-                "7ea98eb05a6cd4188c50": {
-                  "name": "7ea98eb05a6cd4188c50",
+                "cbc2c340c9906b98c8d0": {
+                  "name": "cbc2c340c9906b98c8d0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "test_edcs"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "96ecdc2481dda70409e8": {
+                  "name": "96ecdc2481dda70409e8",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -573,8 +592,8 @@
                   },
                   "howCreated": 1
                 },
-                "64394b12aed010294ca3": {
-                  "name": "64394b12aed010294ca3",
+                "ff1d48d10307c0c348aa": {
+                  "name": "ff1d48d10307c0c348aa",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -583,7 +602,7 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "test_edcs"
+                      "Property": "Visit"
                     }
                   },
                   "howCreated": 1
@@ -591,10 +610,10 @@
               }
             },
             "singleVisual": {
-              "visualType": "pivotTable",
+              "visualType": "hundredPercentStackedBarChart",
               "objects": {},
               "activeProjections": {
-                "Rows": [
+                "Category": [
                   {
                     "Column": {
                       "Expression": {
@@ -603,24 +622,12 @@
                         }
                       },
                       "Property": "Study"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "IQR Outlier Category"
                     }
                   }
                 ]
               },
               "projections": {
-                "Rows": [
+                "Category": [
                   {
                     "Column": {
                       "Expression": {
@@ -629,16 +636,6 @@
                         }
                       },
                       "Property": "Study"
-                    }
-                  },
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Visit"
                     }
                   },
                   {
@@ -652,7 +649,7 @@
                     }
                   }
                 ],
-                "Columns": [
+                "Series": [
                   {
                     "Column": {
                       "Expression": {
@@ -664,7 +661,7 @@
                     }
                   }
                 ],
-                "Values": [
+                "Y": [
                   {
                     "Arithmetic": {
                       "Left": {
@@ -699,13 +696,7 @@
                               "Function": 5
                             }
                           },
-                          "Scope": [
-                            {
-                              "RoleRef": {
-                                "Role": "Rows"
-                              }
-                            }
-                          ]
+                          "Scope": []
                         }
                       },
                       "Operator": 3
@@ -714,7 +705,7 @@
                 ]
               },
               "parameters": {
-                "Rows": [
+                "Category": [
                   {
                     "expr": {
                       "Column": {
@@ -734,6 +725,18 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "60c5cbaaea453ab61908": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "639b3b051c7a035015b7": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
             }
           },
           "71be5c898d01d11942e5": {
@@ -1099,19 +1102,25 @@
               ]
             }
           },
-          "175c545d3d302e50d44b": {
+          "8795cd07096cd422d15b": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "c9d499313e350674e7a5": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "cbb20e157da14e0ab077": {
+            "singleVisual": {
+              "visualType": "image",
               "objects": {},
               "display": {
                 "mode": "hidden"
               }
-            }
-          },
-          "60c5cbaaea453ab61908": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
             }
           },
           "d91ebf493a1b0a511d1d": {
@@ -1278,18 +1287,6 @@
                 }
               ],
               "activeProjections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "test_edcs"
-                    }
-                  }
-                ],
                 "Columns": [
                   {
                     "Column": {
@@ -1301,9 +1298,33 @@
                       "Property": "IQR Outlier Category"
                     }
                   }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "test_edcs"
+                    }
+                  }
                 ]
               },
               "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
                 "Rows": [
                   {
                     "Column": {
@@ -1323,18 +1344,6 @@
                         }
                       },
                       "Property": "Subject"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "IQR Outlier Category"
                     }
                   }
                 ],
@@ -1376,47 +1385,11 @@
               }
             }
           },
-          "8795cd07096cd422d15b": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
-            }
-          },
-          "cbb20e157da14e0ab077": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "2f930a10eeda050d0300": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "639b3b051c7a035015b7": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "c9d499313e350674e7a5": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "374fc5fd6e58e1e06e1d": {
+          "e4ac9375be239d89c330": {
             "filters": {
               "byName": {
-                "e47773f1c42a9c25b286": {
-                  "name": "e47773f1c42a9c25b286",
+                "Filterc10b1a1b65c33dcc18e2": {
+                  "name": "Filterc10b1a1b65c33dcc18e2",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1430,8 +1403,8 @@
                   },
                   "howCreated": 1
                 },
-                "18fc1884dac709079a99": {
-                  "name": "18fc1884dac709079a99",
+                "Filter4ed991377612916d0890": {
+                  "name": "Filter4ed991377612916d0890",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1445,8 +1418,8 @@
                   },
                   "howCreated": 1
                 },
-                "6f1b58353da7917c0ac4": {
-                  "name": "6f1b58353da7917c0ac4",
+                "Filter5d282630b0e63066ecec": {
+                  "name": "Filter5d282630b0e63066ecec",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1460,8 +1433,23 @@
                   },
                   "howCreated": 1
                 },
-                "9c6b6ce04ed2ac65209c": {
-                  "name": "9c6b6ce04ed2ac65209c",
+                "Filter34da755a18683095bab2": {
+                  "name": "Filter34da755a18683095bab2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# Total"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "8220ae2d22a080dcde63": {
+                  "name": "8220ae2d22a080dcde63",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -1475,8 +1463,8 @@
                   },
                   "howCreated": 1
                 },
-                "7875504f50026ad03065": {
-                  "name": "7875504f50026ad03065",
+                "62aaaf2679444b6bbddc": {
+                  "name": "62aaaf2679444b6bbddc",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -1490,8 +1478,8 @@
                   },
                   "howCreated": 1
                 },
-                "1882f95bc3e5020a50d1": {
-                  "name": "1882f95bc3e5020a50d1",
+                "92c428dfd2210d3cc600": {
+                  "name": "92c428dfd2210d3cc600",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -1505,23 +1493,8 @@
                   },
                   "howCreated": 1
                 },
-                "cbc2c340c9906b98c8d0": {
-                  "name": "cbc2c340c9906b98c8d0",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "test_edcs"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "96ecdc2481dda70409e8": {
-                  "name": "96ecdc2481dda70409e8",
+                "7ea98eb05a6cd4188c50": {
+                  "name": "7ea98eb05a6cd4188c50",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -1535,8 +1508,8 @@
                   },
                   "howCreated": 1
                 },
-                "ff1d48d10307c0c348aa": {
-                  "name": "ff1d48d10307c0c348aa",
+                "64394b12aed010294ca3": {
+                  "name": "64394b12aed010294ca3",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -1545,7 +1518,7 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Visit"
+                      "Property": "test_edcs"
                     }
                   },
                   "howCreated": 1
@@ -1553,10 +1526,22 @@
               }
             },
             "singleVisual": {
-              "visualType": "hundredPercentStackedBarChart",
+              "visualType": "pivotTable",
               "objects": {},
               "activeProjections": {
-                "Category": [
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Rows": [
                   {
                     "Column": {
                       "Expression": {
@@ -1570,7 +1555,19 @@
                 ]
               },
               "projections": {
-                "Category": [
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Rows": [
                   {
                     "Column": {
                       "Expression": {
@@ -1588,11 +1585,9 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Subject"
+                      "Property": "Visit"
                     }
-                  }
-                ],
-                "Series": [
+                  },
                   {
                     "Column": {
                       "Expression": {
@@ -1600,11 +1595,11 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "IQR Outlier Category"
+                      "Property": "Subject"
                     }
                   }
                 ],
-                "Y": [
+                "Values": [
                   {
                     "Arithmetic": {
                       "Left": {
@@ -1639,7 +1634,13 @@
                               "Function": 5
                             }
                           },
-                          "Scope": []
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Rows"
+                              }
+                            }
+                          ]
                         }
                       },
                       "Operator": 3
@@ -1648,7 +1649,7 @@
                 ]
               },
               "parameters": {
-                "Category": [
+                "Rows": [
                   {
                     "expr": {
                       "Column": {

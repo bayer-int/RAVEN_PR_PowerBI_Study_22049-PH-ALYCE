@@ -112,11 +112,11 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "Total Outliers (3-5 IQR + > 5 IQR)"
+                  "Property": "Significant Outliers (3-5 IQR + > 5 IQR)"
                 }
               },
               "queryRef": "Measure.Total Outliers (3-5 IQR + > 5 IQR)",
-              "nativeQueryRef": "Total Outliers (3-5 IQR + > 5 IQR)"
+              "nativeQueryRef": "Significant Outliers (3-5 IQR + > 5 IQR)"
             },
             {
               "field": {
@@ -130,7 +130,8 @@
                 }
               },
               "queryRef": "Measure.# Total",
-              "nativeQueryRef": "# Total"
+              "nativeQueryRef": "# Total Results",
+              "displayName": "# Total Results"
             }
           ]
         },
@@ -158,13 +159,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "LBDOUR"
+                      }
+                    },
+                    "Property": "LBSTRESN_OUTLIERS"
                   }
                 },
-                "Property": "Total Outliers (3-5 IQR + > 5 IQR)"
+                "Function": 5
               }
             },
             "direction": "Descending"
@@ -234,7 +240,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Result in Standard Unit'"
+                  "Value": "'% Results in Standard Unit'"
                 }
               }
             },
@@ -885,7 +891,7 @@
                 "Entity": "Measure"
               }
             },
-            "Property": "Total Outliers (3-5 IQR + > 5 IQR)"
+            "Property": "Significant Outliers (3-5 IQR + > 5 IQR)"
           }
         },
         "type": "Advanced",

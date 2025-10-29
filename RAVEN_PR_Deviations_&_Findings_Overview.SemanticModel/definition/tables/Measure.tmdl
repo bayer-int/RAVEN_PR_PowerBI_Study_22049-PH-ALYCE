@@ -83,15 +83,17 @@ table Measure
 		formatString: 0
 		lineageTag: 105624b9-c679-4b8e-b777-3bb3e5b57d62
 
-	measure '# Team Assessment Required' =
+	measure '# Team Assessment Required' = ```
 			
 			VAR a = CALCULATE(
 			    COUNT('Query1'[PDV_CTMS_SEVERITY_PDV]),
 			    'Query1'[PDV_CTMS_SEVERITY_PDV] = "Team Assessment Required",
 			    'Query1'[PDV_CTMS_PDV_CDMS_STATUS] = "Active",
-			    'Query1'[OBJECT_TYPE_NAME] = "Protocol Deviation"
+			    'Query1'[OBJECT_TYPE_NAME] = "Protocol Deviation", 
+			    ISBLANK('Query1'[PDV_CTMS_FINAL_ASSESSMENT_SEVERITY])  -- Corrected this line
 			)
 			RETURN IF(ISBLANK(a), 0, a)
+			```
 		formatString: 0
 		lineageTag: a80138b7-325c-4247-80ae-f249880e1c6a
 
@@ -140,6 +142,11 @@ table Measure
 	measure 'Max Date' = MAX(Query1[PDV_CTMS_LAST_UPDATED])
 		formatString: General Date
 		lineageTag: a2c9f548-e6d4-4ce5-a0ab-a187d04807ef
+
+	measure 'Title table' = ```
+			"Deviations by " & min('Navigation'[Navigation]) 
+			```
+		lineageTag: e5235efd-057e-48bc-9c32-afc1f3f9f7d5
 
 	partition Measure = m
 		mode: import

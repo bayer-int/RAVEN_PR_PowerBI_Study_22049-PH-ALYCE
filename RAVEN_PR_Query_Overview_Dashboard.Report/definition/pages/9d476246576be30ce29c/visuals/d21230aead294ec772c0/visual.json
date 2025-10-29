@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "d21230aead294ec772c0",
   "position": {
     "x": 0,
@@ -7,7 +7,7 @@
     "z": 11000,
     "height": 160,
     "width": 998.88888888888891,
-    "tabOrder": 13000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -63,9 +63,8 @@
                 }
               },
               "queryRef": "QoR.Study",
-              "nativeQueryRef": "Overall",
-              "active": true,
-              "displayName": "Overall"
+              "nativeQueryRef": "Study",
+              "active": true
             },
             {
               "field": {
@@ -133,61 +132,8 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "# Queries"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "QoR.Study"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "QoR"
-                    }
-                  },
-                  "Property": "Study"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "QoR.Subject Name"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "grid": [
         {
@@ -561,7 +507,23 @@
         },
         "type": "Advanced",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "e35f0c1fdc8cf9ffd78b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "QoR"
+              }
+            },
+            "Property": "Subject Name"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
       }
     ]
-  }
+  },
+  "isHidden": true
 }

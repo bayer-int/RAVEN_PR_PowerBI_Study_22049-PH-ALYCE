@@ -1,0 +1,20 @@
+/// Select Study Number
+table pStudyno
+	lineageTag: 12c07042-8e7a-4e1b-a930-23ff7a35b3d3
+
+	column pStudyno
+		dataType: string
+		lineageTag: 94918c11-cd64-4d58-a3d6-2cd018cc2e4e
+		summarizeBy: none
+		sourceColumn: pStudyno
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pStudyno = m
+		mode: import
+		source = "22752" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

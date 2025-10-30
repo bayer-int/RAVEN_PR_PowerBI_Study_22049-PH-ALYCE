@@ -632,6 +632,15 @@ table DSR
 
 		annotation SummarizationSetBy = Automatic
 
+	column SCREENING_COMPLETED_DATE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 8ac491fd-426d-4c0d-97b1-cf4373a9ce34
+		summarizeBy: none
+		sourceColumn: SCREENING_COMPLETED_DATE
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DSR = m
 		mode: directQuery
 		source = ```

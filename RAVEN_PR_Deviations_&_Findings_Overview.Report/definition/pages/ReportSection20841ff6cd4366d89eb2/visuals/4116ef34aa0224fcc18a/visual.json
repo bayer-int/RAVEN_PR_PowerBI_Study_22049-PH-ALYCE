@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "4116ef34aa0224fcc18a",
   "position": {
     "x": 0,
@@ -53,11 +53,11 @@
                       "Entity": "Query1"
                     }
                   },
-                  "Property": "PDV_CTMS_SITE"
+                  "Property": "SITE_COUNTRY"
                 }
               },
-              "queryRef": "Query1.PDV_CTMS_SITE",
-              "nativeQueryRef": "Site",
+              "queryRef": "Query1.SITE_COUNTRY",
+              "nativeQueryRef": "Site1",
               "displayName": "Site"
             },
             {
@@ -87,8 +87,8 @@
                 }
               },
               "queryRef": "Query1.DOMAIN_SOURCE",
-              "nativeQueryRef": "Source",
-              "displayName": "Source"
+              "nativeQueryRef": "Domain Source",
+              "displayName": "Domain Source"
             },
             {
               "field": {
@@ -568,6 +568,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -583,6 +584,45 @@
           }
         },
         "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "q",
+              "Entity": "Query1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "q"
+                          }
+                        },
+                        "Property": "DOMAIN_SOURCE"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'PDV'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "isHiddenInViewMode": true
       },
       {
@@ -929,6 +969,20 @@
         },
         "type": "Categorical",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "6811dd0ae7ce2ce1998e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Query1"
+              }
+            },
+            "Property": "SITE_COUNTRY"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

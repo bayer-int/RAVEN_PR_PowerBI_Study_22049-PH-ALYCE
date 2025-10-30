@@ -29,9 +29,9 @@ table DSR
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'End of Active Follow-up Date'
 		dataType: dateTime
@@ -343,10 +343,10 @@ table DSR
 		formatString: 0
 		sourceProviderType: int
 		lineageTag: 3511a417-de49-4ee9-a82c-2ff1736a463c
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: Days since Last Drug Exposure
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column 'SDTM Basic Violation'
 		dataType: string
@@ -468,9 +468,9 @@ table DSR
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'End of Treatment Date Predefined'
 		dataType: dateTime
@@ -482,9 +482,9 @@ table DSR
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation UnderlyingDateTimeDataType = Date
-
 		annotation PBI_FormatHint = {"isCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Study Day of Start of Disposition Event'
 		dataType: double
@@ -540,15 +540,13 @@ table DSR
 
 	column 'Earliest Start Date of Drug Exposure'
 		dataType: dateTime
-		formatString: dd-mmm-yy
+		formatString: General Date
 		sourceProviderType: datetime2
 		lineageTag: 46ea6cd6-79cc-4856-8475-39d29aee1873
 		summarizeBy: none
 		sourceColumn: Earliest Start Date of Drug Exposure
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column 'IRT Subject Name'
 		dataType: string

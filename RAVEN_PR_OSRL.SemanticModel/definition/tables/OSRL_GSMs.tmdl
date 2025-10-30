@@ -154,7 +154,7 @@ table OSRL_GSMs
 				let
 				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT #(lf)    *,#(lf)    ROUND(RAND(), 2) AS Random_value  #(lf)FROM "&pSchemaName&"."&"v_kri_merged", null, [EnableFolding=true]),
 				    #"Sorted Rows" = Table.Sort(Source,{{"group_id", Order.Ascending}}),
-				    #"Filtered Rows" = Table.SelectRows(#"Sorted Rows", each ([group_id] <> null))
+				    #"Filtered Rows" = Table.SelectRows(#"Sorted Rows", each ([group_id] <> null and [group_id] <> "0"))
 				in
 				    #"Filtered Rows"
 

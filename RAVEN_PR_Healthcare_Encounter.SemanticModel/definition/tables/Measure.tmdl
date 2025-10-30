@@ -209,12 +209,26 @@ table Measure
 	measure Ratio =
 			
 			var a=[# HO records (Yes)]
-			var b= CALCULATE([DM Subjects],
-			all(HO[Diagnosis at Admission],HO[Scheduling Status],HO[Derived Term (HE Type)])
-			)
+			var b=[Den]
 			return a/b
 		formatString: 0.0
 		lineageTag: 6c13b988-258d-4168-9c6f-081d4e77bcee
+
+	measure Den =
+			CALCULATE([DM Subjects],
+			ALLEXCEPT(HO,HO[nav_study],HO[nav_Country],HO[nav_site],HO[SDTM Basic Violation])
+			)
+		formatString: 0
+		lineageTag: c4e56e44-3c42-4122-8d7a-fbe5b33faa6c
+
+	measure 'Table title' = ```
+			
+			var a=if((SELECTEDVALUE('Dimension'[Parameter Order]) in {0}),"Healthcare Encounter Distribution - Overall",if((SELECTEDVALUE('Dimension'[Parameter Order]) in {1}),"Healthcare Encounter Distribution - Across Countries",if((SELECTEDVALUE('Dimension'[Parameter Order]) in {2}),"Healthcare Encounter Distribution - Across Sites")))
+			return a
+			
+			
+			```
+		lineageTag: 0f61142d-3982-42ca-be4c-d67c301fcba6
 
 	partition Measure = m
 		mode: import

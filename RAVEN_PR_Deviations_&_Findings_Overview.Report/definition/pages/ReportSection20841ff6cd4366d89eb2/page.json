@@ -116,6 +116,45 @@
           }
         },
         "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "q",
+              "Entity": "Query1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "q"
+                          }
+                        },
+                        "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Non-Important'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
       },
@@ -180,6 +219,45 @@
           }
         },
         "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "q",
+              "Entity": "Query1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "q"
+                          }
+                        },
+                        "Property": "STUDYID"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'22752'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
       },
@@ -321,6 +399,406 @@
               }
             },
             "Property": "PDV_CTMS_LAST_UPDATED"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d6268b6b5ffbad518aae",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a8805bc0e7bc807f7e33",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d1afdedcdc1a949adde1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "score"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "e473a2feaa312a033b54",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "denominator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "5cc33d2d9d8e530785c6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "52c75e917b6773d99c39",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "group_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "6f3d6c021d4d3fb3bef2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "score"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "09d941d7e9273086f97b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "22928fbab8f98d679bb5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "84dfa9b0e49d365a3db3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d77abde32d0ac8717299",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "8e5b1183a906e605e663",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "denominator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "31775d870a5b00a44c35",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "score"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a80a5a8e5763478afd6f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "9fb520bdb9a2301f5f6e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "49b0ee6cd45926278eaf",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "7be83a75698583185592",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "cdc415ab189ddbf9e6bd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "group_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "3630e0db6146e8c881ef",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "score"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "6c014ebdafd5233eaac6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "14008a75285d10e8e669",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "64315e5f4fea147f2371",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "c63fc31af07e2b38385c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "group_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a85fe2141ccdcd41fa6f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "f383933ad5778b9a90e0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "denominator"
           }
         },
         "type": "Categorical",
@@ -610,6 +1088,406 @@
               }
             },
             "Property": "PDV_CTMS_LAST_UPDATED"
+          }
+        }
+      },
+      {
+        "name": "6465b769da44615b8017",
+        "boundFilter": "d6268b6b5ffbad518aae",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        }
+      },
+      {
+        "name": "759dd1593f0eaebd8d85",
+        "boundFilter": "a8805bc0e7bc807f7e33",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        }
+      },
+      {
+        "name": "82e4f53f5b35d54407d3",
+        "boundFilter": "d1afdedcdc1a949adde1",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "score"
+          }
+        }
+      },
+      {
+        "name": "08a712bd309616fa130e",
+        "boundFilter": "e473a2feaa312a033b54",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "denominator"
+          }
+        }
+      },
+      {
+        "name": "fc8fcd5995a3f1207566",
+        "boundFilter": "5cc33d2d9d8e530785c6",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        }
+      },
+      {
+        "name": "0abd65d7a4bf8d9c2f2a",
+        "boundFilter": "52c75e917b6773d99c39",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "group_id"
+          }
+        }
+      },
+      {
+        "name": "fb49068c21137e4a6abf",
+        "boundFilter": "6f3d6c021d4d3fb3bef2",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "score"
+          }
+        }
+      },
+      {
+        "name": "f26898e1f5c99acccec9",
+        "boundFilter": "09d941d7e9273086f97b",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        }
+      },
+      {
+        "name": "fba2f2284f3984eb7a6a",
+        "boundFilter": "22928fbab8f98d679bb5",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        }
+      },
+      {
+        "name": "6e4d480d0c8a1c0a2761",
+        "boundFilter": "84dfa9b0e49d365a3db3",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "level"
+          }
+        }
+      },
+      {
+        "name": "86007567a6ee80228a94",
+        "boundFilter": "d77abde32d0ac8717299",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        }
+      },
+      {
+        "name": "a62d460bcd56ea96a4d2",
+        "boundFilter": "8e5b1183a906e605e663",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "denominator"
+          }
+        }
+      },
+      {
+        "name": "9e4a9109e9c7de769cd8",
+        "boundFilter": "31775d870a5b00a44c35",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "score"
+          }
+        }
+      },
+      {
+        "name": "fab8b59b4c6b72fa39cd",
+        "boundFilter": "a80a5a8e5763478afd6f",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        }
+      },
+      {
+        "name": "e03e2aaf093d278d0b83",
+        "boundFilter": "9fb520bdb9a2301f5f6e",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        }
+      },
+      {
+        "name": "ae35541d26f419dba953",
+        "boundFilter": "49b0ee6cd45926278eaf",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "level"
+          }
+        }
+      },
+      {
+        "name": "0b9774d3674040f411a1",
+        "boundFilter": "7be83a75698583185592",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        }
+      },
+      {
+        "name": "e2eefd46ece833eabd05",
+        "boundFilter": "cdc415ab189ddbf9e6bd",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "group_id"
+          }
+        }
+      },
+      {
+        "name": "816b05fcb17c827b3f82",
+        "boundFilter": "3630e0db6146e8c881ef",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "score"
+          }
+        }
+      },
+      {
+        "name": "52c1507bc71f31b8d14d",
+        "boundFilter": "6c014ebdafd5233eaac6",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "numerator"
+          }
+        }
+      },
+      {
+        "name": "e2bcd354324a5f7d660d",
+        "boundFilter": "14008a75285d10e8e669",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "metric"
+          }
+        }
+      },
+      {
+        "name": "75523462f273c787a9b4",
+        "boundFilter": "64315e5f4fea147f2371",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "level"
+          }
+        }
+      },
+      {
+        "name": "c54a7612f1ed90e3ee5f",
+        "boundFilter": "c63fc31af07e2b38385c",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "group_id"
+          }
+        }
+      },
+      {
+        "name": "76c8d11625b76d256ba1",
+        "boundFilter": "a85fe2141ccdcd41fa6f",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        }
+      },
+      {
+        "name": "4fde94dba615bc149220",
+        "boundFilter": "f383933ad5778b9a90e0",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "denominator"
           }
         }
       }

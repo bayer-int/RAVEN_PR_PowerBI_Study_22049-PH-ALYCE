@@ -43,10 +43,23 @@ table Measure
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 8a7866d0-202b-4108-80d4-826df51c6bed
 
-	measure 'Significant Outliers (3-5 IQR + > 5 IQR)' =
-			var a = CALCULATE(COUNT(LBDOUR[LBSTRESN_OUTLIERS]),ALLEXCEPT(LBDOUR,LBDOUR[Study],LBDOUR[Country],LBDOUR[Country Site Name],LBDOUR[Visit],LBDOUR[test_edcs]))
+	measure 'Significant Outliers (3-5 IQR + > 5 IQR)' = ```
+			var a = CALCULATE(
+			        COUNT(LBDOUR[LBSTRESN_OUTLIERS]),
+			        ALLEXCEPT(
+			            LBDOUR,
+			            LBDOUR[Study],
+			            LBDOUR[Country],
+			            LBDOUR[Country Site Name],
+			            LBDOUR[Visit],
+			            LBDOUR[test_edcs],
+			            LBDOUR[Subject])
+			        ,
+			        REMOVEFILTERS(LBDOUR[IQR Outlier Category]))  // Remove filter from IQR Outlier Category
+			    
 			 var b = IF(ISBLANK(a),0,a)
 			RETURN a
+			```
 		formatString: 0
 		lineageTag: 27a07cfd-39c4-4340-98e2-9402645f443c
 

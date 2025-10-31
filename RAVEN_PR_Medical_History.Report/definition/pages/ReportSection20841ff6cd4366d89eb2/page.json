@@ -182,6 +182,22 @@
         "type": "Categorical",
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "c624c31d3ed872f08aea",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "PT"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
       }
     ]
   },
@@ -342,6 +358,22 @@
             "Property": "MH Volume"
           }
         }
+      },
+      {
+        "name": "e737a3df06e72567de3f",
+        "boundFilter": "c624c31d3ed872f08aea",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "PT"
+          }
+        }
       }
     ]
   },
@@ -359,6 +391,5 @@
         }
       }
     ]
-  },
-  "visualInteractions": []
+  }
 }

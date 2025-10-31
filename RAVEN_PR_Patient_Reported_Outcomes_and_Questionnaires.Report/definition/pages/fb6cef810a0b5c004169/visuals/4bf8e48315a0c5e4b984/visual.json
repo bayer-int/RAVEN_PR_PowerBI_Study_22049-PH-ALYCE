@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "4bf8e48315a0c5e4b984",
   "position": {
-    "x": 0,
-    "y": 127,
+    "x": 3.2384566729917776,
+    "y": 136.01518026565466,
     "z": 4500,
-    "height": 283,
-    "width": 1278.2679296346414,
+    "height": 283.36495888678053,
+    "width": 1277.5711574952561,
     "tabOrder": 6000
   },
   "visual": {
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "FRAQS.DMStudy",
-              "nativeQueryRef": "DMStudy",
-              "active": true
+              "nativeQueryRef": "Overall",
+              "active": true,
+              "displayName": "Overall"
             }
           ],
           "fieldParameters": [
@@ -64,25 +65,6 @@
               "queryRef": "FRAQS.status_score",
               "nativeQueryRef": " Completion Assessment",
               "displayName": " Completion Assessment"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measure"
-                    }
-                  },
-                  "Property": "% Value Available"
-                }
-              },
-              "queryRef": "Measure.% Value Available",
-              "nativeQueryRef": "% QS Results Available",
-              "displayName": "% QS Results Available"
             }
           ]
         },
@@ -126,7 +108,8 @@
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -517,6 +500,7 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

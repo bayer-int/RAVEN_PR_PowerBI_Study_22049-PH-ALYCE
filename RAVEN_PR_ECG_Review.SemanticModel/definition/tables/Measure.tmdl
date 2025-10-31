@@ -100,7 +100,7 @@ table Measure
 	measure '# Abnormal - Clinically Significant' = ```
 			
 			VAR A = 
-			CALCULATE([# Tests],upper(ECG[Character Result/Finding in Std Format])="ABNORMAL" && upper(ECG[Clinically Significant])="YES")
+			CALCULATE([# Tests],upper(ECG[Character Result/Finding in Std Format])="ABNORMAL" && (upper(ECG[Clinically Significant])="YES" || upper(ECG[Clinically Significant])="Y"))
 			return if(ISBLANK(A),0,A)
 			```
 		formatString: 0
@@ -109,7 +109,7 @@ table Measure
 	measure '# Abnormal - Non Clinically Significant' = ```
 			
 			VAR A = 
-			CALCULATE([# Tests],upper(ECG[Character Result/Finding in Std Format])="ABNORMAL" && upper(ECG[Clinically Significant])="NO")
+			CALCULATE([# Tests],upper(ECG[Character Result/Finding in Std Format])="ABNORMAL" && (upper(ECG[Clinically Significant])="NO" || upper(ECG[Clinically Significant])="N"))
 			return if(ISBLANK(A),0,A)
 			```
 		formatString: 0

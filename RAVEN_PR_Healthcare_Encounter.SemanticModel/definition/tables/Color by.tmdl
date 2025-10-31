@@ -1,0 +1,49 @@
+table 'Color by'
+	lineageTag: 6a6d4634-6f23-4390-a17d-7140a481047a
+
+	column 'Color by'
+		lineageTag: 5898adb1-0804-462e-ac83-63337c7c7ac8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Color by Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Color by Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color by Fields'
+		isHidden
+		lineageTag: 1fcecbc8-b3f0-46a7-baba-ac31bb76d97c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Color by Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color by Order'
+		isHidden
+		formatString: 0
+		lineageTag: 14d51759-49b3-43fa-8222-3860cf93f4e3
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Color by' = calculated
+		mode: import
+		source =
+				{
+				    ("Healthcare Encounter Type", NAMEOF('HO'[Derived Term (HE Type)]), 0),
+				    ("Scheduling Status", NAMEOF('HO'[Scheduling Status]), 1),
+				    ("Diagnosis at Admission", NAMEOF('HO'[Diagnosis at Admission]), 2)
+				}
+
+	annotation PBI_Id = ec60847f5e7645a8b8e5b5d0e235ce4d
+

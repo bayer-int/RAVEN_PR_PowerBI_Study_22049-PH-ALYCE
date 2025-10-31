@@ -1,0 +1,426 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "03035f019dd0316125c5",
+  "position": {
+    "x": 1.8096268969935276,
+    "y": 455,
+    "z": 3000,
+    "height": 265,
+    "width": 1275
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "MH.Country",
+              "nativeQueryRef": "Country",
+              "active": true,
+              "displayName": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "SUBJECT"
+                }
+              },
+              "queryRef": "AE.SUBJECT",
+              "nativeQueryRef": "Subject",
+              "active": false,
+              "displayName": "Subject"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Country/Site"
+                    }
+                  },
+                  "Property": "Country/Site"
+                }
+              },
+              "index": 0,
+              "length": 1
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "MH"
+                        }
+                      },
+                      "Property": "SUBJECT"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Min(CED.SUBJECT)",
+              "nativeQueryRef": "# Subjects",
+              "displayName": "# Subjects"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "# Subjects with MH"
+                }
+              },
+              "queryRef": "MH.# Subjects with MH",
+              "nativeQueryRef": "# Subjects with MH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "# Subjects without MH"
+                }
+              },
+              "queryRef": "MH.# Subjects without MH",
+              "nativeQueryRef": "# Subjects without MH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "All MH"
+                }
+              },
+              "queryRef": "MH.All MH",
+              "nativeQueryRef": "All MH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "MH Volume"
+                }
+              },
+              "queryRef": "MH.MH Volume",
+              "nativeQueryRef": "MH Ratio",
+              "displayName": "MH Ratio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "MH"
+                  }
+                },
+                "Property": "All MH"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "541.0254901007775D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AE.SystemOrganClass"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "333.9824166353096D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AED.SystemOrganClass"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MH"
+                    }
+                  },
+                  "Property": "# table Header country site"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtere1196b7225b4d9b0b4fa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "PreferredTerm"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter8087bfd66cd956b86c4f",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "MH"
+                  }
+                },
+                "Property": "SUBJECT"
+              }
+            },
+            "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtere60812da3c8ce0de31af",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "SUBJECT"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "f202de09c6615aa17271",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "Site Country Name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d988510adfc24bb9da68",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "183ad1991a4056c2885e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "# Subjects with MH"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "55e10ebfdb4c07b96754",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "All MH"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "5f5c1d2d0627b75acdec",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "# Subjects without MH"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "f928c55e84751a3a629f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MH"
+              }
+            },
+            "Property": "MH Volume"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      }
+    ]
+  }
+}

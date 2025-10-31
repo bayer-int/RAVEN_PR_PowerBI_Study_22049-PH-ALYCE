@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "e030f1e0435ad45871bc",
   "position": {
     "x": 0,
@@ -7,7 +7,7 @@
     "z": 16000,
     "height": 160,
     "width": 998.33333333333337,
-    "tabOrder": 24000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -49,6 +49,22 @@
               "queryRef": "QoR.Study",
               "nativeQueryRef": "Study",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QoR"
+                    }
+                  },
+                  "Property": "Subject Name"
+                }
+              },
+              "queryRef": "QoR.Subject Name",
+              "nativeQueryRef": "Subject",
+              "active": false,
+              "displayName": "Subject"
             }
           ],
           "fieldParameters": [

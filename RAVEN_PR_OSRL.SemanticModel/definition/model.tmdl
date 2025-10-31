@@ -6,19 +6,16 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Env","OSRL_source","Latest_scores","CombinedData","pReportVersion"]
+annotation PBI_QueryOrder = ["pServerHostName","pStudyno","pHTTPPath","pCatalog","pSchemaName","Env","pReportVersion","OSRL_GSMs","Latest_OSRL"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
-
-annotation PBIDesktopVersion = 2.146.1026.0 (25.08)+fb98ab832373de81dccd5c01cd96306a48477556
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Env
-ref table OSRL_source
-ref table Latest_scores
-ref table CombinedData
 ref table pReportVersion
+ref table OSRL_GSMs
+ref table Latest_OSRL
 
 ref cultureInfo en-US
 

@@ -1,0 +1,744 @@
+table CED
+	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
+
+	measure 'Fatal Count' = CALCULATE(DISTINCTCOUNT('CED'[Fatal Subject]),'CED'[Fatal Subject]<>BLANK())
+		formatString: 0
+		displayFolder: measure
+		lineageTag: d6e5df5d-36ad-4fd4-8003-6ab64261e553
+
+	measure 'CE Leading to Drug Withdrawal' = CALCULATE(DISTINCTCOUNT('CED'[Leading to Drug Withdrawal Subject]),'CED'[Leading to Drug Withdrawal Subject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: 2005b90d-1aee-400e-83cc-43567e54d7d2
+
+	measure 'All CEs' = CALCULATE(DISTINCTCOUNT('CED'[AllCESubject]),'CED'[AllCESubject]<>BLANK())
+		formatString: 0
+		displayFolder: Measure
+		lineageTag: ec1aed5d-bf85-4bc5-9596-75b1914e871e
+
+	measure '# Header SOC PT' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Clinical Event Distribution - Across SOCs [#]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Clinical Event Distribution - Across PTs [#]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: 73d3112e-0016-414f-8d89-33c8a8c09f9a
+
+	measure '# Header DW' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across SOCs [#]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across PTs [#]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: 1364364d-92db-4ec2-a7c8-b182c937f783
+
+	measure '% Header DW' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across SOCs [%]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across PTs [%]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: d28ac2a4-ff34-49ae-aeb5-d21fedfffffb
+
+	measure '% Header SOC PT' =
+			
+			var res = IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {0}),"Clinical Event Distribution - Across SOCs [%]" ,
+			IF( (SELECTEDVALUE(Parameter[Parameter Order]) in {1}),"Clinical Event Distribution - Across PTs [%]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: 97803fb9-cb63-4496-83cd-3c68a80eeae7
+
+	measure '# Header DW Country Site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across Countries [#]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across Sites [#]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: aba7240f-0f0d-4371-95be-574a8e4ec71e
+
+	measure '% Header DW Country Site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Clinical Event Leading to Drug Withdrawal - Across Countries [%]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Clinical Event Leading to Drug Withdrawal - Across Sites [%]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: 6f8715e6-65eb-4ec9-883c-2ead71f47c85
+
+	measure '# Header country site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Clinical Event Distribution - Across Countries [#]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Clinical Event Distribution - Across Sites [#]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: 3bd76a04-70d4-418c-9373-149af2d66c20
+
+	measure '% Header country site' =
+			
+			var res = IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {0}),"Clinical Event Distribution - Across Countries [%]" ,
+			IF( (SELECTEDVALUE('Country/Site'[Country/Site Order]) in {1}),"Clinical Event Distribution - Across Sites [%]"
+			))
+			return Res
+		displayFolder: measure
+		lineageTag: 7178581e-2f5f-408e-9a53-1b7fd76b5772
+
+	measure 'CE Count' = DISTINCTCOUNTNOBLANK('CED'[AllCESubject])
+		formatString: 0
+		lineageTag: 716a71f8-049b-4ed5-aca6-187609a800d8
+
+	measure 'CE Ratio' =
+			
+			var a = DISTINCTCOUNTNOBLANK(CED[AllCESubject])
+			var b = CALCULATE(DISTINCTCOUNTNOBLANK(CED[DMSubject]))
+			return ROUND(a/b,1)
+		formatString: 0.0
+		lineageTag: c882252b-00d4-4429-9c25-1580665286e4
+
+	measure 'Title SOC/PT graph' =
+			
+			var a = "Clinical Event Count - Across SOCs"
+			var b = "Clinical Event Ratio - Across SOCs"
+			var c = "Clinical Event Count - Across PTs"
+			var d = "Clinical Event Ratio - Across PTs"
+			var e = SELECTEDVALUE('Count/Ratio'[CE Count/Ratio Order])
+			var f = SELECTEDVALUE(Parameter[Parameter Order])
+			var g = IF(e={0} && f={0} , a,
+			            IF(e={1} && f={0} , b,
+			            IF(e={0} && f={1} , c,
+			            IF(e={1} && f={1} , d))))
+			return g
+		lineageTag: 89a1f332-989b-4165-97a9-8304d488e098
+
+	measure 'Title SOC/PT table' =
+			
+			var a = "Clinical Event Count and Ratio - Across SOCs"
+			var b = "Clinical Event Count and Ratio - Across PTs"
+			var c = SELECTEDVALUE(Parameter[Parameter Order])
+			var d = IF( c={0} , a,
+			            IF( c={1} , b))
+			return d
+		lineageTag: 2a672290-625d-4e9e-ac9f-4f150cbdb568
+
+	measure '# Subjects without CE' =
+			
+			var a = calculate(DISTINCTCOUNT('CED'[DMSubject]),KEEPFILTERS('CED'[CE Term] = BLANK()))
+			return a
+		formatString: 0
+		lineageTag: 52a270c2-4b61-49f8-8368-184c9c8023f3
+
+	measure 'Title Country/Site Count' =
+			
+			var a = "Clinical Event Count - Across Countries"
+			var b = "Clinical Event Count - Across Sites"
+			var c = SELECTEDVALUE('Country/Site'[Country/Site Order])
+			var d = IF( c IN {0} , a,
+			            IF( c IN {1} , b))
+			return d
+		lineageTag: e1768c03-fead-4e30-8266-741744ac269d
+
+	measure 'Title Country/Site Ratio' =
+			
+			var a = "Clinical Event Ratio - Across Countries"
+			var b = "Clinical Event Ratio - Across Sites"
+			var c = SELECTEDVALUE('Country/Site'[Country/Site Order])
+			var d = IF( c={0} , a,
+			            IF( c={1} , b))
+			return d
+		lineageTag: 6310427c-53b1-4c30-a2cf-27e0e4a64817
+
+	measure 'Title Country/Site table' =
+			
+			var a = "Clinical Event Count and Ratio - Across Countries"
+			var b = "Clinical Event Count and Ratio - Across Sites"
+			var c = SELECTEDVALUE('Country/Site'[Country/Site Order])
+			var d = IF( c={0} , a,
+			            IF( c={1} , b))
+			return d
+		lineageTag: 7804ec77-2f69-442d-bc98-7279c7c938e0
+
+	measure '# Subjects with CE' =
+			
+			var a = calculate(DISTINCTCOUNT('CED'[Subject]),KEEPFILTERS('CED'[CE Term] <> BLANK()))
+			return a
+		formatString: 0
+		lineageTag: a8b63cbf-816c-4c7e-8a4a-0b98f92a1f8d
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('CED'[DMSubject]),'CED'[ENDTRTDT]<>BLANK(),ALL('CED'))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 316903cf-1867-453a-8d39-523da51f9fb0
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('CED'[DMSubject]),'CED'[ENRDDT]<>BLANK(),ALL('CED'))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 07129f2d-8e75-4c1a-86a4-be34ee3a3554
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('CED'[DMSubject]),'CED'[SCRFAILDT]<>BLANK(),ALL('CED'))
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: ffa55fc6-4792-4160-9848-94f8ca5a25c9
+
+	column Study
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 63ede137-fbc8-405b-9b6e-ec07733f0be8
+		summarizeBy: none
+		sourceColumn: Study
+
+		annotation SummarizationSetBy = Automatic
+
+	column Intensity
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b189f8cf-65e4-4d0d-a332-84da7c829866
+		summarizeBy: none
+		sourceColumn: Intensity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 183f26d9-383b-421a-9d0d-c8297aab8873
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5cb2b8b8-84d4-4fb5-bc71-0d16b0ab89ed
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllCESubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 1be07748-26fa-4032-9c01-89f6ebee8988
+		summarizeBy: none
+		sourceColumn: AllCESubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column DMSubject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 729fe5bf-f440-478e-8906-c8598f02014f
+		summarizeBy: none
+		sourceColumn: DMSubject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Status'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 84576bab-1863-468d-954d-717063627344
+		summarizeBy: none
+		sourceColumn: Subject Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9640c8e5-9fd8-4999-becf-57dc72e4f094
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CE Number'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 04b769a9-38c5-44e9-8110-710361cce041
+		summarizeBy: none
+		sourceColumn: CE Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dictionary Derived Term'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5bfedf1c-41f5-4db1-aaba-9a30282c319e
+		summarizeBy: none
+		sourceColumn: Dictionary Derived Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action taken with Study Drug'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f3876f42-0d0f-4886-aa28-c258aab62e7f
+		summarizeBy: none
+		sourceColumn: Action taken with Study Drug
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outcome of Clinical Event'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 112223d7-e646-4a3b-a060-14aa06555257
+		summarizeBy: none
+		sourceColumn: Outcome of Clinical Event
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Body System or Organ Class'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 00948fe6-9a14-410c-a9ba-0bf760feee80
+		summarizeBy: none
+		sourceColumn: Body System or Organ Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CE Term'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 638c1e7b-802f-4fcf-97bc-5466293a0afb
+		summarizeBy: none
+		sourceColumn: CE Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: ab98f58b-6be3-4d38-82f4-a6fea8275c8f
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 1692736f-b501-4bd6-b501-fa5bcf168b99
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Concomitant Therapy Given?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 41dcd9e4-3b70-41d3-b8fa-bca9ff6c0f6b
+		summarizeBy: none
+		sourceColumn: Concomitant Therapy Given?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SDTM Basic Violation'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5b775541-aa63-4c9d-908b-a22099bd05a1
+		summarizeBy: none
+		sourceColumn: SDTM Basic Violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'System Organ Class'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 47639696-bc4c-44b2-8363-59ad4f516b82
+		summarizeBy: none
+		sourceColumn: System Organ Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Term'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 03a0361a-ed52-4062-bbb0-8438f214a332
+		summarizeBy: none
+		sourceColumn: Preferred Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCountry
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cac9cbed-8d06-4bdd-b0c1-45d82509c65e
+		summarizeBy: none
+		sourceColumn: SiteCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fatal
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: dea501ef-5073-44ca-969b-acdfff7a3f25
+		summarizeBy: none
+		sourceColumn: Fatal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fatal Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 270b3c9e-32e8-4c1a-a280-f41c6a6b3552
+		summarizeBy: none
+		sourceColumn: Fatal Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Leading to Drug Withdrawal'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 37cb8155-5d6f-463e-a82c-5884cbb72d3a
+		summarizeBy: none
+		sourceColumn: Leading to Drug Withdrawal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Leading to Drug Withdrawal Subject'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 96f20fd4-384a-46aa-8c73-aad6367aba6a
+		summarizeBy: none
+		sourceColumn: Leading to Drug Withdrawal Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b1403501-47c2-442a-818a-447811556e82
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0f4c2a6b-2541-4985-bad0-84edbecbbc18
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arm
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 48092dc9-f856-449d-aa2f-9300639f70f4
+		summarizeBy: none
+		sourceColumn: Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Arm is Null'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5005f854-aa2c-48ae-8b9c-3c1c286c1efb
+		summarizeBy: none
+		sourceColumn: Reason Arm is Null
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Arm'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ac056520-667e-420f-940d-3480939144bb
+		summarizeBy: none
+		sourceColumn: Actual Arm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject Locked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: c8f4375f-e1d0-4ed8-9b94-161922b139bf
+		summarizeBy: none
+		sourceColumn: Subject Locked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domain Source'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e542045e-ae29-4a49-ac9a-c246438d777a
+		summarizeBy: none
+		sourceColumn: Domain Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCRFAILDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 25f90bfa-945d-4153-b654-5e8638175635
+		summarizeBy: none
+		sourceColumn: SCRFAILDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENRDDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: af7987c1-60cc-4b38-8434-c389197775cf
+		summarizeBy: none
+		sourceColumn: ENRDDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENDTRTDT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 5e19a2b3-b18b-45fc-a28f-80f6b9f481af
+		summarizeBy: none
+		sourceColumn: ENDTRTDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EDC Form Link'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bee4cc58-234f-4d0e-90b1-f659c2e3bcf8
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: EDC Form Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subject with CE?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6b92e334-92b1-46f1-ba1e-ff93c5f71e0e
+		summarizeBy: none
+		sourceColumn: Subject with CE?
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORM_LASTMODIFIEDDATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 88b808ae-97e8-43f9-8828-9a6372cb2cfe
+		summarizeBy: none
+		sourceColumn: FORM_LASTMODIFIEDDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FORM_FIRSTENTEREDDATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 72f308b6-330f-41ec-af9d-9c40d7769c1c
+		summarizeBy: none
+		sourceColumn: FORM_FIRSTENTEREDDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column pkey
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: b58bc295-51fa-4654-a661-303e32ffe20f
+		summarizeBy: none
+		sourceColumn: pkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column pk
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6e49f676-3ab5-485e-a51a-04560ff940b4
+		summarizeBy: none
+		sourceColumn: pk
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CED = m
+		mode: directQuery
+		source = ```
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath , [Catalog= pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data],"/*--------------------------------------------------------------#(lf) * Report Name: CER#(lf) * Purpose: The purpose of this code is to fetch Clinical Event data to review CE Distribution  across System Organ Classes / Preferred Terms / Countries / Sites  .#(lf) * Programmer: Harsh Patidar (EHNHU)#(lf) * Version: 1.1#(lf)   Date: 22-APR-2025#(lf) * --------------------------------------------------------------*/#(lf)WITH CE AS (
+				  SELECT
+				    CEinner.*,
+				    CASE
+				      WHEN `CE Term` IS NOT NULL THEN Subjectname
+				    END AS `Subject`,
+				    CASE
+				      WHEN
+				        `CE Term` IS NOT NULL
+				        AND `Body System or Organ Class` IS NULL
+				      THEN
+				        'CE reported but coding is missing'
+				      WHEN
+				        `CE Term` IS NOT NULL
+				        AND `Body System or Organ Class` IS NOT NULL
+				      THEN
+				        `Body System or Organ Class`
+				      WHEN
+				        `CE Term` IS NULL
+				        AND `Body System or Organ Class` IS NULL
+				      THEN
+				        'No CE reported'
+				      WHEN
+				        `CE Term` IS NULL
+				        AND `Body System or Organ Class` IS NOT NULL
+				      THEN
+				        'No CE reported'
+				    END AS `System Organ Class`,
+				    CASE
+				      WHEN upper(`Action taken with Study Drug`) = 'DRUG WITHDRAWN' THEN 'Yes'
+				      ELSE 'No'
+				    END AS `Leading to Drug Withdrawal`,
+				    CASE
+				      WHEN
+				        upper(`Action taken with Study Drug`) = 'DRUG WITHDRAWN'
+				      THEN
+				        CONCAT(Subjectname, "" - "", coalesce(`CE Number`, 0))
+				    END AS `Leading to Drug Withdrawal Subject`,
+				    CASE
+				      WHEN UPPER(`Outcome of Clinical Event`) = 'FATAL' THEN 'Yes'
+				      ELSE 'No'
+				    END AS `Fatal`,
+				    CASE
+				      WHEN
+				        UPPER(`Outcome of Clinical Event`) = 'FATAL'
+				      THEN
+				        CONCAT(Subjectname, "" - "", coalesce(`CE Number`, 0))
+				    END AS `Fatal Subject`,
+				    CASE
+				      WHEN
+				        `CE Term` IS NOT NULL
+				        AND `Dictionary Derived Term` IS NULL
+				      THEN
+				        'CE reported but coding is missing'
+				      WHEN
+				        `CE Term` IS NOT NULL
+				        AND `Dictionary Derived Term` IS NOT NULL
+				      THEN
+				        `Dictionary Derived Term`
+				      WHEN
+				        `CE Term` IS NULL
+				        AND `Dictionary Derived Term` IS NULL
+				      THEN
+				        'No CE reported'
+				      WHEN
+				        `CE Term` IS NULL
+				        AND `Dictionary Derived Term` IS NOT NULL
+				      THEN
+				        'No CE reported'
+				    END AS `Preferred Term`,
+				    CASE
+				      WHEN `CE Term` IS NOT NULL THEN CONCAT(Subjectname, "" - "", coalesce(`CE Number`, 0))
+				    END AS `AllCESubject`
+				  FROM
+				    (
+				      SELECT DISTINCT
+				        Subjectname,
+						pkey as `pk`,
+				        STUDYID AS `Study`,
+				        CESPID AS `CE Number`,
+				        TRIM(
+				          REPLACE(REPLACE(REPLACE(CETERM, CHAR(9), ''), CHAR(10), ''), CHAR(13), '')
+				        ) AS `CE Term`,
+				        CEDECOD AS `Dictionary Derived Term`,
+				        CEACN AS `Action taken with Study Drug`,
+				        CEOUT AS `Outcome of Clinical Event`,
+				        CASE
+				          WHEN CESEV IS NULL THEN 'Not Entered'
+				          ELSE CESEV
+				        END AS `Intensity`,
+				        CECAT AS `Category`,
+				        CESCAT AS `Sub Category`,
+				        CEBODSYS AS `Body System or Organ Class`,
+				        CECONTRT As `Concomitant Therapy Given?`,
+				        CEST_IMPUTE AS `Start Date`,
+				        CEEN_IMPUTE AS `End Date`,
+				        TO_DATE(SUBSTR(FORM_LASTMODIFIEDDATE, 1, 10),'yyyy-MM-dd') AS FORM_LASTMODIFIEDDATE,
+				        TO_DATE(SUBSTR(FIRSTSUBMITDT, 1, 10),'yyyy-MM-dd') AS FORM_FIRSTENTEREDDATE
+				      FROM
+				        "&pSchemaName&"."&"v_csmm_ce
+				      WHERE
+				      CETerm IS NOT NULL
+				        AND TRIM(REPLACE(REPLACE(REPLACE(CETERM, CHAR(9), ''), CHAR(10), ''), CHAR(13), '')) <> ''
+				    ) CEinner
+				),
+				SITE_INFOS AS (
+				    SELECT DISTINCT
+				        STUDYID AS `Study`,
+						pkey,
+				        initcap(Country) as `Country`,
+				        initcap(SiteName) as `Site`,
+				        concat(initcap(SiteName), '-', initcap(Country)) as `SiteCountry`,
+				        SUBJECTNAME as `DMSubject`,
+						Subject_Status as `Subject Status`,
+						Arm,
+				        ARMNRS as `Reason Arm is Null`,
+						ACTARM as `Actual Arm`,
+						Subject_Locked as `Subject Locked`,
+				        domain_source as `Domain Source`,
+				        SCRFAILDT,
+				        ENRDDT,
+				        ENDTRTDT,
+				        EDC_FORMLINK AS `EDC Form Link`,
+				        SDTM_BASIC_VIOLATION as `SDTM Basic Violation`
+				    FROM "&pSchemaName&"."&"v_csmm_ce
+				) 
+				---Main query start here---
+				SELECT DISTINCT
+				  SITE_INFOS.*,
+				  CE.pk,
+				  CE.`Subject`,
+				  CE.`CE Number`,
+				  CE.`CE Term`,
+				  case when CE.`CE Term` is Not NULL then 'Yes' when CE.`CE Term` is NULL then 'No' end as `Subject with CE?`,
+				  CE.`Dictionary Derived Term`,
+				  CE.`Action taken with Study Drug`,
+				  CE.`Outcome of Clinical Event`,
+				  CE.`Intensity`,
+				  CE.`Category`,
+				  CE.`Sub Category`,
+				  CE.`Body System or Organ Class`,
+				  CE.`Concomitant Therapy Given?`,
+				  CE.`Start Date`,
+				  CE.`End Date`,
+				  CE.`System Organ Class`,
+				  CE.`Leading to Drug Withdrawal`,
+				  CE.`Leading to Drug Withdrawal Subject`,
+				  CE.`Fatal`,
+				  CE.`Fatal Subject`,
+				  CE.`Preferred Term`,
+				  CE.`AllCESubject`,
+				  CE.FORM_LASTMODIFIEDDATE,
+				  CE.FORM_FIRSTENTEREDDATE
+				FROM
+				  SITE_INFOS
+				    LEFT JOIN CE
+				      ON CE.`Subject` = SITE_INFOS.`DMSubject` and CE.pk=SITE_INFOS.pkey
+				       --Main query end here---", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

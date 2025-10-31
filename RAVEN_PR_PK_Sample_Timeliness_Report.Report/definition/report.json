@@ -1,13 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.1.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "CY24SU02",
-      "reportVersionAtImport": "5.51",
+      "name": "CY24SU10",
+      "reportVersionAtImport": "5.65",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Highrise",
+      "reportVersionAtImport": "5.65",
       "type": "SharedResources"
     }
   },
-  "layoutOptimization": "None",
   "filterConfig": {
     "filters": [
       {
@@ -386,8 +390,40 @@
         "howCreated": "User"
       },
       {
-        "name": "35365b982cf6f0cb5743",
+        "name": "820b5d800918062aaee0",
         "ordinal": 21,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "Country Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "b90bf8a09e136adb3a44",
+        "ordinal": 22,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PC"
+              }
+            },
+            "Property": "Site Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "35365b982cf6f0cb5743",
+        "ordinal": 23,
         "field": {
           "Column": {
             "Expression": {
@@ -445,9 +481,14 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "CY24SU02",
-          "path": "BaseThemes/CY24SU02.json",
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
           "type": "BaseTheme"
+        },
+        {
+          "name": "Highrise",
+          "path": "BuiltInThemes/Highrise.json",
+          "type": "CustomTheme"
         }
       ]
     },

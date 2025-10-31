@@ -596,10 +596,10 @@ table VSMV
 				  Left Join VS ON SITE_INFOS.DMSubject = VS.SUBJECTNAME
 				  and SITE_INFOS.DMpkey = vs.vspkey
 				  LEFT JOIN "&pSchemaName&"."&"gsm_scores_vsmv gsm ON
-							SITE_INFOS.Site_ID = gsm.GROUP_ID
+							upper(SITE_INFOS.Site_ID) = upper(gsm.GROUP_ID)
 							AND gsm.level = 'Site'
 						LEFT JOIN "&pSchemaName&"."&"gsm_scores_vsmv gsm1 ON
-							SITE_INFOS.Country = gsm1.GROUP_ID
+							upper(SITE_INFOS.Country) = upper(gsm1.GROUP_ID)
 							AND gsm1.level = 'Country'
 				
 				

@@ -1,0 +1,48 @@
+table Calculation
+	lineageTag: c5457e3f-2de4-446b-bf43-86f8734d7dee
+
+	column Calculation
+		lineageTag: 081dd26a-002b-4dc8-9091-6f997b6be6e3
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Calculation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Calculation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculation Fields'
+		isHidden
+		lineageTag: 075bfdf4-82e9-4a51-961e-a55ef2c57b7e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Calculation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculation Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0645b7b1-7a7a-4282-a656-e5413f73475f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calculation = calculated
+		mode: import
+		source =
+				{
+				    ("Count", NAMEOF('CM'[cm count]), 0),
+				    ("Ratio", NAMEOF('CM'[cm ratio]), 1)
+				}
+
+	annotation PBI_Id = a6b279ab4e2c44cb9806adaa043748c7
+

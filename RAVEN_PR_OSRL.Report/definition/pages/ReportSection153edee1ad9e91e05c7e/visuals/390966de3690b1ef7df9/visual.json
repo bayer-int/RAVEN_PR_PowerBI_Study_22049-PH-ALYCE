@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "OSRL_source"
+                      "Entity": "Latest_OSRL"
                     }
                   },
-                  "Property": "#Sites"
+                  "Property": "Sites"
                 }
               },
-              "queryRef": "OSRL_source.# Sitess",
-              "nativeQueryRef": "#Sites"
+              "queryRef": "Latest_OSRL.Sites",
+              "nativeQueryRef": "Sites"
             }
           ]
         }
@@ -38,10 +38,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "OSRL_source"
+                    "Entity": "Latest_OSRL"
                   }
                 },
-                "Property": "#Sites"
+                "Property": "Sites"
               }
             },
             "direction": "Descending"
@@ -171,70 +171,15 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "3460980dd3da1deadde7",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "OSRL_source"
-              }
-            },
-            "Property": "level"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "o",
-              "Entity": "OSRL_source",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "o"
-                          }
-                        },
-                        "Property": "level"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Site'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "c65a601f19c563c3aaa0",
+        "name": "44a9dced77692bec5925",
         "field": {
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "OSRL_source"
+                "Entity": "Latest_OSRL"
               }
             },
-            "Property": "#Sites"
+            "Property": "Sites"
           }
         },
         "type": "Advanced",

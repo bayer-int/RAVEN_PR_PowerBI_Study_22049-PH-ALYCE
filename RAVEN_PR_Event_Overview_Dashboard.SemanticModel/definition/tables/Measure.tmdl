@@ -1,0 +1,100 @@
+table Measure
+	lineageTag: 6e4137e4-10ac-4ca9-a519-db73f85f1fb0
+
+	measure '# Subjects Screen Failed' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('EOD'[Subject]),'EOD'[SCRFAILDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: 1a53c9ef-b8ef-4ba2-8428-fc0c685339ba
+
+	measure '# Subjects Enrolled' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('EOD'[Subject]),'EOD'[ENRDDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: d3b7c2bb-f0f0-4e97-8556-61b5e76d8703
+
+	measure '# Subjects End of Treatment' =
+			
+			var a = CALCULATE(DISTINCTCOUNT('EOD'[Subject]),'EOD'[ENDTRTDT]<>BLANK(),ALL())
+			return IF(ISBLANK(a),0,a)
+		formatString: 0
+		lineageTag: b810c294-4c1c-483f-b68a-a02075041e77
+
+	measure 'Title ET #' =
+			
+			var a = "Event Timeliness - Overall [#]"
+			var b = "Event Timeliness - Across Countries [#]"
+			var c = "Event Timeliness - Across Sites [#]"
+			var f = "Event Timeliness - Across Events [#]"
+			var d = SELECTEDVALUE(Navigation[Navigation2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c,
+			            IF(d="Event",f))))
+			return e
+		lineageTag: 4d195602-2b6a-48de-9ae9-87e93c7bf3a5
+
+	measure 'Title ET %' =
+			
+			var a = "Event Timeliness - Overall [%]"
+			var b = "Event Timeliness - Across Countries [%]"
+			var c = "Event Timeliness - Across Sites [%]"
+			var f = "Event Timeliness - Across Events [%]"
+			var d = SELECTEDVALUE(Navigation[Navigation2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c,
+			            IF(d="Event",f))))
+			return e
+		lineageTag: fd729db4-06fc-47bd-a95c-6cdcecaba56c
+
+	measure 'Title ES #' =
+			
+			var a = "Event Status - Overall [#]"
+			var b = "Event Status - Across Countries [#]"
+			var c = "Event Status - Across Sites [#]"
+			var f = "Event Status - Across Events [#]"
+			var d = SELECTEDVALUE(Parameter[Parameter2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c,
+			            IF(d="Event",f))))
+			return e
+		lineageTag: d6bc0709-5a20-43ca-80b3-94e81f6b0e95
+
+	measure 'Title ES %' =
+			
+			var a = "Event Status - Overall [%]"
+			var b = "Event Status - Across Countries [%]"
+			var c = "Event Status - Across Sites [%]"
+			var f = "Event Status - Across Events [%]"
+			var d = SELECTEDVALUE(Parameter[Parameter2])
+			var e = IF(d="Overall", a,
+			            IF(d="Country", b,
+			            IF(d="Site", c,
+			            IF(d="Event",f))))
+			return e
+		lineageTag: 79b5091d-0d04-4bb2-b8b6-b2e72f3a79c8
+
+	measure 'Max Last Modified Date' = MAX(EOD[Last Modified Date])
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 989edfbf-69bf-413b-83ee-4367b78da8c9
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

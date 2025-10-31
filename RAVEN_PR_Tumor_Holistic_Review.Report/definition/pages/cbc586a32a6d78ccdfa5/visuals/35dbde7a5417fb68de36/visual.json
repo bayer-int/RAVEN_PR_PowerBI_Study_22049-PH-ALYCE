@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "35dbde7a5417fb68de36",
   "position": {
     "x": 0,
     "y": 73.516915814319432,
-    "z": 3000,
+    "z": 2000,
     "height": 66.467348544453188,
     "width": 190.33831628638868,
-    "tabOrder": 2000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -94,7 +94,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''Thor''[ERROR]'"
+                                "Value": "'''Thor''[Error Category]'"
                               }
                             }
                           ]
@@ -122,7 +122,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''Thor''[ERROR]'"
+                                      "Value": "'''Thor''[Error Category]'"
                                     }
                                   }
                                 ]
@@ -173,5 +173,24 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "eef55e88c3c136742638",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Navigation"
+              }
+            },
+            "Property": "Navigation"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      }
+    ]
   }
 }

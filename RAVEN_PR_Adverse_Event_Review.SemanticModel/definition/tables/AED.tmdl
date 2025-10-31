@@ -1219,7 +1219,7 @@ table AED
 				  FROM
 				    "&pSchemaName&"."&" gsm_scores_aer gsm
 				  WHERE
-				    level = 'Site'
+				    INITCAP(level) = 'Site'
 				),
 				GSM_COUNTRY AS (
 				  SELECT
@@ -1228,7 +1228,7 @@ table AED
 				  FROM
 				    "&pSchemaName&"."&" gsm_scores_aer gsm
 				  WHERE
-				    level = 'Country'
+				    INITCAP(level) = 'Country'
 				),
 				DS AS (
 				  SELECT DISTINCT SUBJECTNAME FROM "&pSchemaName&"."&" v_csmm_DS
@@ -1272,8 +1272,8 @@ table AED
 				  END AS FLAG_SORT_country
 				FROM
 				  AE
-				  LEFT JOIN GSM_SITE ON GSM_SITE.Group_ID = AE.Site
-				  LEFT JOIN GSM_COUNTRY ON GSM_COUNTRY.Group_ID = AE.Country
+				  LEFT JOIN GSM_SITE ON UPPER(GSM_SITE.Group_ID) = UPPER(AE.Site)
+				  LEFT JOIN GSM_COUNTRY ON UPPER(GSM_COUNTRY.Group_ID) = UPPER(AE.Country)
 				", null, [EnableFolding=true])
 				in
 				    Source

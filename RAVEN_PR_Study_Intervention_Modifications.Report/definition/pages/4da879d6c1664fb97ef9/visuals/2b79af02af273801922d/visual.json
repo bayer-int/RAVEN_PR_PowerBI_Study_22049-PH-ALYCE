@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "2b79af02af273801922d",
   "position": {
     "x": 0,
@@ -42,13 +42,13 @@
                       "Entity": "EC"
                     }
                   },
-                  "Property": "VISIT"
+                  "Property": "Study"
                 }
               },
-              "queryRef": "EC.VISIT",
-              "nativeQueryRef": "Visit",
+              "queryRef": "EC.Study",
+              "nativeQueryRef": "Overall",
               "active": true,
-              "displayName": "Visit"
+              "displayName": "Overall"
             },
             {
               "field": {
@@ -130,42 +130,6 @@
         ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "EC.VISIT"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "EC.Subject"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "EC"
-                    }
-                  },
-                  "Property": "Subject"
-                }
-              }
-            ],
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "columnWidth": [
         {
@@ -677,7 +641,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -725,6 +688,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

@@ -1,5 +1,5 @@
 {
-  "name": "CY24SU02",
+  "name": "CY25SU10",
   "dataColors": [
     "#118DFF",
     "#12239E",
@@ -143,6 +143,11 @@
             "transparency": 0
           }
         ],
+        "border": [
+          {
+            "width": 1
+          }
+        ],
         "outspacePane": [
           {
             "backgroundColor": {
@@ -220,6 +225,11 @@
             "backgroundTransparency": 0,
             "gridLineType": "inner"
           }
+        ],
+        "forecast": [
+          {
+            "matchSeriesInterpolation": true
+          }
         ]
       }
     },
@@ -280,11 +290,21 @@
         ]
       }
     },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    },
     "pivotTable": {
       "*": {
-        "*": [
+        "rowHeaders": [
           {
-            "showExpandCollapseButtons": true
+            "showExpandCollapseButtons": true,
+            "legacyStyleDisabled": true
           }
         ]
       }
@@ -315,6 +335,19 @@
           {
             "maxTiles": 3
           }
+        ],
+        "overflow": [
+          {
+            "type": 0
+          }
+        ],
+        "image": [
+          {
+            "fixedSize": false
+          },
+          {
+            "imageAreaSize": 50
+          }
         ]
       }
     },
@@ -323,6 +356,25 @@
         "layout": [
           {
             "maxTiles": 3
+          }
+        ],
+        "shapeCustomRectangle": [
+          {
+            "$id": "default",
+            "tileShape": "rectangleRoundedByPixel",
+            "rectangleRoundedCurve": 4
+          }
+        ],
+        "selectionIcon": [
+          {
+            "$id": "default",
+            "size": 12
+          }
+        ],
+        "value": [
+          {
+            "$id": "default",
+            "fontFamily": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
           }
         ]
       }
@@ -543,9 +595,30 @@
             "responsive": true
           }
         ],
+        "smallMultiplesLayout": [
+          {
+            "backgroundTransparency": 0,
+            "gridLineType": "inner"
+          }
+        ],
         "valueAxis": [
           {
             "show": true
+          }
+        ]
+      }
+    },
+    "hundredPercentStackedAreaChart": {
+      "*": {
+        "general": [
+          {
+            "responsive": true
+          }
+        ],
+        "smallMultiplesLayout": [
+          {
+            "backgroundTransparency": 0,
+            "gridLineType": "inner"
           }
         ]
       }

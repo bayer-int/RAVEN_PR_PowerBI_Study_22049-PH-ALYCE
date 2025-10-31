@@ -1,0 +1,95 @@
+table 'Country IMDS'
+	lineageTag: 554a9009-13a4-4f82-8ed3-9356b44f22b5
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: ed96a5f1-e974-4f49-9221-687e5596d8c9
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3cd85bc2-6ad4-409c-88ba-60209ba3af6f
+		summarizeBy: none
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column denominator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7a279f70-06fe-4d7e-94ac-0dfcb2a2557f
+		summarizeBy: none
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric
+		dataType: double
+		sourceProviderType: double
+		lineageTag: f00e81f3-ed84-4256-8c0a-05216aadcf8b
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score
+		dataType: double
+		sourceProviderType: double
+		lineageTag: a4d2dd48-c570-4c68-8bea-fcd8f5787b57
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5082215f-bc94-4d0f-a908-e45820fb1057
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 88394759-33ef-499c-9184-6462a2cf9912
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d7334801-e386-493a-8b56-40b75c10bf11
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Country IMDS' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT *#(lf)FROM "&pCatalog&"."&pSchemaName&"."&"gsm_scores_imds", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

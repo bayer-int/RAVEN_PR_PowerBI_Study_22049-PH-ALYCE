@@ -662,11 +662,40 @@ table Query1
 
 		annotation SummarizationSetBy = Automatic
 
+	column SUBJECTNAME_ds
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 61b6bfa7-1aed-45df-8a6a-d8e9d59a1957
+		summarizeBy: none
+		sourceColumn: SUBJECTNAME_ds
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_OF_INFORMED_CONSENT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: d2d3efb2-0185-40d7-99fe-24203487a383
+		summarizeBy: none
+		sourceColumn: DATE_OF_INFORMED_CONSENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_OF_LAST_VISIT
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: bb98e9a0-bae8-4cd1-a1d0-8ee7d00735f7
+		summarizeBy: none
+		sourceColumn: DATE_OF_LAST_VISIT
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Query1 = m
 		mode: directQuery
 		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery=null]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT *#(lf)FROM "&pCatalog&"."&pSchemaName&"."&"v_pdv_dm AS pdv", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT *#(lf)FROM "&pCatalog&"."&pSchemaName&"."&"v_pdv_dm AS pdv", null, [EnableFolding=true])
 				in
 				    Source
 

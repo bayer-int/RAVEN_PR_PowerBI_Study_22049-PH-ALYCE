@@ -470,8 +470,7 @@ table FRAQS
 				      qs.*
 				    from
 				      DM
-				      left join QS on DM.studyid = QS.Study
-				      and DM.SUBJECTNAME = QS.Subject
+				      left join QS on DM.SUBJECTNAME = QS.Subject
 				  )", null, [EnableFolding=true]),
 				    #"Renamed Columns" = Table.RenameColumns(Source,{ {"Study", "Study"}, {"Country", "Country"}, {"Domain", "Domain"}, {"Site", "Site"}, {"Subject", "Subject"},  {"VISIT_NUMBER", "VISIT_NUMBER"}, {"Visit_Name", "Visit_Name"}, {"CategoryofQuestion", "CategoryofQuestion"}, {"Question_Short_Name", "Question_Short_Name"}, {"Question_Name", "Question_Name"}, {"Date_Time_of_Finding", "Date_Time_of_Finding"},   {"Completionstatus", "Completionstatus"}, {"ReasonNotPerformed", "ReasonNotPerformed"}, {"status", "status"}})
 				in

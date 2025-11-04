@@ -69,7 +69,7 @@ table DM
 		mode: directQuery
 		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs("adb-8048209078799335.15.azuredatabricks.net", "/sql/1.0/warehouses/c2c15f5ba78e7126", [Catalog="catalog_alyce_pr_dev_silver", Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name="catalog_alyce_pr_dev_silver",Kind="Database"]}[Data], "SELECT SUBJECTNAME, SCRFAILDT, ENRDDT, SDTM_BASIC_VIOLATION, ENDTRTDT, FORM_LASTMODIFIEDDATE#(lf)FROM gold_csmm_brt_da01_301_um.v_csmm_dm", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT SUBJECTNAME, SCRFAILDT, ENRDDT, SDTM_BASIC_VIOLATION, ENDTRTDT, FORM_LASTMODIFIEDDATE#(lf)FROM "&pSchemaName&"."&"v_csmm_dm", null, [EnableFolding=true])
 				in
 				    Source
 

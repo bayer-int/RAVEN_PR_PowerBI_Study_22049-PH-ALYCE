@@ -7,7 +7,7 @@
     "z": 11000,
     "height": 160,
     "width": 998.88888888888891,
-    "tabOrder": 12000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -63,8 +63,9 @@
                 }
               },
               "queryRef": "QoR.Study",
-              "nativeQueryRef": "Study",
-              "active": true
+              "nativeQueryRef": "Overall",
+              "active": true,
+              "displayName": "Overall"
             },
             {
               "field": {
@@ -132,8 +133,61 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measure"
+                  }
+                },
+                "Property": "# Queries"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "QoR.Study"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QoR"
+                    }
+                  },
+                  "Property": "Study"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "QoR.Subject Name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
     "objects": {
       "grid": [
         {
@@ -509,7 +563,7 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "e35f0c1fdc8cf9ffd78b",
+        "name": "112682789b0872bcad62",
         "field": {
           "Column": {
             "Expression": {
@@ -522,8 +576,23 @@
         },
         "type": "Categorical",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "cfc29102a9581d8a410e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "QoR"
+              }
+            },
+            "Property": "SiteCountry"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
       }
     ]
-  },
-  "isHidden": true
+  }
 }

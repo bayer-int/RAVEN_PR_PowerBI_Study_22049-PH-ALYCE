@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "0f397adeb14ba216b4d1",
   "position": {
     "x": 1.4285714285714286,
@@ -7,7 +7,7 @@
     "z": 4000,
     "height": 527.14285714285722,
     "width": 1278.5714285714287,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -109,25 +109,6 @@
                   },
                   {
                     "value": "ImD refers to Important Deviation. ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt",
-                      "color": "windowtext"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": "On the Distribution page, a blank entry under the ‘Deviation Description’ column indicates records where ‘Summary’ is null, meaning the subject does not have a deviation reported. These records are included in the table because it is necessary to take all subjects into account when calculating ratios. ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
@@ -355,7 +336,7 @@
                     }
                   },
                   {
-                    "value": "Count of ‘Summary’ where ‘Initial Severity’ = 'Team Assessment Required'",
+                    "value": "Count of ‘Summary’ where ‘Initial Severity’ = 'Team Assessment Required' and 'Final Assessment Severity' is blank",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -434,6 +415,198 @@
                   },
                   {
                     "value": " # Confirmed Non-ImDs / # All Subjects",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Risk Scoring and Visualizations:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "KRI Metric: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "The metric “#Important / #Non-Important deviations per Total Observation Period (Years)” serves as a Key Risk Indicator (KRI) for this report.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Total Observation Period (Years):",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet",
+                "indent": 1
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "If the Date of Last Visit is present, the observation period is calculated as the time between the date of informed consent and the date of last visit.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet",
+                "indent": 1
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "If the Date of Last Visit is absent, the observation period is calculated as the time between the date of informed consent and the current system date.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet",
+                "indent": 1
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Risk Level:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": " To identify unexpected behaviors at country or site level concerning KRI values, a risk scoring and leveling methodology is employed, categorizing sites and countries into three risk levels: Low, Medium, and High. For further details refer to  ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "Good Statistical Monitoring (GSM): KRI Method",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://gilead-biostats.github.io/gsm/articles/KRIMethod.html"
+                  },
+                  {
+                    "value": ", ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "Rethinking Clinically Based Thresholds for Risk-Based Monitoring",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://link.springer.com/content/pdf/10.1177/2168479017738981.pdf"
+                  },
+                  {
+                    "value": ",",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": " Funnel plots for comparing institutional performance",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1970"
+                  },
+                  {
+                    "value": " .",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet",
+                "indent": 1
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Risk Score:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": " For risk score calculation, we use over-dispersion adjusted z-scores with the following risk threshold levels: ±2 (Medium) and ±3 (High), correlating 95.6% and 99.7%, respectively. It is important to note that results may be unreliable when the minimum denominator is 30 days of exposure or 3 patients (typical in smaller studies or those that have recently started).",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ],
+                "listType": "bullet",
+                "indent": 1
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Note: For further insights, please refer to the following resources: ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "Good Statistical Monitoring: KRI Method, Rethinking Clinically Based Thresholds for Risk-Based Monitoring, Funnel Plots for Comparing Institutional Performance",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontStyle": "italic",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": ".",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"

@@ -68,25 +68,6 @@
             }
           ]
         },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measure"
-                    }
-                  },
-                  "Property": "# Value Available"
-                }
-              },
-              "queryRef": "Measure.# Value Available",
-              "nativeQueryRef": "# QS Results Available",
-              "displayName": "# QS Results Available"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -116,18 +97,24 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "FRAQS"
+                      }
+                    },
+                    "Property": "SVC"
                   }
                 },
-                "Property": "# Value Available"
+                "Function": 2
               }
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -366,6 +353,19 @@
             }
           }
         }
+      ],
+      "zoom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -580,6 +580,7 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

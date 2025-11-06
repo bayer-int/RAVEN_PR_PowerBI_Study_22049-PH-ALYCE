@@ -1007,6 +1007,15 @@ table AED
 
 		annotation SummarizationSetBy = Automatic
 
+	column PT
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 127305c0-4644-40c5-8486-fa1199a7f1d4
+		summarizeBy: none
+		sourceColumn: PT
+
+		annotation SummarizationSetBy = Automatic
+
 	partition AED = m
 		mode: directQuery
 		source = ```
@@ -1246,6 +1255,7 @@ table AED
 				  END as `Subject with AE?`,
 				  AE.SUBJECTNAME as `DM Subject`,
 				  CASE WHEN AETERM IS NOT NULL AND AE.SUBJECTNAME IN (SELECT DISTINCT SUBJECTNAME FROM DS) THEN  AE.SUBJECTNAME end as `Screening completed Subject`,
+				  PreferredTerm as PT,
 				  GSM_SITE.Group_ID as `Site Group_ID`,
 				  GSM_COUNTRY.Group_ID as `Country Group_ID`,
 				  GSM_SITE.Numerator as `Site All AE`,
@@ -1279,7 +1289,7 @@ table AED
 				    Source
 				```
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 
 	annotation PBI_NavigationStepName = Navigation
 

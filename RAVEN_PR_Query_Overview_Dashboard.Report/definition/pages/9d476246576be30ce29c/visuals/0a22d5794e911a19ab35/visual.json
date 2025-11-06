@@ -7,7 +7,7 @@
     "z": 22000,
     "height": 252.59962049335866,
     "width": 999.06388361796337,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "barChart",
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "QoR.Study",
-              "nativeQueryRef": "Study",
-              "active": true
+              "nativeQueryRef": "Overall",
+              "active": true,
+              "displayName": "Overall"
             }
           ],
           "fieldParameters": [
@@ -68,6 +69,25 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "# Queries"
+                }
+              },
+              "queryRef": "Measure.# Queries",
+              "nativeQueryRef": "# Queries",
+              "displayName": "# Queries"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -99,7 +119,8 @@
                 }
               },
               "index": 0,
-              "length": 1
+              "length": 1,
+              "sortDirection": "Descending"
             }
           ]
         }
@@ -155,7 +176,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -438,6 +459,5 @@
         "isHiddenInViewMode": true
       }
     ]
-  },
-  "isHidden": true
+  }
 }

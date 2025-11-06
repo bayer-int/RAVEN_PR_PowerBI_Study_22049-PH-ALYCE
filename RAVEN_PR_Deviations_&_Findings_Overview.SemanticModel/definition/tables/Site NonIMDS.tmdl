@@ -1,0 +1,95 @@
+table 'Site NonIMDS'
+	lineageTag: 0bf5c2b8-c11f-4b22-99e2-5fd6d975fcb4
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 14fcbcbf-f871-4bef-85ed-8961d3d8ccad
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7eb458e9-33f0-4542-8d08-fc85ba6a7ad1
+		summarizeBy: none
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column denominator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e73c607e-431b-4d41-a70b-6c18b6530316
+		summarizeBy: none
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 6f3b2af2-b235-4c90-ad8a-1cde306be960
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 5127299e-4634-46ce-8e04-bc6af9e078a5
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 518d90fd-7eab-4487-ae3e-de35e2a7356e
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f8c18ba3-a10a-46a2-b6d3-f2148c871582
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f8c88677-0c39-492d-913e-549ff2fdfac8
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Site NonIMDS' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT *#(lf)FROM "&pCatalog&"."&pSchemaName&"."&"gsm_scores_nonimds", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

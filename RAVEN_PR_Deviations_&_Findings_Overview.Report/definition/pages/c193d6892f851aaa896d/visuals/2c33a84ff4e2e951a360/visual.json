@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 149,
-    "z": 8006,
+    "z": 13000,
     "height": 256,
     "width": 569,
-    "tabOrder": 6007
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -773,6 +773,48 @@
                     "Right": {
                       "Literal": {
                         "Value": "'Medium'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Site NonIMDS"
+                          }
+                        },
+                        "Property": "flag"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'High'"
                       }
                     }
                   }

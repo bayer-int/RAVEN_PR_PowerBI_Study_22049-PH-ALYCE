@@ -10,8 +10,7 @@
       "4bf8e48315a0c5e4b984",
       "7389d8aa472101b1a615",
       "59b721398a48a087b8dc",
-      "e889bc29e0e09b8034b3",
-      "2bfbba170d9750648374"
+      "e889bc29e0e09b8034b3"
     ]
   },
   "explorationState": {
@@ -1185,13 +1184,18 @@
                 {
                   "Direction": 2,
                   "Expression": {
-                    "Measure": {
+                    "Aggregation": {
                       "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FRAQS"
+                            }
+                          },
+                          "Property": "SVC"
                         }
                       },
-                      "Property": "# Value Available"
+                      "Function": 2
                     }
                   }
                 }

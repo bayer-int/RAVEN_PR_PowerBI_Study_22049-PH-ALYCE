@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "9b598444b51ee7390044",
   "position": {
     "x": 0,
@@ -234,13 +234,6 @@
               {
                 "textRuns": [
                   {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
                     "value": "Definitions",
                     "textStyle": {
                       "fontWeight": "bold",
@@ -264,7 +257,7 @@
                     "value": "Not Applicable",
                     "textStyle": {
                       "fontFamily": "DIN",
-                      "fontSize": "18.6667px",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   }
@@ -303,7 +296,7 @@
                     "value": "Not Applicable",
                     "textStyle": {
                       "fontFamily": "DIN",
-                      "fontSize": "18.6667px",
+                      "fontSize": "14pt",
                       "color": "#000000"
                     }
                   }
@@ -339,7 +332,26 @@
               {
                 "textRuns": [
                   {
-                    "value": "PK sample collection (PC) records are merged with the intervention (EC) records using SUBJECTNAME, VISIT and xxTPTREF as keys and the filter conditions ECTPTNUM=0 and ECMOOD=PERFORMED. ",
+                    "value": "PK sample collection (PC) records are merged with the intervention (EC) records using SUBJECTNAME, VISIT and xxTPTREF as keys and the filter conditions ECTPTNUM=0 and ECMOOD=PERFORMED. All records are considered that meet these key criteria.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The ‘Data Collection Status’ is set by the following logic: The PK sample collection is set as done if PCSTAT is null, otherwise it is set as not done. Drug is regarded as taken if ECSTAT is not null, ECOCCUR is ‘yes’, or dose is not 0.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
@@ -564,6 +576,140 @@
                 "textRuns": [
                   {
                     "value": "Dynamic options “Toggle for Graphical View” is used to visualize the data in absolute number or in percentage ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Risk Scoring and Visualizations",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The Key Risk Indicator (KRI) Metric for this report is (# Phase I Time Window Deviation = 'Yes' + 'Missing Data') / # All PK Sample Timelines Records.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "To identify unexpected site or country behaviors relating to Key Risk Indicator values, a method for risk scoring and risk levelling is used that provides a clear stratification of sites and countries into the three risk levels Low, Medium, and High. For further details refer to ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt",
+                      "color": "#000000"
+                    }
+                  },
+                  {
+                    "value": "Good Statistical Monitoring (GSM): KRI Method",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://gilead-biostats.github.io/gsm/articles/KRIMethod.html"
+                  },
+                  {
+                    "value": ", ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "Rethinking",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://link.springer.com/content/pdf/10.1177/2168479017738981.pdf"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Clinically Based Thresholds for Risk-Based Monitoring",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://link.springer.com/content/pdf/10.1177/2168479017738981.pdf"
+                  },
+                  {
+                    "value": ", ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": "Funnel plots for comparing institutional performance ",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    },
+                    "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1970"
+                  },
+                  {
+                    "value": ".",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "For risk score calculation, we use over-dispersion adjusted z-scores with following risk threshold levels: ±2 (Medium) and ±3 (High), corresponding to 95.6% and 99.7%. Please note that when minimum denominator is 30 days exposure or 3 patients, the results can be unreliable due to the small sample size, which can be typical for small studies or studies that have been recently started.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",

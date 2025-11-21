@@ -1,0 +1,977 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "840677c087513593219d",
+  "position": {
+    "x": 0,
+    "y": 110.10752688172043,
+    "z": 1000,
+    "height": 610.44908285895008,
+    "width": 1280.8096141682479
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Study"
+                }
+              },
+              "queryRef": "LBMV.Study",
+              "nativeQueryRef": "Study"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "LBMV.country",
+              "nativeQueryRef": "country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Site_ID"
+                }
+              },
+              "queryRef": "VSMV.Site_ID",
+              "nativeQueryRef": "Site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "DMSubject"
+                }
+              },
+              "queryRef": "VSMV.DMSubject",
+              "nativeQueryRef": "Subject1",
+              "displayName": "Subject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "DomainSource"
+                }
+              },
+              "queryRef": "VSMV.DomainSource",
+              "nativeQueryRef": "Domain Source",
+              "displayName": "Domain Source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Age"
+                }
+              },
+              "queryRef": "Sum(VSMV.Age)",
+              "nativeQueryRef": "Age"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Age_Unit"
+                }
+              },
+              "queryRef": "VSMV.Age_Unit",
+              "nativeQueryRef": "Age Unit",
+              "displayName": "Age Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Visit"
+                }
+              },
+              "queryRef": "VSMV.Visit",
+              "nativeQueryRef": "Visit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Visit_number"
+                }
+              },
+              "queryRef": "Sum(VSMV.Visit_number)",
+              "nativeQueryRef": "Visit Number",
+              "displayName": "Visit Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "VS_Test"
+                }
+              },
+              "queryRef": "VSMV.VS_Test",
+              "nativeQueryRef": "Vital Sign Test",
+              "displayName": "Vital Sign Test"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Result"
+                }
+              },
+              "queryRef": "VSMV.Result",
+              "nativeQueryRef": "Result"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Unit"
+                }
+              },
+              "queryRef": "VSMV.Unit",
+              "nativeQueryRef": "Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "VSPERF"
+                }
+              },
+              "queryRef": "VSMV.VSPERF",
+              "nativeQueryRef": "Performed",
+              "displayName": "Performed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "VSMV.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Start_Date"
+                }
+              },
+              "queryRef": "VSMV.Start_Date",
+              "nativeQueryRef": "Test Date",
+              "displayName": "Test Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Completion_Status"
+                }
+              },
+              "queryRef": "LBMV.Completion_Status",
+              "nativeQueryRef": "Completion Status",
+              "displayName": "Completion Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "VSLOC"
+                }
+              },
+              "queryRef": "VSMV.VSLOC",
+              "nativeQueryRef": "Location",
+              "displayName": "Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "SUBJECT_STATUS"
+                }
+              },
+              "queryRef": "VSMV.SUBJECT_STATUS",
+              "nativeQueryRef": "Subject Status",
+              "displayName": "Subject Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "ARM"
+                }
+              },
+              "queryRef": "VSMV.ARM",
+              "nativeQueryRef": "Arm",
+              "displayName": "Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "ACTARM"
+                }
+              },
+              "queryRef": "VSMV.ACTARM",
+              "nativeQueryRef": "Actual Arm",
+              "displayName": "Actual Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "Reason Arm is Null"
+                }
+              },
+              "queryRef": "VSMV.Reason Arm is Null",
+              "nativeQueryRef": "Reason Arm is Null"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "SUBJECT_LOCKED"
+                }
+              },
+              "queryRef": "VSMV.SUBJECT_LOCKED",
+              "nativeQueryRef": "Subject Locked",
+              "displayName": "Subject Locked"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "flag_country"
+                }
+              },
+              "queryRef": "VSMV.flag_country",
+              "nativeQueryRef": "Country Risk Level",
+              "displayName": "Country Risk Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "flag"
+                }
+              },
+              "queryRef": "VSMV.flag",
+              "nativeQueryRef": "Site Risk Level1",
+              "displayName": "Site Risk Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VSMV"
+                    }
+                  },
+                  "Property": "EDC_FORMlink"
+                }
+              },
+              "queryRef": "VSMV.EDC_FORMlink",
+              "nativeQueryRef": "EDC Form Link",
+              "displayName": "EDC Form Link"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "VSMV"
+                  }
+                },
+                "Property": "DMSubject"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "107.16365632133365D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "LBMV.country"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "248.11157351450638D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VSMV.ARM"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "242.16145991097605D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VSMV.ACTARM"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listing'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter40986b10eac220c2ba8b",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Completion_Status"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter45971a3c9cad8e033300",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter0298403c459b9322b695",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Study"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter81f3c2910511a62d4693",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Site_ID"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter838f25c687013200b017",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "USUBJID"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterda93d733c02ce3896ce0",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Age"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter994d686be090470ace60",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Age_Unit"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter3caa04f0839030aa3043",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Visit"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterb91dd977bb8e7db1acd8",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Visit_number"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterc349627c7990ee3ea034",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "VS_Test"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtere5aa3c789064c084334d",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Result"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtera7cb5868ed5a6ccde226",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Unit"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter4ac8f4bc317642658066",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Start_Date"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter963d960832693e4c0b40",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "EDC_FORMlink"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterfc36786e4014ce94610b",
+        "ordinal": 14,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "VSLOC"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter24e8fe54c8a1e5b2c590",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "SUBJECTNAME"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter333b88d420c505eba6a2",
+        "ordinal": 16,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filtera217c25406a94acaee90",
+        "ordinal": 17,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "EDC_FORMlink"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter0f3b39f7ba057d7879da",
+        "ordinal": 18,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "DMSubject"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter561886ced7353ea747dd",
+        "ordinal": 19,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "SUBJECT_STATUS"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterecad8f0b4e76c818aaf7",
+        "ordinal": 20,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "ARM"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter866c64ec3b5bb0303d23",
+        "ordinal": 21,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "ACTARM"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter7f077f4c93fb3032a69e",
+        "ordinal": 22,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "SUBJECT_LOCKED"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterf79f997e4bf42820c36f",
+        "ordinal": 23,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter8f93e433714a23c4549c",
+        "ordinal": 24,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "flag_country"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter2102bc6645a25bd1afb5",
+        "ordinal": 25,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "VSPERF"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter65024043c484b40f2f15",
+        "ordinal": 26,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "DomainSource"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "d117343a34eb65acb860",
+        "ordinal": 27,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VSMV"
+              }
+            },
+            "Property": "Reason Arm is Null"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

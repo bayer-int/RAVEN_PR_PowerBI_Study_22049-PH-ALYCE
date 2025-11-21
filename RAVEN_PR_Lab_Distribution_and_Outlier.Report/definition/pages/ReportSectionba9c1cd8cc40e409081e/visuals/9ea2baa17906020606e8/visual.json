@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "9ea2baa17906020606e8",
   "position": {
     "x": 0,
@@ -7,7 +7,7 @@
     "z": 0,
     "height": 521.39152435167614,
     "width": 1280.8096141682479,
-    "tabOrder": 0
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Lab Distribution and Outlier in Unit and Ranges  (LBDOUR)",
+                    "value": "Lab Distribution and Outlier (LBDO)",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontFamily": "DIN",
@@ -39,70 +39,21 @@
               {
                 "textRuns": [
                   {
-                    "value": "The purpose of this dashboard is to show distribution of Lab results, unit and ranges for oversight to check plausibility and identify potential issues across Study (Overall), Country and Site level.​",
+                    "value": "This dashboard visualizes lab results converted to standard units and highlights outliers using IQR-based categorization. It supports plausibility checks and helps identify potential data quality issues in the LB dataset for the ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
                       "color": "#000000"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
+                  },
                   {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "User Stories:",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt",
-                      "color": "#000000"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "As a data manager I want to review the distribution of results, unit and ranges for oversight to check plausibility and identify potential issues",
+                    "value": "test, overall (at study level), at country, at site, and at visit levels. ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
                     }
                   }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "As a data manager I want to identify extreme outliers in results and ranges because these are likely entry errors or original unit errors",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "As a clinical data reviewer I want to identify sites with higher rate of extreme outliers in results because there might be systematic issue at sites",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
+                ]
               },
               {
                 "textRuns": [
@@ -154,7 +105,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "'>5 IQR' if Numeric Result (LBSTRESN) is outside 5 times IQR ",
+                    "value": "'>5 IQR' if Numeric result converted to standard unit is outside 5 times IQR ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -166,7 +117,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "'3-5 IQR' if Numeric Result (LBSTRESN) is between 3 and 5 times IQR ",
+                    "value": "'3-5 IQR' if Numeric result converted to standard unit is between 3 and 5 times IQR ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -178,7 +129,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "'1.5-3 IQR'' if Numeric Result (LBSTRESN) is between 1.5 and 3 times IQR ",
+                    "value": "'1.5-3 IQR'' if Numeric result converted to standard unit is between 1.5 and 3 times IQR ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -190,93 +141,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "'<1.5 IQR' if Numeric Result (LBSTRESN) is within 1.5 times IQR ",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "UL LL Outlier ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  },
-                  {
-                    "value": "(Categorization comparing with average Upper and Lower Limit of Normal of the lab test e.g. if Numeric Result is below 5 times Average Lower Limit of Normal LBSTRESN < Avg(LBSTNRLO) / 5)",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "<5 times Avg LL",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "5-3 times Avg LL",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "3 times Avg LL to 3 times Avg UL",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "3-5 times Avg UL",
-                    "textStyle": {
-                      "fontFamily": "DIN",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ],
-                "listType": "bullet"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ">5 times Avg UL",
+                    "value": "'<1.5 IQR' if Numeric result converted to standard unit is within 1.5 times IQR ",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "14pt"
@@ -371,6 +236,26 @@
                       "fontFamily": "DIN",
                       "fontSize": "14pt",
                       "color": "#000000"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Numerical Results :",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
+                    }
+                  },
+                  {
+                    "value": " Qualifiers (>, <,>=) if provided with numerical results are removed for the purpose of graphs visualizations and IQR calculations. However, on the Listing the original result is provided as entered in eCRF.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "14pt"
                     }
                   }
                 ],

@@ -526,30 +526,163 @@ table FOD
 
 		annotation SummarizationSetBy = User
 
+	column GUID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9c7918b0-e95d-4aca-8718-9b53ec3144e9
+		summarizeBy: none
+		sourceColumn: GUID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMAIN_SOURCE
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4b2f6cd7-ae8d-4247-960e-68eea9b90f30
+		summarizeBy: none
+		sourceColumn: DOMAIN_SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FOD = m
 		mode: directQuery
 		source = ```
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data],"/*--------------------------------------------------------------#(lf)Report Name: FOD#(lf)Purpose: The purpose of this code is to fetch data from sys_form to present in FOD Report. #(lf)Programmer: Harsh Patidar (EHNHU) #(lf)Version: 1.0#(lf)Date: 24Mar2024 #(lf)Notes: We are using WITH clause(CTE) for 1 table.#(lf)--------------------------------------------------------------*/#(lf)--Below code to fetch records present in sys_form table.#(lf)With FOD as (#(lf)#(tab)select  #(lf)#(tab)#(tab)STUDY_NAME as `Study`,#(lf)#(tab)#(tab)SUBJECT_NAME as `Subject`, -- all subjects equal to DM table   ***#(lf)#(tab)#(tab)initcap(Country) as `Country`,#(lf)#(tab)#(tab)initcap(SiteName) as `Site`,#(lf)#(tab)#(tab)concat(initcap(SITENAME), '-', initcap(COUNTRY)) AS `SiteCountry`,#(lf)#(tab)#(tab)SITE_NUMBER,#(lf)    #(tab)EVENT as `Event`,#(lf)    #(tab)FORM as `Form`,#(lf)#(tab)#(tab)FORM_GUID as `Form GUID`,#(lf)    #(tab)STATUS as `Form Status`,#(lf) #(tab)#(tab)NSUBMITS as `Number of Times Form was Submitted`,#(lf)#(tab)#(tab)ILB as `Intentionally Left Blank`,#(lf)#(tab)#(tab)ILBREAS as `Reason for Intentionally Left Blank`,#(lf)#(tab)#(tab)CREATEDT as `Datetime form created`,#(lf)#(tab)#(tab)EVENTDT as `Event Date`,#(lf)#(tab)#(tab)FIRSTSUBMITDT as `Datetime form first submitted`,#(lf)#(tab)#(tab)LASTSUBMITDT as `Datetime form last submitted`,#(lf)#(tab)#(tab)FLOOR(EDT_SUBM) as `Event to FIRST Form Submit (Days)`,#(lf)#(tab)#(tab)datediff(day,EVENTDT,LASTSUBMITDT) as `Event to LAST Form Submit (Days)`,#(tab)#(lf)#(tab)#(tab)LOCKED as `Form Locked`, #(lf)#(tab)#(tab)FORM_LASTMODIFIEDDATE as `Form Last Modified Date`,#(lf)#(tab)#(tab)FORM_DATASOURCE as `Form Data Source`,#(lf)#(tab)#(tab)SCRFAILDT as `SCRFAILDT`, -- for info page card visuals#(lf)#(tab)#(tab)ENRDDT as `ENRDDT` , -- for info page card visuals#(lf)#(tab)#(tab)ENDTRTDT as `ENDTRTDT`, -- for info page card visuals#(lf)#(tab)#(tab)SUBJECT_STATUS as `Subject Status`, #(lf)#(tab)#(tab)ARM as `Arm`,#(lf)#(tab)#(tab)ACTARM as `Actual Arm`,#(lf)#(tab)#(tab)ARMNRS as `Reason Arm is Null`,#(lf)#(tab)#(tab)SUBJECT_LOCKED as `Subject Locked`,#(lf)#(tab)#(tab)EDC_FORMlink as `EDC Form Link`#(lf)#(tab)#(tab)from "&pSchemaName&"."&"v_sys_form#(lf)#(tab) )  -- FOD end here#(lf)#(lf)--Main query start here#(lf)select FOD.*,#(lf)#(tab)#(tab)case when date_diff(MAX(osrl1.LOAD_TIMESTAMP) OVER (PARTITION BY FOD.`Study`), `Datetime form first submitted`) < 91 then 'Yes' else 'No' end as `<91 days flag`,CASE 
-							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0 AND 5 THEN '0-5 days'
-							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6 AND 10 THEN '6-10 days'
-							WHEN `Event to FIRST Form Submit (Days)` > 10 THEN '>10 days'
-						END AS `Event to FIRST Form Submit (Days) Category`,
-						CASE 
-							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0 AND 5  THEN 'A'
-							WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6 AND 10 THEN 'B'
-							WHEN `Event to FIRST Form Submit (Days)` > 10 THEN 'C'
-						END AS `Event to FIRST Form Submit (Days) Category sorting`,        
-						CASE 
-							WHEN `Event to LAST Form Submit (Days)` BETWEEN 0 AND 5 THEN '0-5 days'
-							WHEN `Event to LAST Form Submit (Days)` BETWEEN 6 AND 10 THEN '6-10 days'
-							WHEN `Event to LAST Form Submit (Days)` > 10 THEN '>10 days'
-						END AS `Event to LAST Form Submit (Days) Category`,
-						CASE 
-							WHEN `Event to LAST Form Submit (Days)` BETWEEN 0 AND 5  THEN 'A'
-							WHEN `Event to LAST Form Submit (Days)` BETWEEN 6 AND 10 THEN 'B'
-							WHEN `Event to LAST Form Submit (Days)` > 10 THEN 'C'
-						END AS `Event to LAST Form Submit (Days) Category sorting`,#(lf)#(lf) #(tab)#(tab)osrl.`numerator`,#(lf)        osrl.`denominator`,#(lf)        osrl.`group_id`,#(lf)        round(osrl.metric, 1) as `KRI Metric`,#(lf)        round(osrl.score, 1)  as `Risk Score`,#(lf)        osrl.flag as `Site Risk Level`,#(lf)        osrl.level as `level`,#(lf)        osrl1.numerator as `numerator_country`,#(lf)        osrl1.denominator as  `denominator_country`,#(lf)        osrl1.group_id as `group_id_country`,#(lf)        round(osrl1.metric, 1) as `KRI Metric country`,#(lf)        round(osrl1.score, 1) as `Risk Score Country`,#(lf)        osrl1.flag as `Country Risk Level`,#(lf)        osrl1.level  as `level_country`,#(lf)        CASE WHEN UPPER(osrl.flag) = 'HIGH' THEN 1#(lf)             WHEN UPPER(osrl.flag) = 'MEDIUM' THEN 2 #(lf)#(tab)#(tab)#(tab) WHEN UPPER(osrl.flag) = 'LOW' THEN 3 END AS `Site Risk Level sorting`, #(lf)        CASE WHEN UPPER(osrl1.flag) = 'HIGH' THEN 1#(lf)             WHEN UPPER(osrl1.flag) = 'MEDIUM' THEN 2 #(lf)#(tab)#(tab)#(tab) WHEN UPPER(osrl1.flag) = 'LOW' THEN 3 END AS `Country Risk Level sorting`#(lf)#(lf) FROM FOD#(lf)LEFT JOIN (#(lf)  SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN ( SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )#(lf)) osrl #(lf)  ON upper(FOD.SITE_NUMBER) = upper(osrl.GROUP_ID) AND osrl.level = 'Site'#(lf)  LEFT JOIN (#(lf)  SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN ( SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )#(lf)) osrl1 #(lf)  ON upper(FOD.`Country`) = upper(osrl1.GROUP_ID) AND osrl1.level = 'Country' #(lf)--Main query end here", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data],"/*Below code to fetch records present in sys_form table*/
+				With 
+				SITE_INFOS (
+				  select
+				    STUDY_NAME as `Study`,
+				    SUBJECT_NAME as `Subject`,
+				    initcap(Country) as `Country`,
+				    initcap(SiteName) as `Site`,
+				    concat(initcap(SITENAME), '-', initcap(COUNTRY)) AS `SiteCountry`,
+				    SITE_NUMBER,
+				    SCRFAILDT as `SCRFAILDT`,
+				    ENRDDT as `ENRDDT`,
+				    ENDTRTDT as `ENDTRTDT`,
+				    SUBJECT_STATUS as `Subject Status`,
+				    ARM as `Arm`,
+				    ACTARM as `Actual Arm`,
+				    ARMNRS as `Reason Arm is Null`,
+				    SUBJECT_LOCKED as `Subject Locked`,
+				    EDC_FORMlink as `EDC Form Link`, 
+				    GUID,DOMAIN_SOURCE
+				    from
+				    "&pSchemaName&"."&"v_sys_form
+				),
+				/*SITE_INFOS end here*/
+				FOD as (
+				  select
+				    STUDY_NAME as `Study`,
+				    SUBJECT_NAME as `Subject`,
+				    EVENT as `Event`,
+				    FORM as `Form`,
+				    FORM_GUID as `Form GUID`,
+				    STATUS as `Form Status`,
+				    NSUBMITS as `Number of Times Form was Submitted`,
+				    ILB as `Intentionally Left Blank`,
+				    ILBREAS as `Reason for Intentionally Left Blank`,
+				    CREATEDT as `Datetime form created`,
+				    EVENTDT as `Event Date`,
+				    FIRSTSUBMITDT as `Datetime form first submitted`,
+				    LASTSUBMITDT as `Datetime form last submitted`,
+				    FLOOR(EDT_SUBM) as `Event to FIRST Form Submit (Days)`,
+				    datediff(day, EVENTDT, LASTSUBMITDT) as `Event to LAST Form Submit (Days)`,
+				    LOCKED as `Form Locked`,
+				    FORM_LASTMODIFIEDDATE as `Form Last Modified Date`,
+				    FORM_DATASOURCE as `Form Data Source`,
+				    GUID
+				    
+				  from
+				    "&pSchemaName&"."&"v_sys_form
+				    Where (Upper(DOMAIN_SOURCE) != Upper('Not in DM') or DOMAIN_SOURCE is null)
+				)
+				/*FOD end here */
+				
+				
+				/* Main query start here */
+				select
+				    SITE_INFOS.* ,  
+				    FOD.`Event`,
+				    FOD.`Form`,
+				    FOD.`Form GUID`,
+				    FOD.`Form Status`,
+				    FOD.`Number of Times Form was Submitted`,
+				    FOD.`Intentionally Left Blank`,
+				    FOD.`Reason for Intentionally Left Blank`,
+				    FOD.`Datetime form created`,
+				    FOD.`Event Date`,
+				    FOD.`Datetime form first submitted`,
+				    FOD.`Datetime form last submitted`,
+				    FOD.`Event to FIRST Form Submit (Days)`,
+				    FOD.`Event to LAST Form Submit (Days)`,
+				    FOD.`Form Locked`,
+				    FOD.`Form Last Modified Date`,
+				    FOD.`Form Data Source`,
+				    case  when date_diff( MAX(osrl1.LOAD_TIMESTAMP) OVER (PARTITION BY FOD.`Study`),`Datetime form first submitted`) < 91 then 'Yes' else 'No' end as `<91 days flag`,
+				    CASE
+				    WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0
+				    AND 5 THEN '0-5 days'
+				    WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6
+				    AND 10 THEN '6-10 days'
+				    WHEN `Event to FIRST Form Submit (Days)` > 10 THEN '>10 days'
+				  END AS `Event to FIRST Form Submit (Days) Category`,
+				  CASE
+				    WHEN `Event to FIRST Form Submit (Days)` BETWEEN 0
+				    AND 5 THEN 'A'
+				    WHEN `Event to FIRST Form Submit (Days)` BETWEEN 6
+				    AND 10 THEN 'B'
+				    WHEN `Event to FIRST Form Submit (Days)` > 10 THEN 'C'
+				  END AS `Event to FIRST Form Submit (Days) Category sorting`,
+				  CASE
+				    WHEN `Event to LAST Form Submit (Days)` BETWEEN 0
+				    AND 5 THEN '0-5 days'
+				    WHEN `Event to LAST Form Submit (Days)` BETWEEN 6
+				    AND 10 THEN '6-10 days'
+				    WHEN `Event to LAST Form Submit (Days)` > 10 THEN '>10 days'
+				  END AS `Event to LAST Form Submit (Days) Category`,
+				  CASE
+				    WHEN `Event to LAST Form Submit (Days)` BETWEEN 0
+				    AND 5 THEN 'A'
+				    WHEN `Event to LAST Form Submit (Days)` BETWEEN 6
+				    AND 10 THEN 'B'
+				    WHEN `Event to LAST Form Submit (Days)` > 10 THEN 'C'
+				  END AS `Event to LAST Form Submit (Days) Category sorting`,
+				  osrl.`numerator`,
+				  osrl.`denominator`,
+				  osrl.`group_id`,
+				  round(osrl.metric, 1) as `KRI Metric`,
+				  round(osrl.score, 1) as `Risk Score`,
+				  osrl.flag as `Site Risk Level`,
+				  osrl.level as `level`,
+				  osrl1.numerator as `numerator_country`,
+				  osrl1.denominator as `denominator_country`,
+				  osrl1.group_id as `group_id_country`,
+				  round(osrl1.metric, 1) as `KRI Metric country`,
+				  round(osrl1.score, 1) as `Risk Score Country`,
+				  osrl1.flag as `Country Risk Level`,
+				  osrl1.level as `level_country`,
+				  CASE
+				    WHEN UPPER(osrl.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(osrl.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(osrl.flag) = 'LOW' THEN 3
+				  END AS `Site Risk Level sorting`,
+				  CASE
+				    WHEN UPPER(osrl1.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(osrl1.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(osrl1.flag) = 'LOW' THEN 3
+				  END AS `Country Risk Level sorting`
+				FROM
+				SITE_INFOS
+				LEFT JOIN FOD ON SITE_INFOS.`Study` = FOD.`Study` AND SITE_INFOS.`Subject` = FOD.`Subject` and SITE_INFOS.`GUID` = FOD.`GUID`
+				LEFT JOIN ( SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN 
+				          (SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )
+				  ) osrl ON upper(SITE_INFOS.SITE_NUMBER) = upper(osrl.GROUP_ID) AND osrl.level = 'Site'
+				LEFT JOIN ( SELECT * FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') and (GROUP_ID, LOAD_TIMESTAMP) IN 
+							( SELECT GROUP_ID, MAX(LOAD_TIMESTAMP) FROM "&pSchemaName&"."&"osrl_scores WHERE kri in ('DET') GROUP BY GROUP_ID )
+				  ) osrl1 ON upper(SITE_INFOS.`Country`) = upper(osrl1.GROUP_ID)  AND osrl1.level = 'Country' 
+				/* Main query end here */", null, [EnableFolding=true])
 				in
 				    Source
 				```

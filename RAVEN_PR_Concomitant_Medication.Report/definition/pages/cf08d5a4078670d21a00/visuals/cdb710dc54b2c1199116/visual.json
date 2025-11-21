@@ -3,11 +3,11 @@
   "name": "cdb710dc54b2c1199116",
   "position": {
     "x": 0,
-    "y": 459.95577737064883,
+    "y": 459.8608475648324,
     "z": 0,
-    "height": 260.54457009286756,
-    "width": 1277.9783940868028,
-    "tabOrder": 0
+    "height": 260.69576217583807,
+    "width": 535.96457938013918,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -23,45 +23,13 @@
                       "Entity": "CM"
                     }
                   },
-                  "Property": "Study"
+                  "Property": "Medname Limited"
                 }
               },
-              "queryRef": "CM.Study",
-              "nativeQueryRef": "Overall",
+              "queryRef": "CM.Medname Limited",
+              "nativeQueryRef": "Standardized Medication Name",
               "active": true,
-              "displayName": "Overall"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CM"
-                    }
-                  },
-                  "Property": "DM Subject"
-                }
-              },
-              "queryRef": "CM.DMSubject",
-              "nativeQueryRef": "Subject",
-              "active": false,
-              "displayName": "Subject"
-            }
-          ],
-          "fieldParameters": [
-            {
-              "parameterExpr": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Parameter"
-                    }
-                  },
-                  "Property": "Parameter"
-                }
-              },
-              "index": 0,
-              "length": 1
+              "displayName": "Standardized Medication Name"
             }
           ]
         },
@@ -95,7 +63,7 @@
                       "Entity": "CM"
                     }
                   },
-                  "Property": "#Subjects with CM"
+                  "Property": "# Subjects with CM"
                 }
               },
               "queryRef": "CM.No. of Subjects in CM",
@@ -110,57 +78,29 @@
                       "Entity": "CM"
                     }
                   },
-                  "Property": "#Subjects without CM"
+                  "Property": "All CM"
                 }
               },
-              "queryRef": "CM.No. of Subjects without Conmeds",
-              "nativeQueryRef": "# Subjects without CM",
-              "displayName": "# Subjects without CM"
+              "queryRef": "CM.All CM",
+              "nativeQueryRef": "All CM"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CM"
-                        }
-                      },
-                      "Property": "Reported Name of Drug"
+                    "SourceRef": {
+                      "Entity": "CM"
                     }
                   },
-                  "Function": 5
+                  "Property": "Ratio"
                 }
               },
-              "queryRef": "Min(CM.Drug Name)",
-              "nativeQueryRef": "# Reported Name of Drug",
-              "displayName": "# Reported Name of Drug"
+              "queryRef": "CM.CM Volume",
+              "nativeQueryRef": "CM Ratio",
+              "displayName": "CM Ratio"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Aggregation": {
-                "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "CM"
-                      }
-                    },
-                    "Property": "Reported Name of Drug"
-                  }
-                },
-                "Function": 5
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {
@@ -170,21 +110,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "146.22389201040792D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Min(CM.Drug Name)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "108.17514800596057D"
+                  "Value": "76.12855774373789D"
                 }
               }
             }
@@ -198,35 +124,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "126.10135941526195D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CM.No. of Subjects without Conmeds"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "170.80004818902484D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "CM.Study"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "96.28888886184473D"
+                  "Value": "73.68592312085502D"
                 }
               }
             }
@@ -255,13 +153,13 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "1L"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Min(CM.Drug Name)"
+            "metadata": "CM.CM Volume"
           }
         }
       ]
@@ -279,13 +177,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CM"
-                    }
-                  },
-                  "Property": "Title CM Distribution #"
+                "Literal": {
+                  "Value": "'Details'"
                 }
               }
             },
@@ -405,41 +298,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter4ab625cc172804977542",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "CM"
-                  }
-                },
-                "Property": "Reported Name of Drug"
-              }
-            },
-            "Function": 5
-          }
-        },
-        "type": "Advanced",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "Filtere00b6626740dc701ac76",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CM"
-              }
-            },
-            "Property": "#Subjects without CM"
-          }
-        },
-        "type": "Advanced",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "345cc187815097b28890",
         "field": {
           "Aggregation": {
@@ -460,36 +318,6 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "4795f82dc26e8c3cd60b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CM"
-              }
-            },
-            "Property": "DM Subject"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "8c1b765341e47945c006",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CM"
-              }
-            },
-            "Property": "Study"
-          }
-        },
-        "type": "Categorical",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "cfbc218dac291b4497ba",
         "field": {
           "Measure": {
@@ -498,30 +326,44 @@
                 "Entity": "CM"
               }
             },
-            "Property": "#Subjects with CM"
+            "Property": "# Subjects with CM"
           }
         },
         "type": "Advanced",
         "isHiddenInViewMode": true
       },
       {
-        "name": "Filter756e8a76e2b0e4c48815",
+        "name": "ab106fdd389871eb652c",
         "field": {
-          "Column": {
+          "Measure": {
             "Expression": {
               "SourceRef": {
                 "Entity": "CM"
               }
             },
-            "Property": "Country"
+            "Property": "All CM"
           }
         },
-        "type": "Categorical",
-        "howCreated": "User",
+        "type": "Advanced",
         "isHiddenInViewMode": true
       },
       {
-        "name": "Filtereee22fcc524e404c00eb",
+        "name": "cb1baf79f45b982a3933",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "Ratio"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "ca7e246aa7b215f0081a",
         "field": {
           "Column": {
             "Expression": {
@@ -529,11 +371,10 @@
                 "Entity": "CM"
               }
             },
-            "Property": "SiteCountry"
+            "Property": "Medname Limited"
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       }
     ]

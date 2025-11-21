@@ -445,20 +445,322 @@ table PC
 		dataType: double
 		sourceProviderType: double
 		lineageTag: 6415591a-75c4-42c2-a141-28c1ac990c5a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Time Difference between Scheduled and Performed PC Specimen Collection (min)
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column numerator
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3461f5de-e95e-41c6-b582-539db9e0a6dd
+		summarizeBy: none
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = User
+
+	column denominator
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e06d4de8-a66a-4ea9-8cc1-3cb7e001c28e
+		summarizeBy: none
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = User
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 73c2eae4-f60a-49c2-b140-0f24771d735f
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KRI Metric'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 7b8e9ef8-4643-4fa1-84f8-ed48b29fab1f
+		summarizeBy: none
+		sourceColumn: KRI Metric
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Score'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: ac986027-4d2d-465d-9d08-a967eb1a88ca
+		summarizeBy: none
+		sourceColumn: Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Site Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 6165450e-6cfb-4471-90aa-9aee28e687f6
+		summarizeBy: none
+		sourceColumn: Site Risk Level
+		sortByColumn: 'Site Risk Level sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: fac00e0f-97cf-4022-befd-c521c755c30c
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a280b651-c763-4a1c-8dc3-d60812278534
+		summarizeBy: none
+		sourceColumn: numerator_country
+
+		annotation SummarizationSetBy = User
+
+	column denominator_country
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b015d16c-771b-4dfb-a46d-0d9d67b597ee
+		summarizeBy: none
+		sourceColumn: denominator_country
+
+		annotation SummarizationSetBy = User
+
+	column group_id_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9f67ed91-5e6c-4611-9307-1a13c8be230c
+		summarizeBy: none
+		sourceColumn: group_id_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KRI Metric country'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 57b7f3cf-2b50-4e5d-a2a4-7f337f38ad1a
+		summarizeBy: none
+		sourceColumn: KRI Metric country
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Score Country'
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: cda4a1ba-5041-4f39-a425-e268864fcf25
+		summarizeBy: none
+		sourceColumn: Risk Score Country
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Risk Level'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: e761de41-c193-4441-9d65-33f58d0483d2
+		summarizeBy: none
+		sourceColumn: Country Risk Level
+		sortByColumn: 'Country Risk Level sorting'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: f1f9e8a9-b99e-4ebc-9ae3-19d9655d885f
+		summarizeBy: none
+		sourceColumn: level_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site Risk Level sorting'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 94a42dc8-99af-4baf-aec6-15c3395fc986
+		summarizeBy: none
+		sourceColumn: Site Risk Level sorting
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Risk Level sorting'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2cf899a4-1d15-4a6d-a043-14c070b8a235
+		summarizeBy: none
+		sourceColumn: Country Risk Level sorting
+
+		annotation SummarizationSetBy = User
+
 	partition PC = m
 		mode: directQuery
-		source =
+		source = ```
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data],"/*--------------------------------------------------------------#(lf)Report Name: PKT #(lf)Purpose: The purpose of this code is to fetch data from PC to present in PKT report.#(lf)Programmer: Harsh Patidar (EHNHU)#(lf)Version: 1.0#(lf)Date: 02June2025#(lf)Notes: We are using WITH clause(CTE) for PC view.#(lf)--------------------------------------------------------------*/#(lf)-- Below code uses PC as common table to call the result for PC information#(tab)#(lf)WITH #(lf)PC (#(lf)             SELECT #(lf)                STUDYID AS `Study` ,#(lf)                SUBJECTNAME AS `Subject` ,#(lf)                initcap(COUNTRY) AS `Country`,#(lf)                initcap(SITENAME) AS `Site`,#(lf)                concat(initcap(SITENAME), '-', initcap(COUNTRY)) AS `SiteCountry`,#(lf)                SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,#(lf)                PKEY as `PKEY`,#(lf)VISIT as `Visit Name`,#(lf)VISITNUM as `Visit Number`,#(lf)TPTREF as `Reference Time Point`,#(lf)ECTPT  as `EC Planned Time Point Name` ,#(lf)ECSTDTC as `Reference Date Time (EC Intervention Time)`,#(lf)PCTPT as `PC Planned Time Point Name`,#(lf)PCSTAT as `Completion Status`,#(lf)PCCAT as `Category`,#(lf)PCSCAT as `Sub Category`,#(lf)FORM_NAME as  `Form Name`,#(lf)FORM_LABEL as `Form Label`,#(lf)PCDOSING_DER as `PC Planned Time PRE or POST`,#(lf)PCTPT_DERM as `PC Planned Time Point in Minutes`,#(lf)PCTPT_DERH as `PC Planned Time Point in Hours`,#(lf)EXP_PCTS as `Scheduled Date Time of PC Specimen Collection`,#(lf)PCDTC as `Performed Date Time of PC Specimen Collection`,#(lf)DATE_DIFF_MIN as `Time Difference between Scheduled and Performed PC Specimen Collection (min)`,#(lf)PCEC_Status as `Data Collection Status`,#(lf)case #(lf)when PCEC_Status= 'PK not done & Drug not taken' then 'a'#(lf)when PCEC_Status= 'PK not done & Drug taken' then 'b'#(lf)when PCEC_Status= 'PK done & Drug not taken' then 'c'#(lf)when PCEC_Status= 'PK done & Drug taken' then 'd'#(lf)end as `Data Collection Status order`,#(lf)case #(lf)when PCDOSING_DER = 'PRE' and DATE_DIFF_MIN < 0 then 'PRE Sample on Time'#(lf)when PCDOSING_DER = 'PRE' and DATE_DIFF_MIN >0 then 'PRE Sample after Intervention'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN  < 0 then 'POST Sample before Intervention'#(lf)when PCDOSING_DER IN ('PRE','POST') and DATE_DIFF_MIN = 0 then 'Intervention and Sample Collection Time Equal'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN Between 1 and 15 then 'POST 1-15 MIN'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN >15 and DATE_DIFF_MIN <=30 then 'POST  >15-30 MIN'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN >30 and DATE_DIFF_MIN <=60 then 'POST  >30-60 MIN'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN >60 and DATE_DIFF_MIN <=120 then 'POST  >60-120 MIN'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN > 120 then 'POST  >120 MIN'#(lf)else 'Missing Data'#(lf)end as `Absolute Time Difference (Minutes)`,#(lf)case #(lf)when PCDOSING_DER = 'PRE' and DATE_DIFF_MIN < 0 then 'a'#(lf)when PCDOSING_DER = 'PRE' and DATE_DIFF_MIN >0 then 'b'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN  < 0 then 'c'#(lf)when PCDOSING_DER IN ('PRE','POST') and DATE_DIFF_MIN = 0 then 'd'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN Between 1 and 15 then 'e'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN >15 and DATE_DIFF_MIN <=30 then 'f'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN >30 and DATE_DIFF_MIN <=60 then 'g'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN >60 and DATE_DIFF_MIN <=120 then 'h'#(lf)when PCDOSING_DER = 'POST' and DATE_DIFF_MIN > 120 then 'i'#(lf)else  'j'#(lf)end as `Absolute Time Difference (Minutes) order`,#(lf)DATE_DIFF_PCT as `Relative Time Difference between Scheduled and Performed PC Specimen Collection (%)`,#(lf)BIN_LABEL as `Relative Time Difference (%)`,#(lf)BIN_ORDER as `Relative Time Difference (%) order`,#(lf)PlanMinTm as `Planned Date/Time (Min)`,#(lf)PlanMaxTm as `Planned Date/Time (Max)`,#(lf)Deviation_flag as `Phase I Time Window Deviation Flag`,#(lf)case #(lf)when UPPER(Deviation_flag)= 'YES' then 'a'#(lf)when UPPER(Deviation_flag)= 'NO' then 'b'#(lf)when UPPER(Deviation_flag)= 'MISSING DATA' then 'c'#(lf)end as `Phase I Time Window Deviation Flag order`,#(lf)#(lf)initcap(case  when PCTPT is not null then concat(VISIT,"", "",PCTPT) else VISIT end) as `Visit/Planned Time Point`,#(lf)#(lf)                SCRFAILDT as `SCRFAILDT`, -- for info page card visuals#(lf)                ENRDDT as `ENRDDT` , -- for info page card visuals#(lf)                ENDTRTDT as `ENDTRTDT`, -- for info page card visuals#(lf)                SUBJECT_STATUS as `Subject Status`, #(lf)                ARM as `Arm`,#(lf)                ACTARM as `Actual Arm`,#(lf)                ARMNRS as `Reason Arm is Null`,#(lf)                SUBJECT_LOCKED as `Subject Locked`,#(lf)                DOMAIN_SOURCE as `Domain Source`,#(lf)                EDC_FORMLINK as `EDC Form Link`#(lf)                FROM "&pSchemaName&"."&"v_csmm_pc_timeliness#(lf)               #(lf))/*PC end here*/#(lf)#(lf)/*Main query start here*/#(lf)SELECT * from PC#(lf)/*Main query end here*/", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "/* Below code uses PC as common table to call the result for PC information*/
+				WITH PC (
+				  SELECT
+				    STUDYID AS `Study`,
+				    SUBJECTNAME AS `Subject`,
+				    initcap(COUNTRY) AS `Country`,
+				    initcap(SITENAME) AS `Site`,
+				    concat(initcap(SITENAME), '-', initcap(COUNTRY)) AS `SiteCountry`,
+				    SDTM_BASIC_VIOLATION as `SDTM Basic Violation`,
+				    PKEY as `PKEY`,
+				    VISIT as `Visit Name`,
+				    VISITNUM as `Visit Number`,
+				    TPTREF as `Reference Time Point`,
+				    ECTPT as `EC Planned Time Point Name`,
+				    ECSTDTC as `Reference Date Time (EC Intervention Time)`,
+				    PCTPT as `PC Planned Time Point Name`,
+				    PCSTAT as `Completion Status`,
+				    PCCAT as `Category`,
+				    PCSCAT as `Sub Category`,
+				    FORM_NAME as `Form Name`,
+				    FORM_LABEL as `Form Label`,
+				    PCDOSING_DER as `PC Planned Time PRE or POST`,
+				    PCTPT_DERM as `PC Planned Time Point in Minutes`,
+				    PCTPT_DERH as `PC Planned Time Point in Hours`,
+				    EXP_PCTS as `Scheduled Date Time of PC Specimen Collection`,
+				    PCDTC as `Performed Date Time of PC Specimen Collection`,
+				    DATE_DIFF_MIN as `Time Difference between Scheduled and Performed PC Specimen Collection (min)`,
+				    PCEC_Status as `Data Collection Status`,case
+				      when PCEC_Status = 'PK not done & Drug not taken' then 'a'
+				      when PCEC_Status = 'PK not done & Drug taken' then 'b'
+				      when PCEC_Status = 'PK done & Drug not taken' then 'c'
+				      when PCEC_Status = 'PK done & Drug taken' then 'd'
+				    end as `Data Collection Status order`,case
+				      when PCDOSING_DER = 'PRE'
+				      and DATE_DIFF_MIN < 0 then 'PRE Sample on Time'
+				      when PCDOSING_DER = 'PRE'
+				      and DATE_DIFF_MIN > 0 then 'PRE Sample after Intervention'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN < 0 then 'POST Sample before Intervention'
+				      when PCDOSING_DER IN ('PRE', 'POST')
+				      and DATE_DIFF_MIN = 0 then 'Intervention and Sample Collection Time Equal'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN Between 1
+				      and 15 then 'POST 1-15 MIN'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 15
+				      and DATE_DIFF_MIN <= 30 then 'POST  >15-30 MIN'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 30
+				      and DATE_DIFF_MIN <= 60 then 'POST  >30-60 MIN'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 60
+				      and DATE_DIFF_MIN <= 120 then 'POST  >60-120 MIN'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 120 then 'POST  >120 MIN'
+				      else 'Missing Data'
+				    end as `Absolute Time Difference (Minutes)`,case
+				      when PCDOSING_DER = 'PRE'
+				      and DATE_DIFF_MIN < 0 then 'a'
+				      when PCDOSING_DER = 'PRE'
+				      and DATE_DIFF_MIN > 0 then 'b'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN < 0 then 'c'
+				      when PCDOSING_DER IN ('PRE', 'POST')
+				      and DATE_DIFF_MIN = 0 then 'd'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN Between 1
+				      and 15 then 'e'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 15
+				      and DATE_DIFF_MIN <= 30 then 'f'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 30
+				      and DATE_DIFF_MIN <= 60 then 'g'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 60
+				      and DATE_DIFF_MIN <= 120 then 'h'
+				      when PCDOSING_DER = 'POST'
+				      and DATE_DIFF_MIN > 120 then 'i'
+				      else 'j'
+				    end as `Absolute Time Difference (Minutes) order`,
+				    DATE_DIFF_PCT as `Relative Time Difference between Scheduled and Performed PC Specimen Collection (%)`,
+				    BIN_LABEL as `Relative Time Difference (%)`,
+				    BIN_ORDER as `Relative Time Difference (%) order`,
+				    PlanMinTm as `Planned Date/Time (Min)`,
+				    PlanMaxTm as `Planned Date/Time (Max)`,
+				    Deviation_flag as `Phase I Time Window Deviation Flag`,case
+				      when UPPER(Deviation_flag) = 'YES' then 'a'
+				      when UPPER(Deviation_flag) = 'NO' then 'b'
+				      when UPPER(Deviation_flag) = 'MISSING DATA' then 'c'
+				    end as `Phase I Time Window Deviation Flag order`,
+				    initcap(
+				      case
+				        when PCTPT is not null then concat(VISIT, "", "", PCTPT)
+				        else VISIT
+				      end
+				    ) as `Visit/Planned Time Point`,
+				    SCRFAILDT as `SCRFAILDT`,
+				    ENRDDT as `ENRDDT`,
+				    ENDTRTDT as `ENDTRTDT`,
+				    SUBJECT_STATUS as `Subject Status`,
+				    ARM as `Arm`,
+				    ACTARM as `Actual Arm`,
+				    ARMNRS as `Reason Arm is Null`,
+				    SUBJECT_LOCKED as `Subject Locked`,
+				    DOMAIN_SOURCE as `Domain Source`,
+				    EDC_FORMLINK as `EDC Form Link`
+				  FROM
+				    "&pSchemaName&"."&"v_csmm_pc_timeliness
+				)
+				/*PC end here*/
+				/*Main query start here*/
+				SELECT
+				  PC.*,
+				  pkt.`numerator`,
+				  pkt.`denominator`,
+				  pkt.`group_id`,
+				  round(pkt.metric, 1) as `KRI Metric`,
+				  round(pkt.score, 1) as `Risk Score`,
+				  pkt.flag as `Site Risk Level`,
+				  pkt.level as `level`,
+				  pkt1.numerator as `numerator_country`,
+				  pkt1.denominator as `denominator_country`,
+				  pkt1.group_id as `group_id_country`,
+				  round(pkt1.metric, 1) as `KRI Metric country`,
+				  round(pkt1.score, 1) as `Risk Score Country`,
+				  pkt1.flag as `Country Risk Level`,
+				  pkt1.level as `level_country`,
+				  CASE
+				    WHEN UPPER(pkt.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(pkt.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(pkt.flag) = 'LOW' THEN 3
+				  END AS `Site Risk Level sorting`,
+				  CASE
+				    WHEN UPPER(pkt1.flag) = 'HIGH' THEN 1
+				    WHEN UPPER(pkt1.flag) = 'MEDIUM' THEN 2
+				    WHEN UPPER(pkt1.flag) = 'LOW' THEN 3
+				  END AS `Country Risk Level sorting`
+				FROM PC 
+				LEFT JOIN (SELECT * FROM "&pSchemaName&"."&"gsm_scores_pkt where level = 'Site' ) pkt ON upper(PC.`Site`) = upper(pkt.GROUP_ID)
+				LEFT JOIN (SELECT * FROM "&pSchemaName&"."&"gsm_scores_pkt where level = 'Country' ) pkt1 ON upper(PC.`Country`) = upper(pkt1.GROUP_ID)
+				  /*Main query end here*/", null, [EnableFolding=true])
 				in
 				    Source
+				```
 
 	annotation PBI_ResultType = Table
 

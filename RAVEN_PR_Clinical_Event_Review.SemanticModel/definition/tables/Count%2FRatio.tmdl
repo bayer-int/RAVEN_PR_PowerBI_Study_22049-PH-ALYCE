@@ -1,0 +1,48 @@
+table Count/Ratio
+	lineageTag: dca811c5-11d3-4f15-93e1-25a7987ab074
+
+	column Count/Ratio
+		lineageTag: c1eed6b4-802c-41e1-9be3-53771ad9d6ee
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'CE Count/Ratio Order'
+
+		relatedColumnDetails
+			groupByColumn: 'CE Count/Ratio Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CE Count/Ratio Fields'
+		isHidden
+		lineageTag: 11e50953-8ffe-48fb-bf9c-b1be939fdb3a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'CE Count/Ratio Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CE Count/Ratio Order'
+		isHidden
+		formatString: 0
+		lineageTag: d25cfce3-bd93-4332-89c2-0a8d78ff414e
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = User
+
+	partition Count/Ratio = calculated
+		mode: import
+		source =
+				{
+				    ("CE Count", NAMEOF('CED'[CE Count]), 0),
+				    ("CE Ratio", NAMEOF('CED'[CE Ratio]), 1)
+				}
+
+	annotation PBI_Id = c4e7df2ae04343d8b644ca89bb841a2e
+

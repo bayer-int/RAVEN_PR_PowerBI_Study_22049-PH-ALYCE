@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "f1ab8b8ee06332d50317",
   "position": {
     "x": 0,
-    "y": 259.07653383934218,
+    "y": 331.61087595423373,
     "z": 5000,
-    "height": 123.06135357368754,
-    "width": 446.9070208728653,
-    "tabOrder": 5000
+    "height": 175.64776991183157,
+    "width": 446.69044934474408,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "barChart",
@@ -28,24 +28,7 @@
               },
               "queryRef": "LBDOUR.IQR Outlier Category",
               "nativeQueryRef": "IQR Outlier Category",
-              "active": true,
-              "displayName": "IQR Outlier Category"
-            }
-          ],
-          "fieldParameters": [
-            {
-              "parameterExpr": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IQR Outlier/UL-LL Outlier"
-                    }
-                  },
-                  "Property": "Parameter"
-                }
-              },
-              "index": 0,
-              "length": 1
+              "active": true
             }
           ]
         },
@@ -160,6 +143,26 @@
             }
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -168,13 +171,8 @@
           "properties": {
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Dynamic Title Analysis #"
+                "Literal": {
+                  "Value": "'# Results in Standard Unit per IQR Outlier Category'"
                 }
               }
             },

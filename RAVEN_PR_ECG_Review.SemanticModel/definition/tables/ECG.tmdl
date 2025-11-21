@@ -528,8 +528,8 @@ table ECG
 				        UPPER(EGCAT) AS CategoryforECG, 
 				        UPPER(EGCLSIG) AS `Clinically Significant`, 
 				        CASE 
-				            WHEN UPPER(EGCLSIG) = 'YES' THEN 'Abnormal-Clinically Significant' 
-				            WHEN UPPER(EGCLSIG) = 'NO' THEN 'Abnormal-Non Clinically Significant' 
+				            WHEN (UPPER(EGCLSIG) = 'YES' or UPPER(EGCLSIG) = 'Y') THEN 'Abnormal-Clinically Significant' 
+				            WHEN (UPPER(EGCLSIG) = 'NO'or UPPER(EGCLSIG) = 'N' ) THEN 'Abnormal-Non Clinically Significant' 
 				            ELSE NULL 
 				        END AS Clinically_Significant_Status, 
 				        UPPER(EGSCAT) AS SubcategoryforECG,

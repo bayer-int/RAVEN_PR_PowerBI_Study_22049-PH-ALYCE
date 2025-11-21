@@ -1,0 +1,164 @@
+table OSRL_GSMs
+	lineageTag: 97ebc539-92ea-4bd5-b7c6-d10bb9f25b0f
+
+	column group_id
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 2b94c819-94df-4fd2-b131-dc2c46c7b475
+		summarizeBy: none
+		sourceColumn: group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column numerator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 88301db1-3deb-48e1-bf74-be24ccc6a0fa
+		summarizeBy: sum
+		sourceColumn: numerator
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column denominator
+		dataType: double
+		sourceProviderType: double
+		lineageTag: fb6c4f40-1a01-48a1-b0e1-c9a5c82ab785
+		summarizeBy: sum
+		sourceColumn: denominator
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric
+		dataType: double
+		sourceProviderType: double
+		lineageTag: a408baab-6eb6-4e51-84b8-352f270accf9
+		summarizeBy: sum
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 2460e550-93ab-4de2-ae70-60ef2405eff7
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: cae8ef53-4a33-4021-80e6-7dd42f08b3de
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4b910ede-b6c7-427b-bd34-4bc5cdd17645
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 85fabab3-12d5-46d1-9ca6-626880dfb36c
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column kri
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: bce5ca29-227b-4fda-8517-5e2396913827
+		summarizeBy: none
+		sourceColumn: kri
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 7ec08bd0-0070-47f1-8656-513ed5a8f11c
+		summarizeBy: none
+		sourceColumn: SITE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOAD_TIMESTAMP
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: c590ec87-c4a0-45f8-80f3-fb91815bc1ff
+		summarizeBy: none
+		sourceColumn: LOAD_TIMESTAMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_kri
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 42d9bc2f-fd51-4dca-b80e-9cede8bf9aed
+		summarizeBy: none
+		sourceColumn: source_kri
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_score
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8822eb76-117a-48a9-b4e3-4271b35bc91a
+		summarizeBy: none
+		sourceColumn: Last_score
+
+		annotation SummarizationSetBy = User
+
+	column Random_value
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e0f92276-2812-4143-bd18-8da44798800a
+		summarizeBy: none
+		sourceColumn: Random_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Color
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 594ee2d7-6a08-4594-a42e-383b14d74c6e
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OSRL_GSMs = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "SELECT #(lf)    *,#(lf)    ROUND(RAND(), 2) AS Random_value  #(lf)FROM "&pSchemaName&"."&"v_kri_merged", null, [EnableFolding=true]),
+				    #"Sorted Rows" = Table.Sort(Source,{{"group_id", Order.Ascending}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Sorted Rows", each ([group_id] <> null and [group_id] <> "0"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

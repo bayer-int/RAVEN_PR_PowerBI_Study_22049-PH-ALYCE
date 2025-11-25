@@ -24,6 +24,60 @@
             }
           },
           "howCreated": 1
+        },
+        "d9243974f59519e6351e": {
+          "name": "d9243974f59519e6351e",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "q",
+                "Entity": "Query1",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "q"
+                            }
+                          },
+                          "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Non-Important'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Query1"
+                }
+              },
+              "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
+            }
+          },
+          "howCreated": 1
         }
       },
       "byExpr": [
@@ -253,21 +307,6 @@
           "howCreated": 1
         },
         {
-          "name": "d9243974f59519e6351e",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Query1"
-                }
-              },
-              "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "fa89a57a581d9a4a91d2",
           "type": "Categorical",
           "expression": {
@@ -356,6 +395,126 @@
             }
           },
           "howCreated": 1
+        },
+        {
+          "name": "de359a07536b42edcc11",
+          "type": "Advanced",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Country IMDS"
+                }
+              },
+              "Property": "score"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "d1600507a311507cd798",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Country IMDS"
+                }
+              },
+              "Property": "flag"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "937b81c96752ec723e03",
+          "type": "Advanced",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Country NonIMDS"
+                }
+              },
+              "Property": "score"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "77ac4c6fb486eaa1cf01",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Country NonIMDS"
+                }
+              },
+              "Property": "flag"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "8a66a58bdc84702c0f4c",
+          "type": "Advanced",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Site IMDS"
+                }
+              },
+              "Property": "score"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "7de9da27ff09f71492ae",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Site IMDS"
+                }
+              },
+              "Property": "flag"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "6b1a24f559e6facad890",
+          "type": "Advanced",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Site NonIMDS"
+                }
+              },
+              "Property": "score"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "bff7a3c7ff746f023021",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Site NonIMDS"
+                }
+              },
+              "Property": "flag"
+            }
+          },
+          "howCreated": 1
         }
       ]
     },
@@ -430,125 +589,6 @@
             }
           },
           "415a7cc27de2321a8425": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "5d9ceba3fa2657987f00",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Query1"
-                        }
-                      },
-                      "Property": "COUNTRY"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "6b33c876b15fdd6d1c50",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Country IMDS"
-                            }
-                          },
-                          "Property": "metric"
-                        }
-                      },
-                      "Function": 4
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "4ce45a15acd20fbbf69f",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Country IMDS"
-                            }
-                          },
-                          "Property": "score"
-                        }
-                      },
-                      "Function": 4
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "08842f8a7c359089783c",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Country IMDS"
-                            }
-                          },
-                          "Property": "flag"
-                        }
-                      },
-                      "Function": 3
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "53efacd033f46fdf6146",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Country IMDS"
-                            }
-                          },
-                          "Property": "denominator"
-                        }
-                      },
-                      "Function": 4
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "c536bbc03235143c9b48",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Country IMDS"
-                            }
-                          },
-                          "Property": "numerator"
-                        }
-                      },
-                      "Function": 4
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
             "singleVisual": {
               "visualType": "pivotTable",
               "objects": {},
@@ -677,75 +717,6 @@
             }
           },
           "d99c68d251bd7c618411": {
-            "filters": {
-              "byName": {
-                "5362990a337d663ea1b2": {
-                  "name": "5362990a337d663ea1b2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "QoR"
-                        }
-                      },
-                      "Property": "denominator_country"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "c258aa1654834b5dd6bd": {
-                  "name": "c258aa1654834b5dd6bd",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "QoR"
-                        }
-                      },
-                      "Property": "numerator_country"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "7116f03364dc34b0ce30": {
-                  "name": "7116f03364dc34b0ce30",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "QoR"
-                        }
-                      },
-                      "Property": "Country Risk Level"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "edc553fbb0b7a6c5a902": {
-                  "name": "edc553fbb0b7a6c5a902",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "QoR"
-                            }
-                          },
-                          "Property": "Country"
-                        }
-                      },
-                      "Function": 3
-                    }
-                  },
-                  "howCreated": 1
-                }
-              }
-            },
             "singleVisual": {
               "visualType": "scatterChart",
               "objects": {},

@@ -4,7 +4,7 @@
   "name": "ad820f1bfac13f7d2db8",
   "options": {
     "targetVisualNames": [
-      "ee21ba506e40833651b1"
+      "1297cb37e8da0fff1f97"
     ]
   },
   "explorationState": {
@@ -23,6 +23,60 @@
                 }
               },
               "Property": "DOMAIN_SOURCE"
+            }
+          },
+          "howCreated": 1
+        },
+        "d9243974f59519e6351e": {
+          "name": "d9243974f59519e6351e",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "q",
+                "Entity": "Query1",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "In": {
+                    "Expressions": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "q"
+                            }
+                          },
+                          "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
+                        }
+                      }
+                    ],
+                    "Values": [
+                      [
+                        {
+                          "Literal": {
+                            "Value": "'Important'"
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "Query1"
+                }
+              },
+              "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
             }
           },
           "howCreated": 1
@@ -250,21 +304,6 @@
                 }
               },
               "Property": "PDV_CTMS_ASSESSMENT_CONFIRMED"
-            }
-          },
-          "howCreated": 1
-        },
-        {
-          "name": "d9243974f59519e6351e",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "Query1"
-                }
-              },
-              "Property": "PDV_CTMS_FINAL_ASSESSMENT_SEVERITY"
             }
           },
           "howCreated": 1
@@ -542,6 +581,21 @@
           }
         },
         "visualContainers": {
+          "064c605b23476d24b05c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0c6ff7456978b9aba85b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
           "1297cb37e8da0fff1f97": {
             "singleVisual": {
               "visualType": "scatterChart",
@@ -615,18 +669,6 @@
               "display": {
                 "mode": "hidden"
               }
-            }
-          },
-          "064c605b23476d24b05c": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "deb4d3020cdbc69d6744": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
             }
           },
           "799185916fd33925ff1a": {
@@ -728,21 +770,6 @@
               "display": {
                 "mode": "hidden"
               }
-            }
-          },
-          "0c6ff7456978b9aba85b": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "b0f2253e96adca72b455": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
             }
           },
           "a611b8cadeac81def7ac": {
@@ -918,6 +945,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "b0f2253e96adca72b455": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
             }
           },
           "ba724f0847d372680337": {
@@ -1107,7 +1140,7 @@
               },
               "byExpr": [
                 {
-                  "name": "50394d797bd7c883e97b",
+                  "name": "d5ad902079563c264417",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -1127,7 +1160,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "3aa9015a544d969ad960",
+                  "name": "a43f477094365e108805",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -1188,6 +1221,12 @@
               "display": {
                 "mode": "hidden"
               }
+            }
+          },
+          "deb4d3020cdbc69d6744": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
             }
           },
           "e5d11a4b2ecf6a608b5b": {

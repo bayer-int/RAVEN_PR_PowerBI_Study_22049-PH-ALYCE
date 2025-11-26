@@ -9,6 +9,7 @@
     "filters": [
       {
         "name": "33bb8a41b2871e7bfeb4",
+        "ordinal": 0,
         "field": {
           "Column": {
             "Expression": {
@@ -61,8 +62,81 @@
         },
         "howCreated": "User",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "000d652f80622ea2c270",
+        "displayName": "Country Risk Level IMDS",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country IMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "b23cfcb583932e609a89",
+        "displayName": "Country Risk Level Non-IMDS",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Country NonIMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "9071808f64c2ac606e06",
+        "displayName": "Site Risk Level IMDS",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site IMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "aaa78ec59458b73ca56c",
+        "displayName": "Site Risk Level Non-IMDS",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Site NonIMDS"
+              }
+            },
+            "Property": "flag"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
       }
-    ]
+    ],
+    "filterSortOrder": "Custom"
   },
   "pageBinding": {
     "name": "759dc033a3996c26a8be",

@@ -22,8 +22,7 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
+        "howCreated": "User"
       },
       {
         "name": "f49da35bc80dd352ce03",
@@ -40,8 +39,7 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
+        "howCreated": "User"
       },
       {
         "name": "044d820bbe3dbb3b03b5",
@@ -58,8 +56,7 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
+        "howCreated": "User"
       },
       {
         "name": "6947d100c94266ba4700",
@@ -76,8 +73,7 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
+        "howCreated": "User"
       },
       {
         "name": "06147b6df640b6f4f230",
@@ -263,6 +259,45 @@
           }
         },
         "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "q",
+              "Entity": "Query1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "q"
+                          }
+                        },
+                        "Property": "STUDYID"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'22752'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
       },
@@ -756,45 +791,6 @@
           }
         },
         "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "s",
-              "Entity": "Site NonIMDS",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "s"
-                          }
-                        },
-                        "Property": "numerator"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2D"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
       },
@@ -863,45 +859,6 @@
           }
         },
         "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "s",
-              "Entity": "Site NonIMDS",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "s"
-                          }
-                        },
-                        "Property": "flag"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Low'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
       },
@@ -919,45 +876,6 @@
           }
         },
         "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "s",
-              "Entity": "Site NonIMDS",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "s"
-                          }
-                        },
-                        "Property": "denominator"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "0.399726D"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
         "howCreated": "Drillthrough",
         "isHiddenInViewMode": true
       }

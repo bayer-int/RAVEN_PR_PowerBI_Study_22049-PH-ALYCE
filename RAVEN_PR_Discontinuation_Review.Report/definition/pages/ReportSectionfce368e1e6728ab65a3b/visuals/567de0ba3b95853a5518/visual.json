@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "567de0ba3b95853a5518",
   "position": {
     "x": 0,
@@ -47,8 +47,8 @@
                 }
               },
               "queryRef": "Dore.Country",
-              "nativeQueryRef": "Country1",
-              "active": true,
+              "nativeQueryRef": "Country",
+              "active": false,
               "displayName": "Country"
             },
             {
@@ -64,7 +64,7 @@
               },
               "queryRef": "Dore.SUBJECT",
               "nativeQueryRef": "Subject",
-              "active": false,
+              "active": true,
               "displayName": "Subject"
             }
           ],
@@ -144,7 +144,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -1290,6 +1290,20 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dore.SUBJECT"
+          }
         }
       ],
       "columnFormatting": [
@@ -1369,7 +1383,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

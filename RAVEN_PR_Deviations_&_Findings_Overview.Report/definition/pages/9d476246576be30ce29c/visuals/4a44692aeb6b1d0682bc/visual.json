@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "4a44692aeb6b1d0682bc",
   "position": {
     "x": 0,
@@ -7,7 +7,7 @@
     "z": 15000,
     "height": 281.74573055028463,
     "width": 1279.1903858317521,
-    "tabOrder": 15000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -44,7 +44,7 @@
               },
               "queryRef": "Query1.SUBJECTNAME",
               "nativeQueryRef": "Subject",
-              "active": false,
+              "active": true,
               "displayName": "Subject"
             }
           ],
@@ -222,6 +222,54 @@
         ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Query1.STUDYID"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Query1"
+                    }
+                  },
+                  "Property": "STUDYID"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Query1.SUBJECTNAME"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'22752'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
     "objects": {
       "subTotals": [
         {
@@ -754,7 +802,7 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "26045fa8af29bdbbc139",
+        "name": "a3a217687e9da6d62da8",
         "field": {
           "Column": {
             "Expression": {
@@ -770,7 +818,7 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "1ef3f81fc38dceb52daa",
+        "name": "2e2ae098dc5fee7ee51f",
         "field": {
           "Column": {
             "Expression": {
@@ -786,7 +834,7 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "e3ee5973b1d3b034bf5e",
+        "name": "5dcb394280df6cfc1b38",
         "field": {
           "Column": {
             "Expression": {

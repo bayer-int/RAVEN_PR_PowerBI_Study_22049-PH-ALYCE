@@ -39,13 +39,12 @@
                       "Entity": "AED"
                     }
                   },
-                  "Property": "PreferredTerm"
+                  "Property": "PT"
                 }
               },
-              "queryRef": "AE.PreferredTerm",
-              "nativeQueryRef": "Preferred Term",
-              "active": false,
-              "displayName": "Preferred Term"
+              "queryRef": "AED.PT",
+              "nativeQueryRef": "PT",
+              "active": false
             },
             {
               "field": {
@@ -55,10 +54,10 @@
                       "Entity": "AED"
                     }
                   },
-                  "Property": "SUBJECT"
+                  "Property": "DM Subject"
                 }
               },
-              "queryRef": "AE.SUBJECT",
+              "queryRef": "AED.DM Subject",
               "nativeQueryRef": "Subject",
               "active": false,
               "displayName": "Subject"
@@ -239,29 +238,16 @@
           },
           {
             "queryRefs": [
-              "AE.PreferredTerm"
+              "AED.PT"
             ],
             "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "AED"
-                    }
-                  },
-                  "Property": "PreferredTerm"
-                }
-              }
-            ],
             "isPinned": true
           },
           {
             "queryRefs": [
-              "AE.SUBJECT"
+              "AED.DM Subject"
             ],
-            "isCollapsed": true,
-            "isPinned": true
+            "isCollapsed": true
           }
         ],
         "root": {}
@@ -309,20 +295,6 @@
           },
           "selector": {
             "metadata": "AE.SAE Count"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "371.65382441373214D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "AE.PreferredTerm"
           }
         },
         {
@@ -475,6 +447,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -795,6 +768,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -840,6 +814,36 @@
           }
         },
         "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "66ad571000954f1daba4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "PT"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "215dcad43b3caddd8b12",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "AED"
+              }
+            },
+            "Property": "DM Subject"
+          }
+        },
+        "type": "Categorical",
         "isHiddenInViewMode": true
       }
     ]

@@ -7,7 +7,7 @@
     "z": 0,
     "height": 621.78368121442122,
     "width": 1275.9519291587603,
-    "tabOrder": 2000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -346,6 +346,34 @@
                       "Entity": "DA"
                     }
                   },
+                  "Property": "Country Risk Level"
+                }
+              },
+              "queryRef": "DA.Country Risk Level",
+              "nativeQueryRef": "Country Risk Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DA"
+                    }
+                  },
+                  "Property": "Site Risk Level"
+                }
+              },
+              "queryRef": "DA.Site Risk Level",
+              "nativeQueryRef": "Site Risk Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DA"
+                    }
+                  },
                   "Property": "Domain Source"
                 }
               },
@@ -648,21 +676,17 @@
                                           "Entity": "DA"
                                         }
                                       },
-                                      "Property": "Visit Level Categorization"
+                                      "Property": "Categorization Number"
                                     }
                                   },
-                                  "Function": 3
+                                  "Function": 4
                                 }
                               },
                               "Right": {
                                 "Literal": {
-                                  "Value": "'>120 %'"
+                                  "Value": "4D"
                                 }
                               }
-                            },
-                            "Annotations": {
-                              "PowerBI.SQExprEvaluationKind": 1,
-                              "PowerBI.SQExprTextOperatorOption": 2
                             }
                           },
                           "Value": {
@@ -684,21 +708,17 @@
                                           "Entity": "DA"
                                         }
                                       },
-                                      "Property": "Visit Level Categorization"
+                                      "Property": "Categorization Number"
                                     }
                                   },
-                                  "Function": 3
+                                  "Function": 4
                                 }
                               },
                               "Right": {
                                 "Literal": {
-                                  "Value": "'>100-120 %'"
+                                  "Value": "3D"
                                 }
                               }
-                            },
-                            "Annotations": {
-                              "PowerBI.SQExprEvaluationKind": 1,
-                              "PowerBI.SQExprTextOperatorOption": 2
                             }
                           },
                           "Value": {
@@ -720,21 +740,17 @@
                                           "Entity": "DA"
                                         }
                                       },
-                                      "Property": "Visit Level Categorization"
+                                      "Property": "Categorization Number"
                                     }
                                   },
-                                  "Function": 3
+                                  "Function": 4
                                 }
                               },
                               "Right": {
                                 "Literal": {
-                                  "Value": "'80-100 %'"
+                                  "Value": "2D"
                                 }
                               }
-                            },
-                            "Annotations": {
-                              "PowerBI.SQExprEvaluationKind": 1,
-                              "PowerBI.SQExprTextOperatorOption": 2
                             }
                           },
                           "Value": {
@@ -756,21 +772,17 @@
                                           "Entity": "DA"
                                         }
                                       },
-                                      "Property": "Visit Level Categorization"
+                                      "Property": "Categorization Number"
                                     }
                                   },
-                                  "Function": 3
+                                  "Function": 4
                                 }
                               },
                               "Right": {
                                 "Literal": {
-                                  "Value": "'<80 %'"
+                                  "Value": "1D"
                                 }
                               }
-                            },
-                            "Annotations": {
-                              "PowerBI.SQExprEvaluationKind": 1,
-                              "PowerBI.SQExprTextOperatorOption": 2
                             }
                           },
                           "Value": {
@@ -1536,6 +1548,36 @@
               }
             },
             "Property": "Dispense Visit Name"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "68423dada87bb0e1155c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DA"
+              }
+            },
+            "Property": "Country Risk Level"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "5bc116250303be8b2c81",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DA"
+              }
+            },
+            "Property": "Site Risk Level"
           }
         },
         "type": "Categorical",

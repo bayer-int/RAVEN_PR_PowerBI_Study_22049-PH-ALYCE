@@ -44,7 +44,7 @@ table Measure
 
 	measure '# Tests' =
 			
-			VAR A = CALCULATE(DISTINCTCOUNT(ECG[SVT]))
+			VAR A = CALCULATE(COUNT(ECG[SVT]))
 			return if (ISBLANK(A),0,A)
 		formatString: 0
 		lineageTag: e93980ca-8896-4c84-b230-756f50b6c1d9
@@ -288,7 +288,7 @@ table Measure
 				in
 				    #"Removed Columns"
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 
 	annotation PBI_NavigationStepName = Navigation
 

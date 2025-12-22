@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "ab004ea8aa26bb844931",
   "position": {
     "x": 0,
@@ -30,37 +30,6 @@
               "nativeQueryRef": "Country1",
               "active": true,
               "displayName": "Country"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "SCR"
-                    }
-                  },
-                  "Property": "Country"
-                }
-              },
-              "queryRef": "SCR.Country",
-              "nativeQueryRef": "Country1",
-              "active": true,
-              "displayName": "Country"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "SCR"
-                    }
-                  },
-                  "Property": "SiteCountry"
-                }
-              },
-              "queryRef": "SCR.SiteCountry",
-              "nativeQueryRef": "SiteCountry",
-              "active": false
             },
             {
               "field": {
@@ -203,20 +172,18 @@
               "SCR.Country"
             ],
             "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "SCR.Country"
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SCR"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              }
             ],
-            "isCollapsed": true,
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "SCR.SiteCountry"
-            ],
-            "isCollapsed": true,
             "isPinned": true
           },
           {
@@ -548,6 +515,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
@@ -578,6 +546,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

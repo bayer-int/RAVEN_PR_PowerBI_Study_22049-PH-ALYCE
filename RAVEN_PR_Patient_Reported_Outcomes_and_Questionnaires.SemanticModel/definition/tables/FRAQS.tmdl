@@ -230,39 +230,12 @@ table FRAQS
 
 		annotation SummarizationSetBy = Automatic
 
-	column qscat
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: f67d1f54-62a9-468b-ac1a-8cff563f39f6
-		summarizeBy: none
-		sourceColumn: qscat
-
-		annotation SummarizationSetBy = Automatic
-
-	column visit
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: 2a910b7d-350e-4fc8-9b94-145e3cb0b508
-		summarizeBy: none
-		sourceColumn: visit
-
-		annotation SummarizationSetBy = Automatic
-
 	column SVC
 		dataType: string
 		sourceProviderType: nvarchar(65535)
 		lineageTag: ee1a5673-665c-4691-bbad-79f014b1399b
 		summarizeBy: none
 		sourceColumn: SVC
-
-		annotation SummarizationSetBy = Automatic
-
-	column subjectname1
-		dataType: string
-		sourceProviderType: nvarchar(65535)
-		lineageTag: 24647a94-a9f9-4b2b-b197-5b1ebc158f8e
-		summarizeBy: none
-		sourceColumn: subjectname1
 
 		annotation SummarizationSetBy = Automatic
 
@@ -412,6 +385,15 @@ table FRAQS
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'subject 2'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 635766b1-4ab6-4dbc-b516-70c19f3019a1
+		summarizeBy: none
+		sourceColumn: subject
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FRAQS = m
 		mode: directQuery
 		source = ```
@@ -434,81 +416,6 @@ table FRAQS
 				  from
 				    "&pSchemaName&"."&"v_csmm_qs
 				),
-				qscount as (
-				  select
-				    subjectname1 as subjectname,
-				    qscat1 as qscat,
-				    visit1 as visit,
-				    status_score,
-				    case
-				      when status_score = 'QS Results Available' then count(status_score)
-				    end as valueav,case
-				      when status_score = 'Not Done' then count(status_score)
-				    end as nd,
-				    case
-				      when status_score = 'Empty' then count(status_score)
-				    end as empty
-				  from
-				    (
-				      select
-				        subjectname1,
-				        qscat1,
-				        visit1,case
-				          when dt is not null then 'QS Results Available'
-				          when dt is null
-				          and st = 1 then 'Not Done'
-				          when dt is null
-				          and st = 0 then 'Empty'
-				          else null
-				        end as status_score
-				      from
-				        (
-				          select
-				            subjectname1,
-				            qscat1,
-				            visit1,
-				            min(qs_impute) as dt,
-				            max(qsstat1) as st
-				          from
-				            (
-				              select
-				                *,case
-				                  when qsstat is not null then 1
-				                  else 0
-				                end as qsstat1,
-				                case
-				                  when subjectname is null then """"
-				                  else subjectname
-				                end as subjectname1,case
-				                  when qscat is null then """"
-				                  else qscat
-				                end as qscat1,
-				                case
-				                  when visit is null then """"
-				                  else visit
-				                end as visit1
-				              from
-				                (
-				                  select
-				                    *
-				                  from
-				                    "&pSchemaName&"."&"v_csmm_qs
-				                  where
-				                    DOMAIN_SOURCE ='QS'
-				                )
-				            ) a
-				          group by
-				            subjectname1,
-				            qscat1,
-				            visit1
-				        ) b
-				    ) c
-				  group by
-				    subjectname1,
-				    qscat1,
-				    visit1,
-				    status_score
-				),
 				QS as (
 				  select
 				    STUDYID as Study,
@@ -518,24 +425,14 @@ table FRAQS
 				    SUBJECTNAME as Subject,
 				    VISITNUM as VISIT_NUMBER,
 				    VISIT as Visit_Name,
-				    concat(
-				      COALESCE(subjectname, ''),
-				      ' ',
-				      COALESCE(visit, ''),
-				      ' ',
-				      COALESCE(qscat, '')
-				    ) as SVC,
-				    case
-				      when subjectname is null then """"
-				      else subjectname
-				    end as subjectname1,case
-				      when qscat is null then """"
-				      else qscat
-				    end as qscat1,
-				    case
-				      when visit is null then """"
-				      else visit
-				    end as visit1,
+					status_score,
+					valueav,
+					nd,
+					empty,
+					SVC,
+					subject,
+					qscat1,
+					visit1,
 				    QSCAT as CategoryofQuestion,
 				    qstestcd as Question_Short_Name,
 				    qstest as Question_Name,
@@ -544,35 +441,10 @@ table FRAQS
 				    QSSTAT as Completionstatus,
 				    SDTM_BASIC_VIOLATION,
 				    EDC_FORMLINK as `EDC Form Link`,
-				    QSREASND as ReasonNotPerformed,(
-				      case
-				        when qsdtc_raw is not null then 'QS Results Available'
-				        when qsdtc_raw is null
-				        and QSSTAT is null then 'Empty'
-				        when qsdtc_raw is null
-				        and QSSTAT is not null then 'Not Done'
-				        else null
-				      end
-				    ) as status,(
-				      case
-				        when qsdtc is not null then 'QS Results Available'
-				        when qsdtc is null
-				        and QSSTAT is null then 'Empty'
-				        when qsdtc is null
-				        and QSSTAT is not null then 'Not Done'
-				        else null
-				      end
-				    ) as statusqsdtc123,
-				    (
-				      case
-				        when QSORRES is not null then 'QS Results Available'
-				        when QSORRES is null
-				        and QSSTAT is null then 'Empty'
-				        when QSORRES is null
-				        and QSSTAT is not null then 'Not Done'
-				        else null
-				      end
-				    ) as status_missing
+				    QSREASND as ReasonNotPerformed,
+					status,
+					statusqsdtc123,
+					status_missing
 				  from
 				    "&pSchemaName&"."&"v_csmm_qs
 				  where
@@ -592,22 +464,13 @@ table FRAQS
 					  DM.ARMNRS as `Reason Arm is Null`,
 				      DM.Subject_Status as `Subject Status`,
 				      DM.HardLockedSubjects as `Subject Locked`,DM.SCRFAILDT, 
-				        DM.ENRDDT, 
-				        DM.ENDTRTDT,
-				      status_score,
-				      qscount.valueav,
-				      qscount.empty,
-				      qscount.nd,
-				      qscount.qscat,
-				      qscount.visit,case when qs.CategoryofQuestion is not null then 'Yes' else 'No' end as `Subject with QS?`,
+				      DM.ENRDDT, 
+				      DM.ENDTRTDT,
+					  case when qs.CategoryofQuestion is not null then 'Yes' else 'No' end as `Subject with QS?`,
 				      qs.*
 				    from
 				      DM
-				      left join QS on DM.studyid = QS.Study
-				      and DM.SUBJECTNAME = QS.Subject
-				      left join qscount on qs.subjectname1 = qscount.subjectname
-				      and qs.visit1 = qscount.visit
-				      and qs.qscat1 = qscount.qscat
+				      left join QS on DM.SUBJECTNAME = QS.Subject
 				  )", null, [EnableFolding=true]),
 				    #"Renamed Columns" = Table.RenameColumns(Source,{ {"Study", "Study"}, {"Country", "Country"}, {"Domain", "Domain"}, {"Site", "Site"}, {"Subject", "Subject"},  {"VISIT_NUMBER", "VISIT_NUMBER"}, {"Visit_Name", "Visit_Name"}, {"CategoryofQuestion", "CategoryofQuestion"}, {"Question_Short_Name", "Question_Short_Name"}, {"Question_Name", "Question_Name"}, {"Date_Time_of_Finding", "Date_Time_of_Finding"},   {"Completionstatus", "Completionstatus"}, {"ReasonNotPerformed", "ReasonNotPerformed"}, {"status", "status"}})
 				in

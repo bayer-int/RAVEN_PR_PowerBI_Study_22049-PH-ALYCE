@@ -1,13 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "20469b3d200d3a184b55",
   "position": {
     "x": 0,
     "y": 131.15749525616698,
     "z": 0,
     "height": 589.39911448450346,
-    "width": 1279.1903858317521,
-    "tabOrder": 0
+    "width": 1279.1903858317521
   },
   "visual": {
     "visualType": "tableEx",
@@ -65,11 +64,12 @@
                       "Entity": "SCR"
                     }
                   },
-                  "Property": "Subject"
+                  "Property": "DM Subject"
                 }
               },
-              "queryRef": "DTH.Subject",
-              "nativeQueryRef": "Subject"
+              "queryRef": "SCR.DM Subject",
+              "nativeQueryRef": "Subject",
+              "displayName": "Subject"
             },
             {
               "field": {
@@ -296,23 +296,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "SCR"
-                  }
-                },
-                "Property": "Subject"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -322,7 +305,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "93.07135063785658D"
+                  "Value": "161.03326112430054D"
                 }
               }
             }
@@ -364,20 +347,6 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "103.84957732261394D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DTH.Subject"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
                   "Value": "92.66919671094244D"
                 }
               }
@@ -385,6 +354,20 @@
           },
           "selector": {
             "metadata": "DTH.EPOCH"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123.719165085389D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "SCR.DM Subject"
           }
         }
       ],
@@ -533,6 +516,7 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {

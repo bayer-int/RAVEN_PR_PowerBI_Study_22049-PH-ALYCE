@@ -1,15 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
-  "displayName": "Bookmark 2",
+  "displayName": "Bookmark SO%",
   "name": "ed30a9f225d9ee9ccb79",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "fbed2aac71d533a8c5e1",
       "1b439d90a522c5563202",
       "56068e977e991e4c3eac",
-      "2eee5b800d005d01d2ae",
+      "25e18aea3aebe709b2e0",
       "db7d5680bd5da9c40154",
-      "25e18aea3aebe709b2e0"
+      "2eee5b800d005d01d2ae"
     ],
     "suppressData": true
   },
@@ -64,6 +65,21 @@
           "howCreated": 1
         },
         {
+          "name": "997de067b310077cd87c",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "LBDOUR"
+                }
+              },
+              "Property": "Reason Arm is Null"
+            }
+          },
+          "howCreated": 1
+        },
+        {
           "name": "c41d6b85f098602fbf2d",
           "type": "Categorical",
           "expression": {
@@ -109,7 +125,7 @@
           "howCreated": 1
         },
         {
-          "name": "82706b42c7e5e0cdf6be",
+          "name": "7d1967f220973b2d3901",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -118,7 +134,7 @@
                   "Entity": "LBDOUR"
                 }
               },
-              "Property": "DM Subject"
+              "Property": "Subject"
             }
           },
           "howCreated": 1
@@ -169,36 +185,6 @@
           "howCreated": 1
         },
         {
-          "name": "31a83039bd7d76106449",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "LBDOUR"
-                }
-              },
-              "Property": "NTIMES"
-            }
-          },
-          "howCreated": 1
-        },
-        {
-          "name": "b37882d317a9a1270d08",
-          "type": "Categorical",
-          "expression": {
-            "Column": {
-              "Expression": {
-                "SourceRef": {
-                  "Entity": "LBDOUR"
-                }
-              },
-              "Property": "Upper Limit Outlier Category"
-            }
-          },
-          "howCreated": 1
-        },
-        {
           "name": "Filter98a10a98d779780c9642",
           "type": "Categorical",
           "expression": {
@@ -209,6 +195,36 @@
                 }
               },
               "Property": "lborresu"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "df5090a414238dc16c00",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "LBDOUR"
+                }
+              },
+              "Property": "Original Unit Missing?"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "2b05e825695b95eb4a78",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "LBDOUR"
+                }
+              },
+              "Property": "Original Result is Zero?"
             }
           },
           "howCreated": 1
@@ -289,7 +305,7 @@
           "howCreated": 1
         },
         {
-          "name": "Filter47f55270ea9b726db800",
+          "name": "f2aa6a0288e21d0dc649",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -298,13 +314,13 @@
                   "Entity": "LBDOUR"
                 }
               },
-              "Property": "Score"
+              "Property": "Ranges Missing?"
             }
           },
           "howCreated": 1
         },
         {
-          "name": "e00a01a122e9aa5cfc34",
+          "name": "3d22b5b5997d0730bdc0",
           "type": "Categorical",
           "expression": {
             "Column": {
@@ -313,7 +329,37 @@
                   "Entity": "LBDOUR"
                 }
               },
-              "Property": "Reported Test Type"
+              "Property": "IQR Outlier Category"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "0937e760ce91ac95d081",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "LBDOUR"
+                }
+              },
+              "Property": "Clinically Significant, Collected"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "6099b7219d7060ddbb05",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "LBDOUR"
+                }
+              },
+              "Property": "Standard Toxicity Grade"
             }
           },
           "howCreated": 1
@@ -421,58 +467,66 @@
                 }
               },
               "howCreated": 1
+            },
+            "b98c117ed4a0506bd073": {
+              "name": "b98c117ed4a0506bd073",
+              "type": "Advanced",
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "l",
+                    "Entity": "LBDOUR",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Not": {
+                        "Expression": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "l"
+                                  }
+                                },
+                                "Property": "LBSTRESC"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "LBSTRESC"
+                }
+              },
+              "howCreated": 1
             }
           }
         },
         "visualContainers": {
-          "56068e977e991e4c3eac": {
+          "1b439d90a522c5563202": {
             "filters": {
               "byName": {
-                "Filterc10b1a1b65c33dcc18e2": {
-                  "name": "Filterc10b1a1b65c33dcc18e2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Extreme Outlier"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "Filter4ed991377612916d0890": {
-                  "name": "Filter4ed991377612916d0890",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Majority"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "Filter5d282630b0e63066ecec": {
-                  "name": "Filter5d282630b0e63066ecec",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Outlier"
-                    }
-                  },
-                  "howCreated": 1
-                },
                 "Filter34da755a18683095bab2": {
                   "name": "Filter34da755a18683095bab2",
                   "type": "Advanced",
@@ -487,6 +541,147 @@
                     }
                   },
                   "howCreated": 1
+                },
+                "d75d8bf57c13c0ea9723": {
+                  "name": "d75d8bf57c13c0ea9723",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "LBDOUR"
+                                }
+                              },
+                              "Property": "LBSTRESN"
+                            }
+                          },
+                          "Function": 5
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "LBDOUR"
+                                    }
+                                  },
+                                  "Property": "LBSTRESN"
+                                }
+                              },
+                              "Function": 5
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Rows"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "8220ae2d22a080dcde63": {
+                  "name": "8220ae2d22a080dcde63",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "62aaaf2679444b6bbddc": {
+                  "name": "62aaaf2679444b6bbddc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Country_Site_Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filter3dad808801dc4ed7d866": {
+                  "name": "Filter3dad808801dc4ed7d866",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "92c428dfd2210d3cc600": {
+                  "name": "92c428dfd2210d3cc600",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Site"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "7ea98eb05a6cd4188c50": {
+                  "name": "7ea98eb05a6cd4188c50",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "UL LL Outlier Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "a0873e353d9551be5ce0": {
+                  "name": "a0873e353d9551be5ce0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Visit"
+                    }
+                  },
+                  "howCreated": 1
                 }
               }
             },
@@ -494,18 +689,6 @@
               "visualType": "pivotTable",
               "objects": {},
               "activeProjections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Study"
-                    }
-                  }
-                ],
                 "Columns": [
                   {
                     "Column": {
@@ -514,24 +697,24 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Score"
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "test_edcs"
                     }
                   }
                 ]
               },
               "projections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Study"
-                    }
-                  }
-                ],
                 "Columns": [
                   {
                     "Column": {
@@ -540,7 +723,41 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Score"
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "test_edcs"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Subject"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "% LBSTRESN"
                     }
                   }
                 ]
@@ -561,34 +778,15 @@
                     "index": 0,
                     "length": 1
                   }
-                ],
-                "Columns": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Score/Upper Limit Outlier Category"
-                          }
-                        },
-                        "Property": "Parameter"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
                 ]
-              },
-              "display": {
-                "mode": "hidden"
               }
             }
           },
           "25e18aea3aebe709b2e0": {
             "filters": {
               "byName": {
-                "Filter5dddf7f2e500eacdba51": {
-                  "name": "Filter5dddf7f2e500eacdba51",
+                "Filterd65daea25fd5189a0ed4": {
+                  "name": "Filterd65daea25fd5189a0ed4",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -599,27 +797,7 @@
                               "Entity": "LBDOUR"
                             }
                           },
-                          "Property": "Score"
-                        }
-                      },
-                      "Function": 3
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "Filter8d773aabdd270260cc54": {
-                  "name": "Filter8d773aabdd270260cc54",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "LBDOUR"
-                            }
-                          },
-                          "Property": "Score"
+                          "Property": "LBSTRESN"
                         }
                       },
                       "Function": 5
@@ -627,22 +805,107 @@
                   },
                   "howCreated": 1
                 },
-                "00291421f6a97af41a04": {
-                  "name": "00291421f6a97af41a04",
-                  "type": "Advanced",
+                "dadde35c734503203e84": {
+                  "name": "dadde35c734503203e84",
+                  "type": "Categorical",
                   "expression": {
-                    "Aggregation": {
+                    "Column": {
                       "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "LBDOUR"
-                            }
-                          },
-                          "Property": "Score_Sorting"
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
                         }
                       },
-                      "Function": 4
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "fec54434ec76849be1e5": {
+                  "name": "fec54434ec76849be1e5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Country_Site_Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filterc89288fdfded978085dd": {
+                  "name": "Filterc89288fdfded978085dd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "0b6b5ac221750bd7bbcc": {
+                  "name": "0b6b5ac221750bd7bbcc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Site"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "fff914bfbc848eb08730": {
+                  "name": "fff914bfbc848eb08730",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Subject"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "379e7cddd630bec7c8a0": {
+                  "name": "379e7cddd630bec7c8a0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "UL LL Outlier Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "354112c2bc6007b29e25": {
+                  "name": "354112c2bc6007b29e25",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Visit"
                     }
                   },
                   "howCreated": 1
@@ -664,7 +927,7 @@
                               "Entity": "LBDOUR"
                             }
                           },
-                          "Property": "LBSTRESN"
+                          "Property": "LBSTRESN_OUTLIERS"
                         }
                       },
                       "Function": 5
@@ -681,7 +944,7 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Study"
+                      "Property": "test_edcs"
                     }
                   }
                 ]
@@ -695,7 +958,7 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Study"
+                      "Property": "test_edcs"
                     }
                   }
                 ],
@@ -707,7 +970,24 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Score"
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "LBDOUR"
+                            }
+                          },
+                          "Property": "LBSTRESN_OUTLIERS"
+                        }
+                      },
+                      "Function": 5
                     }
                   }
                 ]
@@ -723,22 +1003,6 @@
                           }
                         },
                         "Property": "Navigation"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ],
-                "Series": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Score/Upper Limit Outlier Category"
-                          }
-                        },
-                        "Property": "Parameter"
                       }
                     },
                     "index": 0,
@@ -789,7 +1053,7 @@
                                       [
                                         {
                                           "Literal": {
-                                            "Value": "'''LBDOUR''[Study]'"
+                                            "Value": "'''LBDOUR''[test_edcs]'"
                                           }
                                         }
                                       ]
@@ -863,24 +1127,15 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "'''LBDOUR''[Study]'"
+                            "Value": "'''LBDOUR''[test_edcs]'"
                           }
                         }
                       }
                     }
                   },
-                  "displayName": "Overall"
+                  "displayName": "Test"
                 }
               ]
-            }
-          },
-          "db7d5680bd5da9c40154": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
             }
           },
           "2eee5b800d005d01d2ae": {
@@ -895,10 +1150,239 @@
               "objects": {}
             }
           },
-          "c073f0ff127315a8e941": {
+          "56068e977e991e4c3eac": {
+            "filters": {
+              "byName": {
+                "Filter34da755a18683095bab2": {
+                  "name": "Filter34da755a18683095bab2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# Total"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "164f1db0b31990434907": {
+                  "name": "164f1db0b31990434907",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Country"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "4c39dd6b6bb28290d535": {
+                  "name": "4c39dd6b6bb28290d535",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Country_Site_Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "Filter3dad808801dc4ed7d866": {
+                  "name": "Filter3dad808801dc4ed7d866",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "2c83f2d82336be51105a": {
+                  "name": "2c83f2d82336be51105a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Site"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "c43a046d7e045230bdd1": {
+                  "name": "c43a046d7e045230bdd1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "UL LL Outlier Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "a0873e353d9551be5ce0": {
+                  "name": "a0873e353d9551be5ce0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Visit"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              }
+            },
             "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "LBDOUR"
+                            }
+                          },
+                          "Property": "LBSTRESN"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "test_edcs"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "test_edcs"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Subject"
+                    }
+                  }
+                ],
+                "Values": [
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "LBDOUR"
+                            }
+                          },
+                          "Property": "LBSTRESN"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Rows": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Navigation"
+                          }
+                        },
+                        "Property": "Navigation"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
             }
           },
           "6654b2af61066cbd05aa": {
@@ -925,221 +1409,155 @@
               }
             }
           },
-          "1b439d90a522c5563202": {
-            "filters": {
-              "byName": {
-                "Filterc10b1a1b65c33dcc18e2": {
-                  "name": "Filterc10b1a1b65c33dcc18e2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Extreme Outlier"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "Filter4ed991377612916d0890": {
-                  "name": "Filter4ed991377612916d0890",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Majority"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "Filter5d282630b0e63066ecec": {
-                  "name": "Filter5d282630b0e63066ecec",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Outlier"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                "Filter34da755a18683095bab2": {
-                  "name": "Filter34da755a18683095bab2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "# Total"
-                    }
-                  },
-                  "howCreated": 1
-                }
-              }
-            },
+          "c073f0ff127315a8e941": {
             "singleVisual": {
-              "visualType": "pivotTable",
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "db7d5680bd5da9c40154": {
+            "singleVisual": {
+              "visualType": "actionButton",
               "objects": {},
-              "activeProjections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Study"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Score"
-                    }
-                  }
-                ]
-              },
-              "projections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Study"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "LBDOUR"
-                        }
-                      },
-                      "Property": "Score"
-                    }
-                  }
-                ]
-              },
-              "parameters": {
-                "Rows": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Navigation"
-                          }
-                        },
-                        "Property": "Navigation"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ],
-                "Columns": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Score/Upper Limit Outlier Category"
-                          }
-                        },
-                        "Property": "Parameter"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ]
+              "display": {
+                "mode": "hidden"
               }
             }
           },
           "fbed2aac71d533a8c5e1": {
             "filters": {
               "byName": {
-                "Filter5dddf7f2e500eacdba51": {
-                  "name": "Filter5dddf7f2e500eacdba51",
+                "523fed953903d04994a1": {
+                  "name": "523fed953903d04994a1",
                   "type": "Advanced",
                   "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
                           "Expression": {
-                            "SourceRef": {
-                              "Entity": "LBDOUR"
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "LBDOUR"
+                                }
+                              },
+                              "Property": "LBSTRESN"
                             }
                           },
-                          "Property": "Score"
+                          "Function": 5
                         }
                       },
-                      "Function": 3
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "LBDOUR"
+                                    }
+                                  },
+                                  "Property": "LBSTRESN"
+                                }
+                              },
+                              "Function": 5
+                            }
+                          },
+                          "Scope": []
+                        }
+                      },
+                      "Operator": 3
                     }
                   },
                   "howCreated": 1
                 },
-                "Filter8d773aabdd270260cc54": {
-                  "name": "Filter8d773aabdd270260cc54",
-                  "type": "Advanced",
+                "9c6b6ce04ed2ac65209c": {
+                  "name": "9c6b6ce04ed2ac65209c",
+                  "type": "Categorical",
                   "expression": {
-                    "Aggregation": {
+                    "Column": {
                       "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "LBDOUR"
-                            }
-                          },
-                          "Property": "Score"
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
                         }
                       },
-                      "Function": 5
+                      "Property": "Country"
                     }
                   },
                   "howCreated": 1
                 },
-                "00291421f6a97af41a04": {
-                  "name": "00291421f6a97af41a04",
-                  "type": "Advanced",
+                "7875504f50026ad03065": {
+                  "name": "7875504f50026ad03065",
+                  "type": "Categorical",
                   "expression": {
-                    "Aggregation": {
+                    "Column": {
                       "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "LBDOUR"
-                            }
-                          },
-                          "Property": "Score_Sorting"
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
                         }
                       },
-                      "Function": 4
+                      "Property": "Country_Site_Name"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "07df88695d1dbecbb609": {
+                  "name": "07df88695d1dbecbb609",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Study"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "1882f95bc3e5020a50d1": {
+                  "name": "1882f95bc3e5020a50d1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Site"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "96ecdc2481dda70409e8": {
+                  "name": "96ecdc2481dda70409e8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "UL LL Outlier Category"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                "ff1d48d10307c0c348aa": {
+                  "name": "ff1d48d10307c0c348aa",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Visit"
                     }
                   },
                   "howCreated": 1
@@ -1161,7 +1579,7 @@
                               "Entity": "LBDOUR"
                             }
                           },
-                          "Property": "LBSTRESN"
+                          "Property": "LBSTRESN_OUTLIERS"
                         }
                       },
                       "Function": 5
@@ -1178,7 +1596,7 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Study"
+                      "Property": "test_edcs"
                     }
                   }
                 ]
@@ -1192,7 +1610,17 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Study"
+                      "Property": "test_edcs"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "LBDOUR"
+                        }
+                      },
+                      "Property": "Subject"
                     }
                   }
                 ],
@@ -1204,7 +1632,56 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "Score"
+                      "Property": "IQR Outlier Category"
+                    }
+                  }
+                ],
+                "Tooltips": [
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "LBDOUR"
+                            }
+                          },
+                          "Property": "LBSTRESN_OUTLIERS"
+                        }
+                      },
+                      "Function": 5
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Significant Outliers (3-5 IQR + > 5 IQR)"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "# Total"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "% LBSTRESN_outliers"
                     }
                   }
                 ]
@@ -1220,22 +1697,6 @@
                           }
                         },
                         "Property": "Navigation"
-                      }
-                    },
-                    "index": 0,
-                    "length": 1
-                  }
-                ],
-                "Series": [
-                  {
-                    "expr": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Score/Upper Limit Outlier Category"
-                          }
-                        },
-                        "Property": "Parameter"
                       }
                     },
                     "index": 0,

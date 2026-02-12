@@ -6,14 +6,6 @@ expression pServerHostName = "adb-8048209078799335.15.azuredatabricks.net" meta 
 
 	annotation PBI_NavigationStepName = Navigation
 
-/// Select Study Number
-expression pStudyno = "22752" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: c1d4157c-2d1c-4611-ad7d-9ed59515fd44
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Text
-
 /// Select HTTPPath
 expression pHTTPPath = "/sql/1.0/warehouses/c2c15f5ba78e7126" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: a7d79630-1bf8-486e-8a97-8bb1d60fd70f
@@ -33,6 +25,14 @@ expression pSchemaName = "gold_csmm_testdata_template" meta [IsParameterQuery=tr
 /// Select Catalog Name
 expression pCatalog = "catalog_alyce_pr_dev_silver" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 79b41a92-91c7-4a86-9287-ae00fd31fff7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// Select Study Number
+expression pStudyno = "22752" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c1d4157c-2d1c-4611-ad7d-9ed59515fd44
 
 	annotation PBI_NavigationStepName = Navigation
 

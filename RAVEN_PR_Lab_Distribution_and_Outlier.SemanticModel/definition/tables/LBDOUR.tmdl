@@ -2,16 +2,13 @@ table LBDOUR
 	lineageTag: f46bb45b-c9fb-4aac-b04c-6d92ce53e029
 
 	column lborres
-		dataType: double
-		formatString: 0.0
+		dataType: string
 		sourceProviderType: nvarchar(65535)
 		lineageTag: 90f7b0db-341d-4943-830f-e70ab5d50be7
 		summarizeBy: none
 		sourceColumn: lborres
 
-		changedProperty = DataType
-
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 	column lborresu
 		dataType: string
@@ -190,6 +187,9 @@ table LBDOUR
 		lineageTag: 63ae63de-36ac-4305-836e-e43d57edc19f
 		summarizeBy: none
 		sourceColumn: Visit
+		sortByColumn: 'Visit Number'
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -723,13 +723,77 @@ table LBDOUR
 	column lbseq
 		dataType: double
 		sourceProviderType: double
-		lineageTag: 94758e71-e502-46b9-b87d-38ecb2ca39d7
+		lineageTag: 68e60418-dc29-4243-8d82-2943bbfc995a
 		summarizeBy: sum
 		sourceColumn: lbseq
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LBSTRESC_PREG
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 83c6378a-e22f-4b6b-86e2-39e320d87778
+		summarizeBy: none
+		sourceColumn: LBSTRESC_PREG
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 779a77b6-46d3-42f8-aac0-dea7b401a3b1
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overall Result'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: d47494e9-929c-4b06-8c53-c7c6e09cab2a
+		summarizeBy: none
+		sourceColumn: Overall Result
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBSTRESN_OUTLIERS
+		dataType: double
+		formatString: 0.0
+		sourceProviderType: double
+		lineageTag: 8cd48c71-0b6f-4261-858f-15f8a8261492
+		summarizeBy: none
+		sourceColumn: LBSTRESN_OUTLIERS
+
+		annotation SummarizationSetBy = User
+
+	column 'Ranges Missing?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 28f94be3-7c71-46be-b72a-4008bc81910a
+		summarizeBy: none
+		sourceColumn: Ranges Missing?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Original Result is Zero?'
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 361e3d1c-3486-4e35-ab36-0a6a8b7eec6d
+		summarizeBy: none
+		sourceColumn: Original Result is Zero?
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBRTYP
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c2b088ab-bc88-47ce-bb7b-b68e50fc4828
+		summarizeBy: none
+		sourceColumn: LBRTYP
+
+		annotation SummarizationSetBy = Automatic
 
 	partition LBDOUR = m
 		mode: directQuery
@@ -748,7 +812,13 @@ table LBDOUR
 				      WHEN lborres IS NOT NULL
 				      AND lborresu IS NULL THEN 'Yes'
 				      else 'No'
-				    end as `Original Unit Missing?`
+				    end as `Original Unit Missing?`,
+				        CASE WHEN LBORRES IS NOT NULL AND UPPER(LBRTYP) = 'N' AND (LBORNRLO IS NULL OR LBORNRHI IS NULL OR LBSTNRLO IS NULL OR LBSTNRHI IS NULL) THEN 'Yes'
+				        else 'No'
+				        end as `Ranges Missing?`,
+				        CASE WHEN LBORRES = 0.0 THEN 'Yes'
+				        else 'No'
+				        end as `Original Result is Zero?`
 				  from
 				    (
 				      select
@@ -770,6 +840,7 @@ table LBDOUR
 				        lb.ENDTRTDT,
 				        lb.STUDYID as `Study`,
 				        lb.SUBJECTNAME as `Subject`,
+						lb.sex as `Sex`,
 				        lb.lbtest as `Lab Test`,
 				        lb.LBTESTCD,
 				        concat(lb.lbtest, concat(' (', concat(lb.lbedcs, ')'))) as test_edcs,
@@ -805,7 +876,10 @@ table LBDOUR
 				        Q1 -(Q3 - Q1) * 5 as `IQR * 5`,
 				        Q3 +(Q3 - Q1) * 5 AS `IQR * 5 Upper`,
 				        lb.LBSTRES_D AS `Results in Std Format_Derived (No Qualifiers)`,
-						lb.lbseq
+						lb.lbseq,
+				    lb.LBRTYP,
+						CASE WHEN OUTLIER_CATEGORY IN ('3-5 IQR', '>5 IQR') THEN LBSTRESN
+				        END AS LBSTRESN_OUTLIERS
 				      from
 				        "&pSchemaName&"."&"v_csmm_lb lb
 				    ) lb
@@ -834,6 +908,14 @@ table LBDOUR
 				    when lBSTRESC IS NOT NULL then 'Yes'
 				    else 'No'
 				  end as `Subject with LB?`,
+				  case 
+				  when UPPER(lbstresc) = 'POSITIVE' THEN 'P'
+				  when UPPER(lbstresc) = 'NEGATIVE' THEN 'N'
+				  END AS LBSTRESC_PREG,
+				  case when `Subject`
+				   in (SELECT DISTINCT `Subject`FROM LB WHERE UPPER(`Sex`) = 'FEMALE' AND UPPER(LBTESTCD) = 'HCG' AND UPPER(lbstresc) = 'POSITIVE')
+				  THEN 'Positive' ELSE 'Negative'
+				  END AS `Overall Result`,
 				  GSM_SITE.Group_ID as `Site GroupID`,
 				  GSM_COUNTRY.Group_ID as `Country GroupID`,
 				  GSM_SITE.numerator as `Site Total Extreme Outliers`,

@@ -1,77 +1,14 @@
 table Measure
 	lineageTag: cea4a358-08cb-406d-9980-62b48a91a6a0
 
-	measure '# Extreme Outlier' = ```
-			
-			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Extreme Outlier"}))
-			 var b = IF(ISBLANK(a),0,a)
-			RETURN a
-			
-			```
-		formatString: 0
-		lineageTag: de31b11a-1c45-4bfd-9d4e-5b86f45bdbe0
-
-	measure '# Majority' = ```
-			
-			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Majority"}))
-			 var b = IF(ISBLANK(a),0,a)
-			RETURN a
-			```
-		formatString: 0
-		lineageTag: 108286f9-6b36-4d3c-abe6-092ce23fc3b4
-
-	measure '# Outlier' = ```
-			
-			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Outlier"}))
-			 var b = IF(ISBLANK(a),0,a)
-			RETURN a
-			```
-		formatString: 0
-		lineageTag: 84c2463f-dd7d-4b25-93a0-b1b452906650
-
 	measure '# Total' = ```
 			
-			 var a = COUNT(LBDOUR[LBSTRESN])
+			 var a = CALCULATE(COUNT(LBDOUR[LBSTRESN]),ALLEXCEPT(LBDOUR,LBDOUR[Study],LBDOUR[Country],LBDOUR[Country_Site_Name],LBDOUR[test_edcs],LBDOUR[Visit]))
 			 var b = IF(ISBLANK(a),0,a)
 			RETURN a
 			```
 		formatString: 0
 		lineageTag: f928571a-de03-4b0f-a59d-c0d73b700fdc
-
-	measure '% Extreme Outlier' = ```
-			
-			var a = CALCULATE(COUNT(LBDOUR[IQR Outlier Category]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Extreme Outlier"}))
-			var num = IF(ISBLANK(a),0,a)
-			var den=COUNT(LBDOUR[IQR Outlier Category])
-			var Res = IF(ISBLANK(den),0,((num*100)/den))
-			return Res 
-			```
-		lineageTag: 2b1322b3-9d38-41fe-95b5-a0b10587a665
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure '% Majority' = ```
-			
-			var a = CALCULATE(COUNT(LBDOUR[IQR Outlier Category]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Majority"}))
-			var num = IF(ISBLANK(a),0,a)
-			var den=COUNT(LBDOUR[IQR Outlier Category])
-			var Res = IF(ISBLANK(den),0,((num*100)/den))
-			return Res 
-			```
-		lineageTag: 1e4af6b3-2bf8-4584-8362-96e6320b6b34
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure '% Outlier' = ```
-			
-			var a = CALCULATE(COUNT(LBDOUR[IQR Outlier Category]),KEEPFILTERS(LBDOUR[IQR Outlier Category] IN{"Outlier"}))
-			var num = IF(ISBLANK(a),0,a)
-			var den=COUNT(LBDOUR[IQR Outlier Category])
-			var Res = IF(ISBLANK(den),0,((num*100)/den))
-			return Res 
-			```
-		formatString: 0.0
-		lineageTag: 56c2e928-6ba7-4872-906f-1c1f43e691f6
 
 	measure '# Subjects Enrolled' =
 			
@@ -94,15 +31,37 @@ table Measure
 		formatString: 0
 		lineageTag: 5f2e3bf8-0fb4-43c9-aa79-186f97b6fc9c
 
-	measure 'Row ID' = ROWNUMBER(ORDERBY('LBDOUR'[Subject],DESC))
-		formatString: 0
-		lineageTag: f3d79ad8-cc14-4e62-93ba-ae85d57d2871
+	measure '% LBSTRESN' =
+			
+			DIVIDE (COUNT(LBDOUR[LBSTRESN]),[# Total])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d2d29a7e-4e97-4e8d-afc4-fedb7d76e2b6
 
-	measure 'Standard Unit Count' =
-			VAR A = CALCULATE(COUNT(LBDOUR[LBSTRESN]),LBDOUR[LBSTRESN]<>BLANK())
-			RETURN IF(A=0,0,A)
+	measure '% LBSTRESN_outliers' =
+			
+			DIVIDE (COUNT(LBDOUR[LBSTRESN_OUTLIERS]),[# Total])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8a7866d0-202b-4108-80d4-826df51c6bed
+
+	measure 'Significant Outliers (3-5 IQR + > 5 IQR)' = ```
+			var a = CALCULATE(
+			        COUNT(LBDOUR[LBSTRESN_OUTLIERS]),
+			        ALLEXCEPT(
+			            LBDOUR,
+			            LBDOUR[Study],
+			            LBDOUR[Country],
+			            LBDOUR[Country Site Name],
+			            LBDOUR[Visit],
+			            LBDOUR[test_edcs],
+			            LBDOUR[Subject])
+			        ,
+			        REMOVEFILTERS(LBDOUR[IQR Outlier Category]))  // Remove filter from IQR Outlier Category
+			    
+			 var b = IF(ISBLANK(a),0,a)
+			RETURN a
+			```
 		formatString: 0
-		lineageTag: e150d19f-64e6-41f5-b77e-f2842b33f208
+		lineageTag: 27a07cfd-39c4-4340-98e2-9402645f443c
 
 	partition Measure = m
 		mode: import

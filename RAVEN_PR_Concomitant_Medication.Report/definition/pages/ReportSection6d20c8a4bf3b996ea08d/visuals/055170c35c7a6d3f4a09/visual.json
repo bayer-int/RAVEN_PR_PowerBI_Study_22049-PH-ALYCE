@@ -148,22 +148,17 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "CM"
-                        }
-                      },
-                      "Property": "Standardized Medication Name"
+                    "SourceRef": {
+                      "Entity": "CM"
                     }
                   },
-                  "Function": 2
+                  "Property": "# Standardized Medication Name"
                 }
               },
-              "queryRef": "Min(CM.Standardized Medication Name)",
-              "nativeQueryRef": "Count of Standardized Medication Name",
+              "queryRef": "CM.# Standardized Medication Name",
+              "nativeQueryRef": "# Standardized Name",
               "displayName": "# Standardized Name"
             },
             {
@@ -557,7 +552,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -883,6 +878,22 @@
               }
             },
             "Function": 2
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "5f3c65084610d603a183",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CM"
+              }
+            },
+            "Property": "# Standardized Medication Name"
           }
         },
         "type": "Advanced",

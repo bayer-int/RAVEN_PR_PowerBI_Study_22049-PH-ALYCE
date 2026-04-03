@@ -1,13 +1,25 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "CY24SU02",
-      "reportVersionAtImport": "5.53",
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Temperature",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
       "type": "SharedResources"
     }
   },
-  "layoutOptimization": "None",
   "filterConfig": {
     "filters": [
       {
@@ -324,9 +336,14 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "CY24SU02",
-          "path": "BaseThemes/CY24SU02.json",
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
           "type": "BaseTheme"
+        },
+        {
+          "name": "Temperature",
+          "path": "BuiltInThemes/Temperature.json",
+          "type": "CustomTheme"
         }
       ]
     },

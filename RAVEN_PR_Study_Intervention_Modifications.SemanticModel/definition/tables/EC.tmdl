@@ -171,6 +171,7 @@ table EC
 		dataType: string
 		sourceProviderType: nvarchar(65535)
 		lineageTag: 6dacee01-fb33-4427-a0ee-a5b61b78874d
+		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: EDC Form Link
 
@@ -259,22 +260,26 @@ table EC
 		annotation UnderlyingDateTimeDataType = Date
 
 	column numerator
-		dataType: double
+		dataType: int64
 		sourceProviderType: double
 		lineageTag: 59f51155-a519-4e00-a95f-e66458fde488
 		summarizeBy: sum
 		sourceColumn: numerator
+
+		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column denominator
-		dataType: double
+		dataType: int64
 		sourceProviderType: double
 		lineageTag: 8c917684-8e85-4e23-8706-154c4f54d340
 		summarizeBy: sum
 		sourceColumn: denominator
+
+		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
@@ -291,6 +296,7 @@ table EC
 
 	column metric
 		dataType: double
+		formatString: 0.0
 		sourceProviderType: double
 		lineageTag: bbda4147-f5db-43ce-91c4-b266a4ed7579
 		summarizeBy: sum
@@ -298,18 +304,15 @@ table EC
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column score
 		dataType: double
+		formatString: 0.0
 		sourceProviderType: double
 		lineageTag: 76a0387c-f9f9-4f1f-aeca-e9bc30d4e18c
 		summarizeBy: sum
 		sourceColumn: score
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column flag
 		dataType: string
@@ -330,22 +333,26 @@ table EC
 		annotation SummarizationSetBy = Automatic
 
 	column numerator_country
-		dataType: double
+		dataType: int64
 		sourceProviderType: double
 		lineageTag: b9d9fd73-352a-4150-936c-d92d903f3e55
 		summarizeBy: sum
 		sourceColumn: numerator_country
+
+		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column denominator_country
-		dataType: double
+		dataType: int64
 		sourceProviderType: double
 		lineageTag: 71103e16-5db0-44c6-8972-84861fb5362d
 		summarizeBy: sum
 		sourceColumn: denominator_country
+
+		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
 
@@ -362,6 +369,7 @@ table EC
 
 	column metric_country
 		dataType: double
+		formatString: 0.0
 		sourceProviderType: double
 		lineageTag: d9ad0063-b267-4d62-b94a-f49914df5ade
 		summarizeBy: sum
@@ -369,18 +377,15 @@ table EC
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column score_country
 		dataType: double
+		formatString: 0.0
 		sourceProviderType: double
 		lineageTag: 3071f933-17cf-4b8f-ae7e-ecbecffaeb9d
 		summarizeBy: sum
 		sourceColumn: score_country
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column flag_country
 		dataType: string
@@ -424,7 +429,7 @@ table EC
 		mode: directQuery
 		source =
 				let
-				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery=null]){[Name=pCatalog,Kind="Database"]}[Data], "--SIM#(lf)#(lf)/*--------------------------------------------------------------#(lf)Report Name: Study Intervention Modifications #(lf)Purpose: The purpose of this code is to fetch data from v_csmm_ec and v_csmm_ds to present in Study Intervention Modifications dashboard. #(lf)Programmer: Sonika Garg (EFKQB) #(lf)Version: 0.1 #(lf)Date: 09Apr2025#(lf)Notes: We are using WITH clause #(lf)--------------------------------------------------------------*/#(lf)WITH EC AS (#(lf)#(tab)SELECT#(lf)#(tab)#(tab)pkey,#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(lf)#(tab)#(tab)STUDYID Study,#(lf)#(tab)#(tab)COUNTRY Country,#(lf)#(tab)#(tab)SITENAME Site,#(lf)#(tab)#(tab)CONCAT(INITCAP(SITENAME),'-',INITCAP(COUNTRY)) as SiteCountry,#(lf)#(tab)#(tab)ECTRT ECTRT,#(lf)#(tab)#(tab)ECCAT ECCAT,        #(lf)#(tab)#(tab)ECDOSFRQ ECDOSFRQ,#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)ECST_IMPUTE ECST_IMPUTE,#(lf)#(tab)#(tab)ECEN_IMPUTE ECEN_IMPUTE,#(lf)        DATE_FORMAT(TO_DATE(substr(ECST_IMPUTE,1,10)),'yyyy-MM-dd') ECSTDAT,#(tab)#(tab)#(lf)#(tab)#(tab)DATE_FORMAT(TO_DATE(substr(ECEN_IMPUTE,1,10)),'yyyy-MM-dd') ECENDAT,#(tab)#(tab)#(lf)        ECADJ ECADJ,#(lf)            #(tab)#(lf)#(tab)#(tab)ECDOSMOD ECDOSMOD,#(lf)#(tab)#(tab)VISIT VISIT,#(lf)#(tab)#(tab)VISITNUM VISITNUM,#(lf)SDTM_BASIC_VIOLATION ,#(lf)#(tab)EDC_FORMLINK,#(lf)    subject_status,#(lf)#(tab)SUBJECT_LOCKED,#(lf)#(tab)Arm,#(lf)#(tab)ACTARM,ARMNRS,#(lf)#(tab)SCRFAILDT,#(lf)#(tab)ENRDDT,#(lf)#(tab)ENDTRTDT#(tab)#(tab)#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC#(lf)#(tab)WHERE DOMAIN_SOURCE='EC'#(lf)    AND UPPER(EC.ECCAT) IN ('STUDY DRUG EXPOSURE', 'STUDY INTERVENTION')),#(lf)SCRCOMPL AS (SELECT #(lf)                Study,#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)Subject,#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)ScrCmplDate,#(lf)#(tab)#(tab)#(tab)#(tab)DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'yyyy')||'-'||DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'MMM') YEAR_MONTH,#(lf)#(tab)#(tab)#(tab)#(tab)DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'yyyy')||DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'MM') YEAR_MONTHNUM#(lf)#(tab)#(tab)#(tab)#(tab)FROM#(lf)#(tab)#(tab)#(tab)#(tab)(#(lf)#(tab)#(tab)#(tab)#(tab)SELECT distinct DS.STUDYID Study,#(lf)#(tab)#(tab)#(tab)#(tab)DS.SUBJECTNAME Subject,#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)coalesce(SUBSTR(DS2.DSST_IMPUTE,1,10),SUBSTR(DS1.DSST_IMPUTE,1,10),SUBSTR(DS.DSST_IMPUTE,1,10)) ScrCmplDate #(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)FROM (SELECT studyid, subjectname,min(DSST_IMPUTE) DSST_IMPUTE FROM "&pSchemaName&"."& "v_csmm_ds DS WHERE UPPER(DS.DSDECOD) = 'INFORMED CONSENT OBTAINED' group by studyid, subjectname) DS#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)LEFT JOIN ( SELECT * FROM "&pSchemaName&"."& "v_csmm_ds DS1 WHERE UPPER(DS1.EPOCH) = 'SCREENING' AND UPPER(DS1.DSDECOD) = 'COMPLETED')DS1#(lf)#(tab)#(tab)#(tab)#(tab)ON DS.STUDYID = DS1.STUDYID#(lf)#(tab)#(tab)#(tab)#(tab)AND DS.SUBJECTNAME = DS1.SUBJECTNAME#(lf)#(tab)#(tab)#(tab)#(tab)LEFT JOIN (SELECT * FROM "&pSchemaName&"."& "v_csmm_ds DS2 WHERE UPPER(DS2.DSDECOD)= 'RANDOMIZED') DS2#(lf)#(tab)#(tab)#(tab)#(tab)ON DS.STUDYID = DS2.STUDYID#(lf)#(tab)#(tab)#(tab)#(tab)AND DS.SUBJECTNAME = DS2.SUBJECTNAME#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab))#(lf)            )#(tab)#(lf)-- Main Query Starts from here#(tab)#(tab)#(tab)#(lf)SELECT #(lf)    ScrCmplDate,#(lf)    EC.Study,    #(lf)#(tab)EC.Country,#(lf)#(tab)EC.Site,#(lf)#(tab)SiteCountry,#(tab)#(lf)#(tab)EC.Subject,    #(lf)#(tab)ECTRT,#(lf)#(tab)ECCAT,    #(lf)#(tab)ECDOSFRQ,#(tab)#(tab)#(lf)#(tab)ECST_IMPUTE,#(lf)#(tab)ECEN_IMPUTE,#(tab)#(lf)    ECADJ,#(lf)    #(lf)#(tab)ECDOSMOD,#(lf)#(tab)VISIT,#(lf)#(tab)VISITNUM,#(lf)    ECSTDAT,#(lf)#(tab)ECENDAT,#(tab)#(tab)#(lf)#(tab)SDTM_BASIC_VIOLATION `SDTM Basic Violation`,#(lf)#(tab)EDC_FORMLINK `EDC Form Link`,#(lf)    subject_status `Subject Status`,#(lf)#(tab)SUBJECT_LOCKED `Subject Locked`,#(lf)#(tab)Arm,#(lf)#(tab)ACTARM `Actual Arm`,ARMNRS `Reason Arm is Null`,#(lf)#(tab)SCRFAILDT,#(lf)#(tab)ENRDDT,#(lf)#(tab)ENDTRTDT,#(lf)gsm.numerator, gsm.denominator,gsm.group_id,round(gsm.metric,1) metric,round(gsm.score,1) score,gsm.flag,gsm.level,#(lf)gsm1.numerator numerator_country, gsm1.denominator denominator_country,gsm1.group_id group_id_country,round(gsm1.metric,1) metric_country,round(gsm1.score,1) score_country,gsm1.flag flag_country,gsm1.level level_country,#(lf)CASE WHEN UPPER(gsm.flag)= 'HIGH' #(lf)THEN 1    #(lf)WHEN UPPER(gsm.flag)= 'MEDIUM' THEN 2#(lf)WHEN UPPER(gsm.flag)= 'LOW' THEN 3#(lf)END AS FLAG_SORT,#(lf)CASE WHEN UPPER(gsm1.flag)= 'HIGH' #(lf)THEN 1    #(lf)WHEN UPPER(gsm1.flag)= 'MEDIUM' THEN 2#(lf)WHEN UPPER(gsm1.flag)= 'LOW' THEN 3#(lf)END AS FLAG_SORT_country#(lf)FROM EC LEFT JOIN SCRCOMPL#(lf)ON EC.Subject = SCRCOMPL.Subject#(lf)LEFT JOIN "&pSchemaName&"."& "gsm_scores_sim gsm ON EC.site = gsm.GROUP_ID and gsm.level='Site'#(lf)LEFT JOIN "&pSchemaName&"."& "gsm_scores_sim gsm1 ON EC.Country = gsm1.GROUP_ID and gsm1.level='Country'", null, [EnableFolding=true])
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery=null]){[Name=pCatalog,Kind="Database"]}[Data], "--SIM#(lf)#(lf)/*--------------------------------------------------------------#(lf)Report Name: Study Intervention Modifications #(lf)Purpose: The purpose of this code is to fetch data from v_csmm_ec and v_csmm_ds to present in Study Intervention Modifications dashboard. #(lf)Programmer: Sonika Garg (EFKQB) #(lf)Version: 0.1 #(lf)Date: 09Apr2025#(lf)Notes: We are using WITH clause #(lf)--------------------------------------------------------------*/#(lf)WITH EC AS (#(lf)#(tab)SELECT#(lf)#(tab)#(tab)pkey,#(lf)#(tab)#(tab)SUBJECTNAME AS Subject,#(lf)#(tab)#(tab)STUDYID Study,#(lf)#(tab)#(tab)COUNTRY Country,#(lf)#(tab)#(tab)SITENAME Site,#(lf)#(tab)#(tab)CONCAT(INITCAP(SITENAME),'-',INITCAP(COUNTRY)) as SiteCountry,#(lf)#(tab)#(tab)ECTRT ECTRT,#(lf)#(tab)#(tab)ECCAT ECCAT,        #(lf)#(tab)#(tab)ECDOSFRQ ECDOSFRQ,#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)ECST_IMPUTE ECST_IMPUTE,#(lf)#(tab)#(tab)ECEN_IMPUTE ECEN_IMPUTE,#(lf)        DATE_FORMAT(TO_DATE(substr(ECST_IMPUTE,1,10)),'yyyy-MM-dd') ECSTDAT,#(tab)#(tab)#(lf)#(tab)#(tab)DATE_FORMAT(TO_DATE(substr(ECEN_IMPUTE,1,10)),'yyyy-MM-dd') ECENDAT,#(tab)#(tab)#(lf)        ECADJ ECADJ,#(lf)            #(tab)#(lf)#(tab)#(tab)ECDOSMOD ECDOSMOD,#(lf)#(tab)#(tab)VISIT VISIT,#(lf)#(tab)#(tab)VISITNUM VISITNUM,#(lf)SDTM_BASIC_VIOLATION ,#(lf)#(tab)EDC_FORMLINK,#(lf)    subject_status,#(lf)#(tab)SUBJECT_LOCKED,#(lf)#(tab)Arm,#(lf)#(tab)ACTARM,ARMNRS,#(lf)#(tab)SCRFAILDT,#(lf)#(tab)ENRDDT,#(lf)#(tab)ENDTRTDT#(tab)#(tab)#(lf)#(tab)FROM "&pSchemaName&"."& "v_csmm_ec EC#(lf)#(tab)WHERE DOMAIN_SOURCE='EC'#(lf)    AND UPPER(EC.ECCAT) IN ('STUDY DRUG EXPOSURE', 'STUDY INTERVENTION')),#(lf)SCRCOMPL AS (SELECT #(lf)                Study,#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)Subject,#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)ScrCmplDate,#(lf)#(tab)#(tab)#(tab)#(tab)DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'yyyy')||'-'||DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'MMM') YEAR_MONTH,#(lf)#(tab)#(tab)#(tab)#(tab)DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'yyyy')||DATE_FORMAT(TO_DATE(substr(ScrCmplDate,1,10)),'MM') YEAR_MONTHNUM#(lf)#(tab)#(tab)#(tab)#(tab)FROM#(lf)#(tab)#(tab)#(tab)#(tab)(#(lf)#(tab)#(tab)#(tab)#(tab)SELECT distinct DS.STUDYID Study,#(lf)#(tab)#(tab)#(tab)#(tab)DS.SUBJECTNAME Subject,#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)coalesce(SUBSTR(DS2.DSST_IMPUTE,1,10),SUBSTR(DS1.DSST_IMPUTE,1,10),SUBSTR(DS.DSST_IMPUTE,1,10)) ScrCmplDate #(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)FROM (SELECT studyid, subjectname,min(DSST_IMPUTE) DSST_IMPUTE FROM "&pSchemaName&"."& "v_csmm_ds DS WHERE UPPER(DS.DSDECOD) = 'INFORMED CONSENT OBTAINED' group by studyid, subjectname) DS#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab)LEFT JOIN ( SELECT * FROM "&pSchemaName&"."& "v_csmm_ds DS1 WHERE UPPER(DS1.EPOCH) = 'SCREENING' AND UPPER(DS1.DSDECOD) = 'COMPLETED')DS1#(lf)#(tab)#(tab)#(tab)#(tab)ON DS.STUDYID = DS1.STUDYID#(lf)#(tab)#(tab)#(tab)#(tab)AND DS.SUBJECTNAME = DS1.SUBJECTNAME#(lf)#(tab)#(tab)#(tab)#(tab)LEFT JOIN (SELECT * FROM "&pSchemaName&"."& "v_csmm_ds DS2 WHERE UPPER(DS2.DSDECOD)= 'RANDOMIZED') DS2#(lf)#(tab)#(tab)#(tab)#(tab)ON DS.STUDYID = DS2.STUDYID#(lf)#(tab)#(tab)#(tab)#(tab)AND DS.SUBJECTNAME = DS2.SUBJECTNAME#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(tab)#(lf)#(tab)#(tab)#(tab)#(tab))#(lf)            )#(tab)#(lf)-- Main Query Starts from here#(tab)#(tab)#(tab)#(lf)SELECT #(lf)    ScrCmplDate,#(lf)    EC.Study,    #(lf)#(tab)EC.Country,#(lf)#(tab)EC.Site,#(lf)#(tab)SiteCountry,#(tab)#(lf)#(tab)EC.Subject,    #(lf)#(tab)ECTRT,#(lf)#(tab)ECCAT,    #(lf)#(tab)ECDOSFRQ,#(tab)#(tab)#(lf)#(tab)ECST_IMPUTE,#(lf)#(tab)ECEN_IMPUTE,#(tab)#(lf)    NVL(ECADJ,'[REASON IS BLANK]') ECADJ,#(lf)    #(lf)#(tab)ECDOSMOD,#(lf)#(tab)VISIT,#(lf)#(tab)VISITNUM,#(lf)    ECSTDAT,#(lf)#(tab)ECENDAT,#(tab)#(tab)#(lf)#(tab)SDTM_BASIC_VIOLATION `SDTM Basic Violation`,#(lf)#(tab)EDC_FORMLINK `EDC Form Link`,#(lf)    subject_status `Subject Status`,#(lf)#(tab)SUBJECT_LOCKED `Subject Locked`,#(lf)#(tab)Arm,#(lf)#(tab)ACTARM `Actual Arm`,ARMNRS `Reason Arm is Null`,#(lf)#(tab)SCRFAILDT,#(lf)#(tab)ENRDDT,#(lf)#(tab)ENDTRTDT,#(lf)gsm.numerator, gsm.denominator,gsm.group_id,round(gsm.metric,1) metric,round(gsm.score,1) score,gsm.flag,gsm.level,#(lf)gsm1.numerator numerator_country, gsm1.denominator denominator_country,gsm1.group_id group_id_country,round(gsm1.metric,1) metric_country,round(gsm1.score,1) score_country,gsm1.flag flag_country,gsm1.level level_country,#(lf)CASE WHEN UPPER(gsm.flag)= 'HIGH' #(lf)THEN 1    #(lf)WHEN UPPER(gsm.flag)= 'MEDIUM' THEN 2#(lf)WHEN UPPER(gsm.flag)= 'LOW' THEN 3#(lf)END AS FLAG_SORT,#(lf)CASE WHEN UPPER(gsm1.flag)= 'HIGH' #(lf)THEN 1    #(lf)WHEN UPPER(gsm1.flag)= 'MEDIUM' THEN 2#(lf)WHEN UPPER(gsm1.flag)= 'LOW' THEN 3#(lf)END AS FLAG_SORT_country#(lf)FROM EC LEFT JOIN SCRCOMPL#(lf)ON EC.Subject = SCRCOMPL.Subject#(lf)LEFT JOIN "&pSchemaName&"."& "gsm_scores_sim gsm ON EC.site = gsm.GROUP_ID and gsm.level='Site'#(lf)LEFT JOIN "&pSchemaName&"."& "gsm_scores_sim gsm1 ON EC.Country = gsm1.GROUP_ID and gsm1.level='Country'", null, [EnableFolding=true])
 				in
 				    Source
 

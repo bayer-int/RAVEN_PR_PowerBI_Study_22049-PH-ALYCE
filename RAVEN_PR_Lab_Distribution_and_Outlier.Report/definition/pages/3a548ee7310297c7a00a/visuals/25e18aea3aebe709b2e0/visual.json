@@ -7,7 +7,7 @@
     "z": 2000,
     "height": 311.75975146703485,
     "width": 1280.4418363824645,
-    "tabOrder": 11000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "barChart",
@@ -23,13 +23,28 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "Study"
+                  "Property": "test_edcs"
                 }
               },
-              "queryRef": "LBDOUR.Study",
-              "nativeQueryRef": "Overall",
+              "queryRef": "LBDOUR.test_edcs",
+              "nativeQueryRef": "Test",
               "active": true,
-              "displayName": "Overall"
+              "displayName": "Test"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "Subject"
+                }
+              },
+              "queryRef": "LBDOUR.Subject",
+              "nativeQueryRef": "Subject",
+              "active": false
             }
           ],
           "fieldParameters": [
@@ -79,13 +94,13 @@
                           "Entity": "LBDOUR"
                         }
                       },
-                      "Property": "LBSTRESN"
+                      "Property": "LBSTRESN_OUTLIERS"
                     }
                   },
                   "Function": 5
                 }
               },
-              "queryRef": "CountNonNull(LBDOUR.LBSTRESN)",
+              "queryRef": "CountNonNull(LBDOUR.LBSTRESN_OUTLIERS)",
               "nativeQueryRef": "# Results in Standard Unit",
               "displayName": "# Results in Standard Unit"
             }
@@ -104,7 +119,7 @@
                         "Entity": "LBDOUR"
                       }
                     },
-                    "Property": "LBSTRESN"
+                    "Property": "LBSTRESN_OUTLIERS"
                   }
                 },
                 "Function": 5
@@ -149,7 +164,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Result in Standard Unit'"
+                  "Value": "'# Results in Standard Unit'"
                 }
               }
             },
@@ -164,6 +179,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -376,6 +398,88 @@
               }
             ]
           }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7383F8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "IQR Outlier Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'3-5 IQR'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3205E6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "LBDOUR"
+                          }
+                        },
+                        "Property": "IQR Outlier Category"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'>5 IQR'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
       "totals": [
@@ -425,7 +529,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'# Results in Standard Unit per IQR Outlier Category'"
+                  "Value": "'# Results in Standard Unit per 3-5 and >5 IQR'"
                 }
               }
             },
@@ -440,6 +544,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -478,6 +589,19 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -485,25 +609,8 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter3f02ddf0ade818293e7c",
-        "ordinal": 0,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Extreme Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "72487f9eb2c567409b48",
-        "ordinal": 1,
+        "ordinal": 0,
         "field": {
           "Column": {
             "Expression": {
@@ -518,25 +625,8 @@
         "isHiddenInViewMode": true
       },
       {
-        "name": "Filtercca0b2e1b0ae1b0eea9d",
-        "ordinal": 2,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "Filterd65daea25fd5189a0ed4",
-        "ordinal": 3,
+        "ordinal": 1,
         "field": {
           "Aggregation": {
             "Expression": {
@@ -553,11 +643,12 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "dadde35c734503203e84",
-        "ordinal": 4,
+        "ordinal": 2,
         "field": {
           "Column": {
             "Expression": {
@@ -574,7 +665,7 @@
       },
       {
         "name": "fec54434ec76849be1e5",
-        "ordinal": 5,
+        "ordinal": 3,
         "field": {
           "Column": {
             "Expression": {
@@ -591,7 +682,7 @@
       },
       {
         "name": "Filterc89288fdfded978085dd",
-        "ordinal": 6,
+        "ordinal": 4,
         "field": {
           "Column": {
             "Expression": {
@@ -603,11 +694,12 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "0b6b5ac221750bd7bbcc",
-        "ordinal": 7,
+        "ordinal": 5,
         "field": {
           "Column": {
             "Expression": {
@@ -624,7 +716,7 @@
       },
       {
         "name": "fff914bfbc848eb08730",
-        "ordinal": 8,
+        "ordinal": 6,
         "field": {
           "Column": {
             "Expression": {
@@ -636,12 +728,11 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "0af539b03d1d411662ba",
-        "ordinal": 9,
+        "ordinal": 7,
         "field": {
           "Column": {
             "Expression": {
@@ -653,12 +744,11 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "379e7cddd630bec7c8a0",
-        "ordinal": 10,
+        "ordinal": 8,
         "field": {
           "Column": {
             "Expression": {
@@ -675,7 +765,7 @@
       },
       {
         "name": "354112c2bc6007b29e25",
-        "ordinal": 11,
+        "ordinal": 9,
         "field": {
           "Column": {
             "Expression": {
@@ -688,6 +778,27 @@
         },
         "type": "Categorical",
         "howCreated": "User",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "df9ed7d908600007d1ed",
+        "ordinal": 10,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LBDOUR"
+                  }
+                },
+                "Property": "LBSTRESN_OUTLIERS"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced",
         "isHiddenInViewMode": true
       }
     ],

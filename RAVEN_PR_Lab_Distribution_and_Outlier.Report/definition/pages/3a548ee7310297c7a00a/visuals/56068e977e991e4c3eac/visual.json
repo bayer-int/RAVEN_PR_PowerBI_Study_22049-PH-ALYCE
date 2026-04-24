@@ -7,7 +7,7 @@
     "z": 9000,
     "height": 259.26958923023818,
     "width": 1278.851225405592,
-    "tabOrder": 6000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -42,13 +42,13 @@
                       "Entity": "LBDOUR"
                     }
                   },
-                  "Property": "Study"
+                  "Property": "test_edcs"
                 }
               },
-              "queryRef": "LBDOUR.Study",
-              "nativeQueryRef": "Overall",
+              "queryRef": "LBDOUR.test_edcs",
+              "nativeQueryRef": "Test",
               "active": true,
-              "displayName": "Overall"
+              "displayName": "Test"
             },
             {
               "field": {
@@ -131,41 +131,6 @@
         ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "LBDOUR.Study"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "LBDOUR"
-                    }
-                  },
-                  "Property": "Study"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "LBDOUR.Subject"
-            ],
-            "isCollapsed": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "columnWidth": [
         {
@@ -796,6 +761,29 @@
             }
           }
         }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CountNonNull(LBDOUR.LBSTRESN)"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -865,6 +853,19 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -872,42 +873,8 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filterc10b1a1b65c33dcc18e2",
-        "ordinal": 0,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Extreme Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
-        "name": "Filter5d282630b0e63066ecec",
-        "ordinal": 1,
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Measure"
-              }
-            },
-            "Property": "# Outlier"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User",
-        "isHiddenInViewMode": true
-      },
-      {
         "name": "0a0072cece1059e40a7e",
-        "ordinal": 2,
+        "ordinal": 0,
         "field": {
           "Column": {
             "Expression": {
@@ -923,7 +890,7 @@
       },
       {
         "name": "aecad141abad03831b8c",
-        "ordinal": 3,
+        "ordinal": 1,
         "field": {
           "Aggregation": {
             "Expression": {
@@ -944,7 +911,7 @@
       },
       {
         "name": "Filter34da755a18683095bab2",
-        "ordinal": 4,
+        "ordinal": 2,
         "field": {
           "Measure": {
             "Expression": {
@@ -961,7 +928,7 @@
       },
       {
         "name": "164f1db0b31990434907",
-        "ordinal": 5,
+        "ordinal": 3,
         "field": {
           "Column": {
             "Expression": {
@@ -978,7 +945,7 @@
       },
       {
         "name": "4c39dd6b6bb28290d535",
-        "ordinal": 6,
+        "ordinal": 4,
         "field": {
           "Column": {
             "Expression": {
@@ -995,7 +962,7 @@
       },
       {
         "name": "Filter3dad808801dc4ed7d866",
-        "ordinal": 7,
+        "ordinal": 5,
         "field": {
           "Column": {
             "Expression": {
@@ -1007,11 +974,12 @@
           }
         },
         "type": "Categorical",
+        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "2c83f2d82336be51105a",
-        "ordinal": 8,
+        "ordinal": 6,
         "field": {
           "Column": {
             "Expression": {
@@ -1028,7 +996,7 @@
       },
       {
         "name": "70812e7518259396ec45",
-        "ordinal": 9,
+        "ordinal": 7,
         "field": {
           "Column": {
             "Expression": {
@@ -1044,7 +1012,7 @@
       },
       {
         "name": "2af67738860c4cc0a530",
-        "ordinal": 10,
+        "ordinal": 8,
         "field": {
           "Column": {
             "Expression": {
@@ -1056,12 +1024,11 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "isHiddenInViewMode": true
       },
       {
         "name": "c43a046d7e045230bdd1",
-        "ordinal": 11,
+        "ordinal": 9,
         "field": {
           "Column": {
             "Expression": {
@@ -1078,7 +1045,7 @@
       },
       {
         "name": "a0873e353d9551be5ce0",
-        "ordinal": 12,
+        "ordinal": 10,
         "field": {
           "Column": {
             "Expression": {

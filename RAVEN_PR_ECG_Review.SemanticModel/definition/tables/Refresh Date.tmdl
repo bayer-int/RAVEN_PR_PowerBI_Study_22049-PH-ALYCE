@@ -1,0 +1,49 @@
+table 'Refresh Date'
+	lineageTag: 33e2a1ed-ca82-48be-89ad-e3dec93a2452
+
+	column STUDYID
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 58e7a502-0b41-4e7b-821b-9e4416c6dd78
+		summarizeBy: none
+		sourceColumn: STUDYID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest FORM Update date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: f252f1ac-487e-4d58-985a-05466aa7d666
+		summarizeBy: none
+		sourceColumn: Latest FORM Update date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Latest Full Data Refresh Timestamp'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		sourceProviderType: datetime2
+		lineageTag: 7e8c49f8-40b4-4882-9396-118a5dfbcabc
+		summarizeBy: none
+		sourceColumn: Latest Full Data Refresh Timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Refresh Date' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Value.NativeQuery(Databricks.Catalogs(pServerHostName, pHTTPPath, [Catalog=pCatalog, Database=null, EnableAutomaticProxyDiscovery="enabled"]){[Name=pCatalog,Kind="Database"]}[Data], "
+				#(lf)#(lf)WITH #(lf)RD AS (select STUDYID,MAX(FORM_LASTMODIFIEDDATE) as FORM_LASTMODIFIEDDATE #(lf)from "&pSchemaName&"."&"v_datarefresh_ts#(lf)where domain = 'EG' GROUP BY STUDYID) #(lf), #(lf)ALL as (select STUDYID, MAX(FORM_LASTMODIFIEDDATE) as FORM_LASTMODIFIEDDATE #(lf)from "&pSchemaName&"."&"v_datarefresh_ts#(lf)where domain = 'ALL' GROUP BY STUDYID)#(lf)#(lf)select RD.STUDYID, RD.FORM_LASTMODIFIEDDATE as `Latest FORM Update date`#(lf), ALL.FORM_LASTMODIFIEDDATE as `Latest Full Data Refresh Timestamp`#(lf)from RD INNER JOIN ALL on RD.STUDYID = ALL.STUDYID", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

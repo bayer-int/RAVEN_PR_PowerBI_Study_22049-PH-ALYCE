@@ -7,7 +7,8 @@ param (
 )
 
 # Install Power BI module
-Install-Module -Name MicrosoftPowerBIMgmt -Force -AllowClobber -Scope CurrentUser
+# Install-Module -Name MicrosoftPowerBIMgmt -Force -AllowClobber -Scope CurrentUser
+Install-Module -Name MicrosoftPowerBIMgmt -Force -SkipPublisherCheck -Scope CurrentUser
 
 # Convert client secret to secure string
 $secureSecret = ConvertTo-SecureString -String $clientSecret -AsPlainText -Force

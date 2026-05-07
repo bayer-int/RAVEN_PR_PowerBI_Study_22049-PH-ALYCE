@@ -3,11 +3,11 @@
   "name": "3d0632eda1d6011b0a6d",
   "position": {
     "x": 0,
-    "y": 129.53826691967109,
+    "y": 129.03725352513615,
     "z": 1000,
-    "height": 591.01834282099935,
-    "width": 1280.8096141682479,
-    "tabOrder": 2000
+    "height": 590.77296794640654,
+    "width": 1281.0445410206289,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -209,6 +209,20 @@
                       "Entity": "LBDOUR"
                     }
                   },
+                  "Property": "Original Result is Zero?"
+                }
+              },
+              "queryRef": "LBDOUR.Original Result is Zero?",
+              "nativeQueryRef": "Original Result is Zero?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
                   "Property": "LBORNRLO"
                 }
               },
@@ -320,6 +334,20 @@
               "queryRef": "LBDOUR.Results in Std Format_Derived (No Qualifiers)",
               "nativeQueryRef": "Result in Standard Unit (Qualifier removed)",
               "displayName": "Result in Standard Unit (Qualifier removed)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LBDOUR"
+                    }
+                  },
+                  "Property": "Ranges Missing?"
+                }
+              },
+              "queryRef": "LBDOUR.Ranges Missing?",
+              "nativeQueryRef": "Ranges Missing?"
             },
             {
               "field": {
@@ -774,6 +802,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -873,6 +908,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -1538,6 +1586,36 @@
           }
         },
         "type": "Advanced",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a4ad3081d5ea5766eb20",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Ranges Missing?"
+          }
+        },
+        "type": "Categorical",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "bf2e22f09191233455ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LBDOUR"
+              }
+            },
+            "Property": "Original Result is Zero?"
+          }
+        },
+        "type": "Categorical",
         "isHiddenInViewMode": true
       }
     ],

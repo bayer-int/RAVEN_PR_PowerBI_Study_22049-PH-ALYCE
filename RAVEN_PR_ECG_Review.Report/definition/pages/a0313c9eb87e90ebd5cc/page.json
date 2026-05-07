@@ -1,0 +1,380 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "a0313c9eb87e90ebd5cc",
+  "displayName": "Listing",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2354177eef26c35c0d0d",
+        "displayName": "ECG Performed?",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Completion Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "208cc78c38e4192a0eea",
+        "displayName": "Reason Not Done",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Reason not done"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "cd6865eeadd0f6713452",
+        "displayName": "Status",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "status_score"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter79d8f63f9c2533db105c",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filterd59e58c66105d84bcbc5",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Visit"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "Filter64db07b0460bbb534bda",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Sitename"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "bbbaafd011ec7ab003a1",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "status_score"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "a2c06117bb800c2617e2",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "STUDYID"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "54a6f2d3e475c6ca3dad",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Character Result/Finding in Std Format"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "ed4b978f216047527b9b",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "ExaminationName"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "2764fd3a813bc073b57c",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "df74e3886aaa980c04c2",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Clinically_Significant_Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      },
+      {
+        "name": "51c528e3b44ec3731f8b",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "SITE_CNTRY"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough",
+        "isHiddenInViewMode": true
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "b5fae9552ed0ecc6aa30",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filter79d8f63f9c2533db105c",
+        "boundFilter": "Filter79d8f63f9c2533db105c",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Country"
+          }
+        }
+      },
+      {
+        "name": "Param_Filterd59e58c66105d84bcbc5",
+        "boundFilter": "Filterd59e58c66105d84bcbc5",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Visit"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter64db07b0460bbb534bda",
+        "boundFilter": "Filter64db07b0460bbb534bda",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Sitename"
+          }
+        }
+      },
+      {
+        "name": "68ef20ac63381461d639",
+        "boundFilter": "bbbaafd011ec7ab003a1",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "status_score"
+          }
+        }
+      },
+      {
+        "name": "6fed3e7dcc6db856ee01",
+        "boundFilter": "a2c06117bb800c2617e2",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "STUDYID"
+          }
+        }
+      },
+      {
+        "name": "25373d74397a6ceec22d",
+        "boundFilter": "54a6f2d3e475c6ca3dad",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Character Result/Finding in Std Format"
+          }
+        }
+      },
+      {
+        "name": "50c496ee5604eeaa1ab0",
+        "boundFilter": "ed4b978f216047527b9b",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "ExaminationName"
+          }
+        }
+      },
+      {
+        "name": "de7e658193c5231ddc14",
+        "boundFilter": "2764fd3a813bc073b57c",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Status"
+          }
+        }
+      },
+      {
+        "name": "d369bc831569a2ac3e40",
+        "boundFilter": "df74e3886aaa980c04c2",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "Clinically_Significant_Status"
+          }
+        }
+      },
+      {
+        "name": "c5391193f83c861fec87",
+        "boundFilter": "51c528e3b44ec3731f8b",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ECG"
+              }
+            },
+            "Property": "SITE_CNTRY"
+          }
+        }
+      }
+    ]
+  }
+}
